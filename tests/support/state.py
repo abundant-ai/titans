@@ -23,6 +23,10 @@ def snapshot(state: StreamState) -> dict[str, Tensor]:
             tensors[f"{index}.s.{depth}"] = momentum.detach().clone()
         tensors[f"{index}.pending"] = memory.pending.detach().clone()
         tensors[f"{index}.conv"] = memory.conv_tail.detach().clone()
+    for kind, cursors in (("retrieval", state._retrieval), ("retired", state._retired)):
+        for index, cursor in cursors.items():
+            for position, tensor in enumerate(cursor.tensors()):
+                tensors[f"{index}.{kind}.{position}"] = tensor.detach().clone()
     for index, cache in state._attention.items():
         tensors[f"{index}.k"] = cache.keys.detach().clone()
         tensors[f"{index}.v"] = cache.values.detach().clone()

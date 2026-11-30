@@ -36,7 +36,8 @@ def assert_stream(actual: StreamState, expected: StreamState) -> None:
     assert (actual._position, actual._tokens, actual._documents) == (
         expected._position, expected._tokens, expected._documents)
     for states, reference in ((actual.memory, expected.memory),
-                              (actual._retrieval, expected._retrieval)):
+                              (actual._retrieval, expected._retrieval),
+                              (actual._retired, expected._retired)):
         assert states.keys() == reference.keys()
         for layer, state in states.items():
             for a, b in zip(state.tensors(), reference[layer].tensors(), strict=True):
@@ -110,6 +111,10 @@ def test_post_write_projection(tiny_model: TitansModel, count: int) -> None:
     memory = NeuralMemory(16, replace(tiny_model.config, chunk_size=4)).double()
     inputs = torch.randn(1, count, 16, dtype=torch.float64, requires_grad=True)
     actual_state, expected_state = memory.initial_state(), memory.initial_state()
+    # Starting weights carry no graph to a parameter, so differentiate each stream
+    # with respect to its own starting matrices.
+    actual_start = tuple(w.requires_grad_() for w in actual_state.weights)
+    expected_start = tuple(w.requires_grad_() for w in expected_state.weights)
     actual = memory._read_and_update(inputs, actual_state, write=True, post_write=True)
     reads = []
     for token in inputs.split(1, dim=1):
@@ -124,9 +129,10 @@ def test_post_write_projection(tiny_model: TitansModel, count: int) -> None:
         reads.append(memory.output(memory.read_norm(read)) * memory.mix_gate(token).sigmoid())
     expected = torch.cat(reads, dim=1)
     torch.testing.assert_close(actual, expected)
-    params = (inputs, *memory.initial_weights, memory.qkv.weight, memory.conv.weight)
-    for a, b in zip(torch.autograd.grad(actual.square().sum(), params),
-                    torch.autograd.grad(expected.square().sum(), params), strict=True):
+    params = (inputs, memory.qkv.weight, memory.conv.weight)
+    for a, b in zip(torch.autograd.grad(actual.square().sum(), params + actual_start),
+                    torch.autograd.grad(expected.square().sum(), params + expected_start),
+                    strict=True):
         torch.testing.assert_close(a, b)
 
 
@@ -237,8 +243,11 @@ def test_segment_snapshot_and_detach(tiny_model: TitansModel) -> None:
     for initial, snap in zip(original, cursor.weights, strict=True):
         torch.testing.assert_close(initial, snap, rtol=0, atol=0)
     assert not torch.equal(state.memory[0].weights[0], cursor.weights[0])
-    derivative, = torch.autograd.grad(cursor.weights[0].sum(), model.memories["0"].initial_weights[0])
-    torch.testing.assert_close(derivative, torch.ones_like(derivative))
+    # The snapshot predates every write, so it has no gradient path at all: the fixed
+    # starting weights are not an outer parameter. Live memory is differentiable.
+    assert not any(w.requires_grad for w in cursor.weights)
+    assert not any(p.requires_grad for p in model.memories["0"].initial_weights)
+    assert state.memory[0].weights[0].requires_grad
     reference = state._copy()
     state._detach()
     assert not any(t.requires_grad for t in state._retrieval[0].tensors())

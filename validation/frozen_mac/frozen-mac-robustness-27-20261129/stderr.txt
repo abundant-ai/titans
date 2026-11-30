@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/checks/frozen_mac/sandbox_worker.py", line 66, in <module>
+    main()
+  File "/workspace/checks/frozen_mac/sandbox_worker.py", line 53, in main
+    run_robustness(args.name, args.source)
+  File "/usr/local/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/checks/frozen_mac/robustness.py", line 48, in run_robustness
+    raise ValueError('Development source failed its public token round trip')
+ValueError: Development source failed its public token round trip

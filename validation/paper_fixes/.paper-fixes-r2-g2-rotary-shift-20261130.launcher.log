@@ -1,0 +1,33 @@
+{"sandbox_id": "sb-4fhNHi5WJcMazbwp2aflKH", "parent_app_id": "ap-7oDJGQJPkGhhT8cbSlWeiu", "parent_app": "__harbor__", "environment": "testing", "name": "paper-fixes-r2-g2-rotary-shift-20261130", "gpu_count": 1, "timeout_seconds": 2400, "job": "rotary-shift"}
+device NVIDIA H100 80GB HBM3
+stock 4096 {'mean_kl': 6.647138340547804e-10, 'max_kl': 9.69357118924152e-09, 'top1_agreement': 1.0}
+stock 65536 {'mean_kl': 1.2848607129998826e-07, 'max_kl': 4.296333970794847e-06, 'top1_agreement': 1.0}
+stock 262144 {'mean_kl': 2.10175315709578e-06, 'max_kl': 5.460112259739491e-05, 'top1_agreement': 1.0}
+stock 1048576 {'mean_kl': 4.5719686592231834e-05, 'max_kl': 0.0010980522342893657, 'top1_agreement': 1.0}
+stock 4194304 {'mean_kl': 0.0006004552366239502, 'max_kl': 0.011304946212499743, 'top1_agreement': 0.993920972644377}
+stock 9999872 {'mean_kl': 0.0022961532130058243, 'max_kl': 0.024717456319142406, 'top1_agreement': 0.9787234042553191}
+stock 16777216 {'mean_kl': 0.7073023470706229, 'max_kl': 10.155658338579954, 'top1_agreement': 0.7051671732522796}
+stock 67108864 {'mean_kl': 1.3388147967837312, 'max_kl': 10.165500163607552, 'top1_agreement': 0.5653495440729484}
+stock 1073741824 {'mean_kl': 2.5735302502215736, 'max_kl': 13.956852200118867, 'top1_agreement': 0.41641337386018235}
+library 4096 {'mean_kl': 4.2122244944861094e-10, 'max_kl': 7.1277321388304636e-09, 'top1_agreement': 1.0}
+library 65536 {'mean_kl': 1.0412089337689808e-07, 'max_kl': 5.19669649024806e-06, 'top1_agreement': 1.0}
+library 262144 {'mean_kl': 2.3141778854286752e-11, 'max_kl': 4.779031542236875e-10, 'top1_agreement': 1.0}
+library 1048576 {'mean_kl': 2.1452369409331785e-11, 'max_kl': 3.578336273289445e-10, 'top1_agreement': 1.0}
+library 4194304 {'mean_kl': 2.037300409770276e-11, 'max_kl': 1.9067110490405365e-10, 'top1_agreement': 1.0}
+library 9999872 {'mean_kl': 2.392511057224439e-11, 'max_kl': 2.54955837160613e-10, 'top1_agreement': 1.0}
+library 16777216 {'mean_kl': 2.3965084997555867e-11, 'max_kl': 2.2251618416054944e-10, 'top1_agreement': 1.0}
+library 67108864 {'mean_kl': 1.9258323270247627e-11, 'max_kl': 1.5615780035344324e-10, 'top1_agreement': 1.0}
+library 1073741824 {'mean_kl': 2.382896843028242e-11, 'max_kl': 3.2352292087174405e-10, 'top1_agreement': 1.0}
+=====PAPER-FIXES-RESULT=====
+{"documents": 8, "tokens": [26, 13, 41, 54, 40, 62, 65, 28], "stock": {"4096": {"mean_kl": 6.647138340547804e-10, "max_kl": 9.69357118924152e-09, "top1_agreement": 1.0}, "65536": {"mean_kl": 1.2848607129998826e-07, "max_kl": 4.296333970794847e-06, "top1_agreement": 1.0}, "262144": {"mean_kl": 2.10175315709578e-06, "max_kl": 5.460112259739491e-05, "top1_agreement": 1.0}, "1048576": {"mean_kl": 4.5719686592231834e-05, "max_kl": 0.0010980522342893657, "top1_agreement": 1.0}, "4194304": {"mean_kl": 0.0006004552366239502, "max_kl": 0.011304946212499743, "top1_agreement": 0.993920972644377}, "9999872": {"mean_kl": 0.0022961532130058243, "max_kl": 0.024717456319142406, "top1_agreement": 0.9787234042553191}, "16777216": {"mean_kl": 0.7073023470706229, "max_kl": 10.155658338579954, "top1_agreement": 0.7051671732522796}, "67108864": {"mean_kl": 1.3388147967837312, "max_kl": 10.165500163607552, "top1_agreement": 0.5653495440729484}, "1073741824": {"mean_kl": 2.5735302502215736, "max_kl": 13.956852200118867, "top1_agreement": 0.41641337386018235}}, "library": {"4096": {"mean_kl": 4.2122244944861094e-10, "max_kl": 7.1277321388304636e-09, "top1_agreement": 1.0}, "65536": {"mean_kl": 1.0412089337689808e-07, "max_kl": 5.19669649024806e-06, "top1_agreement": 1.0}, "262144": {"mean_kl": 2.3141778854286752e-11, "max_kl": 4.779031542236875e-10, "top1_agreement": 1.0}, "1048576": {"mean_kl": 2.1452369409331785e-11, "max_kl": 3.578336273289445e-10, "top1_agreement": 1.0}, "4194304": {"mean_kl": 2.037300409770276e-11, "max_kl": 1.9067110490405365e-10, "top1_agreement": 1.0}, "9999872": {"mean_kl": 2.392511057224439e-11, "max_kl": 2.54955837160613e-10, "top1_agreement": 1.0}, "16777216": {"mean_kl": 2.3965084997555867e-11, "max_kl": 2.2251618416054944e-10, "top1_agreement": 1.0}, "67108864": {"mean_kl": 1.9258323270247627e-11, "max_kl": 1.5615780035344324e-10, "top1_agreement": 1.0}, "1073741824": {"mean_kl": 2.382896843028242e-11, "max_kl": 3.2352292087174405e-10, "top1_agreement": 1.0}}, "passed": false, "library_worst_max_kl": 5.19669649024806e-06, "job": "rotary-shift", "name": "paper-fixes-r2-g2-rotary-shift-20261130", "device": "NVIDIA H100 80GB HBM3", "job_seconds": 16.963824427000002}
+=====PAPER-FIXES-RESULT=====
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/eric/Desktop/titans/checks/run_paper_fixes_sandbox.py", line 108, in <module>
+    main()
+    ~~~~^^
+  File "/Users/eric/Desktop/titans/checks/run_paper_fixes_sandbox.py", line 104, in main
+    raise RuntimeError(f'Sandbox exited with status {status}; logs saved in {destination}')
+RuntimeError: Sandbox exited with status 1; logs saved in /Users/eric/Desktop/titans/validation/paper_fixes/paper-fixes-r2-g2-rotary-shift-20261130

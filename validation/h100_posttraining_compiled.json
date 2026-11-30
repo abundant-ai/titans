@@ -1,0 +1,97 @@
+{
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.9.1+cu128",
+  "liger": "0.6.4",
+  "optimizer_steps": 0,
+  "dtype": "float32",
+  "tf32": false,
+  "forwarded_tokens": 4096,
+  "source_sha256": {
+    "titans/__init__.py": "82931dc0f503c2479cb8bb5907679777a63c04d612454ed6866a5b154d2c675d",
+    "titans/core/__init__.py": "391591b728cb77d64e1f7e2ff204e68292bbf803b13d0b56978d139d8b5ac7a0",
+    "titans/core/protocols.py": "1f9a4a80373b11c09ad01e3d01be585aa53853d39ba2a2ccb4f8d51ad76ee593",
+    "titans/core/types.py": "38dc3b10fd0acbdec80b86bf667dd6a4f8d9673b3179293522dcb4ffd57ac5c9",
+    "titans/data/__init__.py": "e191cd9de47e6ece9e6d0fa251f1b460f52c0039b0d569deced393cf645c7ac6",
+    "titans/data/chat.py": "af0bdce67aa4217579fa32560e5e3c509076240db6be09ba034f8242c2ca8650",
+    "titans/data/posttraining.py": "7f432930ff01ddc9d2a4724389b457f962d4120c925d776d9cf7125a7e863e49",
+    "titans/methods/__init__.py": "46b4cb3ecf334dabf23a141324c37811a05f0655e3b0ea99b2fc7c8c35cd7145",
+    "titans/methods/titans.py": "13ec5d7b46d966803063f602f57d386e0383cad0f12a18b2ee0e0ad6be2e9b46",
+    "titans/optim/__init__.py": "97809859c569007d5f4c89f584935f7f383ad27adbcba3c962876547df61caa0",
+    "titans/optim/gpu_ops.py": "e60491943d775df71be0bbcce8e513093f03197ca60ea733ed66c3a7cb5317f7",
+    "titans/optim/kernels.py": "3081de45c7c600f4525083cee67854a41557b018038275536e54d71cf423c32a",
+    "titans/runtime/__init__.py": "64f71545f1f74236176a709924410fecd79db1aeafb390907b656d5770e15b13",
+    "titans/runtime/backbones.py": "bc024c7be8e65c2308a81d5f78d5a41a6283cd50f6947e2f3f053eac498a356c",
+    "titans/runtime/connections.py": "92fb13cf65e6c1827257cdb0c0def35da3ec13b6555083571dfca3bbf521e20b",
+    "titans/runtime/model.py": "2d4ddfbaddca767b451aff532b2a259be453d197fd69a7169ef807a36ef8da31",
+    "titans/runtime/state.py": "f74d35c8e2de8041f81cfb476e58b4fac044a505d038d2c6aa0c3dc947e986d4",
+    "titans/training/__init__.py": "3a35133a4081cdf9292e72e40e35dcc9bb139b26d1ac5555eb7d65644392f72e",
+    "titans/training/learning.py": "4bf00bf5a1e334a1af865ad1c74c9a7f3cb992efb42449208ef37d5bbd14540f",
+    "titans/training/posttraining.py": "0deaec86a033d0c7a2afa9d8f578e163c1856c2def248621768b1390f97ff881",
+    "titans/training/precision.py": "ee584a66e04c617033e6a4f8248561d217a9b260641c09c61c3c95d66f84081b",
+    "titans/training/pretraining.py": "5939994025068db1d606eb1bcd08afcb15ddcc018b8578183cb81054a6e7a0a8",
+    "titans/training/trainer.py": "bdddcbf880b1d30efb8e3af1d1846347d555cd803bd22f4e7a0018c86b6c51d9"
+  },
+  "parameter_counts": {
+    "decoder": 679552512,
+    "input_embeddings": 233373696,
+    "output_head": 233373696,
+    "neural_memory": 3284739,
+    "connections": 0,
+    "persistent_memory": 6144,
+    "total": 1149590787
+  },
+  "supervised_tokens": 9,
+  "runs": [
+    {
+      "mode": "native",
+      "loss": 12.461752891540527,
+      "gradient_norm": 8.983445998089011e+16,
+      "forward_seconds": 4.267174430999999,
+      "forward_backward_seconds": 6.922313586,
+      "tokens_per_second": 591.7096862361069,
+      "peak_vram_bytes": 17883231744,
+      "timing_includes_compile": false,
+      "raw_parity": {},
+      "clipped_parity": {}
+    },
+    {
+      "mode": "liger",
+      "loss": 12.461752891540527,
+      "gradient_norm": 8.98335972799017e+16,
+      "forward_seconds": 4.275878133999999,
+      "forward_backward_seconds": 6.844105273,
+      "tokens_per_second": 598.471215245435,
+      "peak_vram_bytes": 17943338496,
+      "timing_includes_compile": false,
+      "raw_parity": {
+        "relative_l2": 1.2497961772986494e-05,
+        "cosine": 0.9999999999683636
+      },
+      "clipped_parity": {
+        "relative_l2": 7.954359818200516e-06,
+        "cosine": 0.9999999999683642
+      },
+      "passed": true
+    },
+    {
+      "mode": "compiled_liger",
+      "loss": 12.46196460723877,
+      "gradient_norm": 7655210300749312.0,
+      "forward_seconds": 42.10770068899999,
+      "forward_backward_seconds": 55.95066424899999,
+      "tokens_per_second": 73.2073524948939,
+      "peak_vram_bytes": 17909694464,
+      "timing_includes_compile": true,
+      "raw_parity": {
+        "relative_l2": 0.9147853827766166,
+        "cosine": 0.9999999029267953
+      },
+      "clipped_parity": {
+        "relative_l2": 0.00044061957413293103,
+        "cosine": 0.9999999029271993
+      },
+      "passed": false
+    }
+  ],
+  "passed": false
+}

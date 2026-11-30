@@ -1,0 +1,5 @@
+{
+  "adapter_sha256": "7aea3ba8e6f1ab5c3a63f16d8338257a605b12f39ac89b66e5a7a6d7a0033080",
+  "source_report_sha256": "c760d2436d639fa0283e0a39e7119f339b2edc9dcc0bde18c5e7e647b3e1ad5f",
+  "status": "Calibrated experimental checkpoint; long-context partial improvement, further training and final validation pending."
+}

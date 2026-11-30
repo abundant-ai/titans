@@ -1,0 +1,490 @@
+{
+  "claim": "Query/key bias removal changes fresh-key geometry while preserving values; QA untested.",
+  "seed": 28112026,
+  "rows": [
+    {
+      "id": "train/qa1/0k/807",
+      "layer": 7,
+      "key_signal_rms": 0.06555263698101044,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9763544762717359,
+      "key_cosine_zero_bias": 0.37521590612817235,
+      "value_rms_original": 0.17603982985019684,
+      "value_rms_zero_bias": 0.17603982985019684
+    },
+    {
+      "id": "train/qa1/0k/2360",
+      "layer": 7,
+      "key_signal_rms": 0.06334125250577927,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9788316009202667,
+      "key_cosine_zero_bias": 0.3859310049927564,
+      "value_rms_original": 0.17581500113010406,
+      "value_rms_zero_bias": 0.17581500113010406
+    },
+    {
+      "id": "train/qa1/0k/311",
+      "layer": 7,
+      "key_signal_rms": 0.0682498887181282,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9774949448565817,
+      "key_cosine_zero_bias": 0.4475502808015193,
+      "value_rms_original": 0.17533524334430695,
+      "value_rms_zero_bias": 0.17533524334430695
+    },
+    {
+      "id": "train/qa1/0k/4162",
+      "layer": 7,
+      "key_signal_rms": 0.06698554754257202,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9790322039826319,
+      "key_cosine_zero_bias": 0.4744847683073076,
+      "value_rms_original": 0.17566588521003723,
+      "value_rms_zero_bias": 0.17566588521003723
+    },
+    {
+      "id": "train/qa1/0k/1224",
+      "layer": 7,
+      "key_signal_rms": 0.065513476729393,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9784938448767123,
+      "key_cosine_zero_bias": 0.4260110314539952,
+      "value_rms_original": 0.17531818151474,
+      "value_rms_zero_bias": 0.17531818151474
+    },
+    {
+      "id": "train/qa1/0k/471",
+      "layer": 7,
+      "key_signal_rms": 0.07703138887882233,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9788366189212848,
+      "key_cosine_zero_bias": 0.5847936099871202,
+      "value_rms_original": 0.17543497681617737,
+      "value_rms_zero_bias": 0.17543497681617737
+    },
+    {
+      "id": "train/qa1/0k/4917",
+      "layer": 7,
+      "key_signal_rms": 0.06896403431892395,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9767350250773913,
+      "key_cosine_zero_bias": 0.4501773848055515,
+      "value_rms_original": 0.1750904768705368,
+      "value_rms_zero_bias": 0.1750904768705368
+    },
+    {
+      "id": "train/qa1/0k/3830",
+      "layer": 7,
+      "key_signal_rms": 0.06309996545314789,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9802460610751771,
+      "key_cosine_zero_bias": 0.43953018564790086,
+      "value_rms_original": 0.17552535235881805,
+      "value_rms_zero_bias": 0.17552535235881805
+    },
+    {
+      "id": "train/qa1/0k/2667",
+      "layer": 7,
+      "key_signal_rms": 0.06016092374920845,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9814098427438649,
+      "key_cosine_zero_bias": 0.4141471074036775,
+      "value_rms_original": 0.17429128289222717,
+      "value_rms_zero_bias": 0.17429128289222717
+    },
+    {
+      "id": "train/qa1/0k/3644",
+      "layer": 7,
+      "key_signal_rms": 0.05983351916074753,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9797070517074542,
+      "key_cosine_zero_bias": 0.3595900699065757,
+      "value_rms_original": 0.1739833801984787,
+      "value_rms_zero_bias": 0.1739833801984787
+    },
+    {
+      "id": "train/qa1/0k/2726",
+      "layer": 7,
+      "key_signal_rms": 0.05874459445476532,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9808199369988918,
+      "key_cosine_zero_bias": 0.3602247935909702,
+      "value_rms_original": 0.17456328868865967,
+      "value_rms_zero_bias": 0.17456328868865967
+    },
+    {
+      "id": "train/qa1/0k/3624",
+      "layer": 7,
+      "key_signal_rms": 0.062125544995069504,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9793315381901031,
+      "key_cosine_zero_bias": 0.39347306519260883,
+      "value_rms_original": 0.17578497529029846,
+      "value_rms_zero_bias": 0.17578497529029846
+    },
+    {
+      "id": "train/qa1/0k/807",
+      "layer": 14,
+      "key_signal_rms": 0.06958658248186111,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.9639469777555398,
+      "key_cosine_zero_bias": 0.25376608714650994,
+      "value_rms_original": 0.18081744015216827,
+      "value_rms_zero_bias": 0.18081744015216827
+    },
+    {
+      "id": "train/qa1/0k/2360",
+      "layer": 14,
+      "key_signal_rms": 0.08018193393945694,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.9560532950784665,
+      "key_cosine_zero_bias": 0.30631354525946836,
+      "value_rms_original": 0.18328267335891724,
+      "value_rms_zero_bias": 0.18328267335891724
+    },
+    {
+      "id": "train/qa1/0k/311",
+      "layer": 14,
+      "key_signal_rms": 0.08085190504789352,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.9474843632350237,
+      "key_cosine_zero_bias": 0.1762020442730129,
+      "value_rms_original": 0.18259862065315247,
+      "value_rms_zero_bias": 0.18259862065315247
+    },
+    {
+      "id": "train/qa1/0k/4162",
+      "layer": 14,
+      "key_signal_rms": 0.08295888453722,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.94754535798923,
+      "key_cosine_zero_bias": 0.2003824376098409,
+      "value_rms_original": 0.1808631867170334,
+      "value_rms_zero_bias": 0.1808631867170334
+    },
+    {
+      "id": "train/qa1/0k/1224",
+      "layer": 14,
+      "key_signal_rms": 0.07678980380296707,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.9541117148673011,
+      "key_cosine_zero_bias": 0.21320384892648755,
+      "value_rms_original": 0.18153116106987,
+      "value_rms_zero_bias": 0.18153116106987
+    },
+    {
+      "id": "train/qa1/0k/471",
+      "layer": 14,
+      "key_signal_rms": 0.08740568906068802,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.939023298837205,
+      "key_cosine_zero_bias": 0.17519722094052348,
+      "value_rms_original": 0.18248727917671204,
+      "value_rms_zero_bias": 0.18248727917671204
+    },
+    {
+      "id": "train/qa1/0k/4917",
+      "layer": 14,
+      "key_signal_rms": 0.07958981394767761,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.9486819171005515,
+      "key_cosine_zero_bias": 0.18362136144064792,
+      "value_rms_original": 0.18035580217838287,
+      "value_rms_zero_bias": 0.18035580217838287
+    },
+    {
+      "id": "train/qa1/0k/3830",
+      "layer": 14,
+      "key_signal_rms": 0.07620926946401596,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.9541860704801779,
+      "key_cosine_zero_bias": 0.2280825976938718,
+      "value_rms_original": 0.18108516931533813,
+      "value_rms_zero_bias": 0.18108516931533813
+    },
+    {
+      "id": "train/qa1/0k/2667",
+      "layer": 14,
+      "key_signal_rms": 0.07134639471769333,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.9646525116470653,
+      "key_cosine_zero_bias": 0.32274292253574866,
+      "value_rms_original": 0.181489497423172,
+      "value_rms_zero_bias": 0.181489497423172
+    },
+    {
+      "id": "train/qa1/0k/3644",
+      "layer": 14,
+      "key_signal_rms": 0.0627741888165474,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.9728617051599027,
+      "key_cosine_zero_bias": 0.3149169490368816,
+      "value_rms_original": 0.18136577308177948,
+      "value_rms_zero_bias": 0.18136577308177948
+    },
+    {
+      "id": "train/qa1/0k/2726",
+      "layer": 14,
+      "key_signal_rms": 0.07325872033834457,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.9623688145459707,
+      "key_cosine_zero_bias": 0.29432213584239797,
+      "value_rms_original": 0.1831255555152893,
+      "value_rms_zero_bias": 0.1831255555152893
+    },
+    {
+      "id": "train/qa1/0k/3624",
+      "layer": 14,
+      "key_signal_rms": 0.07540658861398697,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.9640548135892654,
+      "key_cosine_zero_bias": 0.35182516871546077,
+      "value_rms_original": 0.18176159262657166,
+      "value_rms_zero_bias": 0.18176159262657166
+    },
+    {
+      "id": "train/qa1/0k/807",
+      "layer": 21,
+      "key_signal_rms": 0.10789640247821808,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.9626599951213596,
+      "key_cosine_zero_bias": 0.65941529388085,
+      "value_rms_original": 0.19133713841438293,
+      "value_rms_zero_bias": 0.19133713841438293
+    },
+    {
+      "id": "train/qa1/0k/2360",
+      "layer": 21,
+      "key_signal_rms": 0.10103753209114075,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.9645371119064613,
+      "key_cosine_zero_bias": 0.6152796001973198,
+      "value_rms_original": 0.18778593838214874,
+      "value_rms_zero_bias": 0.18778593838214874
+    },
+    {
+      "id": "train/qa1/0k/311",
+      "layer": 21,
+      "key_signal_rms": 0.1033405214548111,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.9624992326946673,
+      "key_cosine_zero_bias": 0.6147729251594184,
+      "value_rms_original": 0.19132043421268463,
+      "value_rms_zero_bias": 0.19132043421268463
+    },
+    {
+      "id": "train/qa1/0k/4162",
+      "layer": 21,
+      "key_signal_rms": 0.11143261939287186,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.9520169896005329,
+      "key_cosine_zero_bias": 0.5632240175202363,
+      "value_rms_original": 0.19062624871730804,
+      "value_rms_zero_bias": 0.19062624871730804
+    },
+    {
+      "id": "train/qa1/0k/1224",
+      "layer": 21,
+      "key_signal_rms": 0.11949894577264786,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.9400964465332426,
+      "key_cosine_zero_bias": 0.5106426894449777,
+      "value_rms_original": 0.19367676973342896,
+      "value_rms_zero_bias": 0.19367676973342896
+    },
+    {
+      "id": "train/qa1/0k/471",
+      "layer": 21,
+      "key_signal_rms": 0.11789445579051971,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.9525278191288813,
+      "key_cosine_zero_bias": 0.6154358809021495,
+      "value_rms_original": 0.19358055293560028,
+      "value_rms_zero_bias": 0.19358055293560028
+    },
+    {
+      "id": "train/qa1/0k/4917",
+      "layer": 21,
+      "key_signal_rms": 0.11698909848928452,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.9443731468496818,
+      "key_cosine_zero_bias": 0.5592099021836364,
+      "value_rms_original": 0.1909792423248291,
+      "value_rms_zero_bias": 0.1909792423248291
+    },
+    {
+      "id": "train/qa1/0k/3830",
+      "layer": 21,
+      "key_signal_rms": 0.11211970448493958,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.957654109470554,
+      "key_cosine_zero_bias": 0.5961195249135125,
+      "value_rms_original": 0.1910243183374405,
+      "value_rms_zero_bias": 0.1910243183374405
+    },
+    {
+      "id": "train/qa1/0k/2667",
+      "layer": 21,
+      "key_signal_rms": 0.1208440288901329,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.935116615904631,
+      "key_cosine_zero_bias": 0.48469270334345393,
+      "value_rms_original": 0.19466035068035126,
+      "value_rms_zero_bias": 0.19466035068035126
+    },
+    {
+      "id": "train/qa1/0k/3644",
+      "layer": 21,
+      "key_signal_rms": 0.10506727546453476,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.9639907162593853,
+      "key_cosine_zero_bias": 0.6692716190494558,
+      "value_rms_original": 0.19213004410266876,
+      "value_rms_zero_bias": 0.19213004410266876
+    },
+    {
+      "id": "train/qa1/0k/2726",
+      "layer": 21,
+      "key_signal_rms": 0.09776071459054947,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.9630943327766858,
+      "key_cosine_zero_bias": 0.6229555304373858,
+      "value_rms_original": 0.1890375018119812,
+      "value_rms_zero_bias": 0.1890375018119812
+    },
+    {
+      "id": "train/qa1/0k/3624",
+      "layer": 21,
+      "key_signal_rms": 0.1092749536037445,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.9524147227543099,
+      "key_cosine_zero_bias": 0.5999830025343516,
+      "value_rms_original": 0.1874070018529892,
+      "value_rms_zero_bias": 0.1874070018529892
+    },
+    {
+      "id": "train/qa1/0k/807",
+      "layer": 27,
+      "key_signal_rms": 0.3826095163822174,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.6324592671580198,
+      "key_cosine_zero_bias": 0.3508956215653719,
+      "value_rms_original": 0.29691264033317566,
+      "value_rms_zero_bias": 0.29691264033317566
+    },
+    {
+      "id": "train/qa1/0k/2360",
+      "layer": 27,
+      "key_signal_rms": 0.36953189969062805,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.679422851869077,
+      "key_cosine_zero_bias": 0.4164008090117174,
+      "value_rms_original": 0.2766081988811493,
+      "value_rms_zero_bias": 0.2766081988811493
+    },
+    {
+      "id": "train/qa1/0k/311",
+      "layer": 27,
+      "key_signal_rms": 0.412053644657135,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.6475558259595376,
+      "key_cosine_zero_bias": 0.40826725085238363,
+      "value_rms_original": 0.31911033391952515,
+      "value_rms_zero_bias": 0.31911033391952515
+    },
+    {
+      "id": "train/qa1/0k/4162",
+      "layer": 27,
+      "key_signal_rms": 0.4554619789123535,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.6286353403348198,
+      "key_cosine_zero_bias": 0.4143173126029997,
+      "value_rms_original": 0.33535993099212646,
+      "value_rms_zero_bias": 0.33535993099212646
+    },
+    {
+      "id": "train/qa1/0k/1224",
+      "layer": 27,
+      "key_signal_rms": 0.4026680588722229,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.6333747235725024,
+      "key_cosine_zero_bias": 0.38252344490262796,
+      "value_rms_original": 0.3146192133426666,
+      "value_rms_zero_bias": 0.3146192133426666
+    },
+    {
+      "id": "train/qa1/0k/471",
+      "layer": 27,
+      "key_signal_rms": 0.4633041322231293,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.6525350455036917,
+      "key_cosine_zero_bias": 0.4601953143254555,
+      "value_rms_original": 0.3548881411552429,
+      "value_rms_zero_bias": 0.3548881411552429
+    },
+    {
+      "id": "train/qa1/0k/4917",
+      "layer": 27,
+      "key_signal_rms": 0.4249419867992401,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.6382163365230119,
+      "key_cosine_zero_bias": 0.3893896597630655,
+      "value_rms_original": 0.33180174231529236,
+      "value_rms_zero_bias": 0.33180174231529236
+    },
+    {
+      "id": "train/qa1/0k/3830",
+      "layer": 27,
+      "key_signal_rms": 0.43002021312713623,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.6246797246896368,
+      "key_cosine_zero_bias": 0.4099136016667493,
+      "value_rms_original": 0.31140926480293274,
+      "value_rms_zero_bias": 0.31140926480293274
+    },
+    {
+      "id": "train/qa1/0k/2667",
+      "layer": 27,
+      "key_signal_rms": 0.3491172790527344,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.6893522291506708,
+      "key_cosine_zero_bias": 0.40676540475087397,
+      "value_rms_original": 0.28238797187805176,
+      "value_rms_zero_bias": 0.28238797187805176
+    },
+    {
+      "id": "train/qa1/0k/3644",
+      "layer": 27,
+      "key_signal_rms": 0.3956017792224884,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.695921815495218,
+      "key_cosine_zero_bias": 0.4409085665252492,
+      "value_rms_original": 0.2877362370491028,
+      "value_rms_zero_bias": 0.2877362370491028
+    },
+    {
+      "id": "train/qa1/0k/2726",
+      "layer": 27,
+      "key_signal_rms": 0.3605102598667145,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.6488972322124352,
+      "key_cosine_zero_bias": 0.3607901352168427,
+      "value_rms_original": 0.27270469069480896,
+      "value_rms_zero_bias": 0.27270469069480896
+    },
+    {
+      "id": "train/qa1/0k/3624",
+      "layer": 27,
+      "key_signal_rms": 0.35918349027633667,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.6588717499647083,
+      "key_cosine_zero_bias": 0.3838378463102806,
+      "value_rms_original": 0.28213849663734436,
+      "value_rms_zero_bias": 0.28213849663734436
+    }
+  ],
+  "input_sha256": {
+    "validation/frozen_mac/frozen-mac-interface-20261129/fresh-four-layer-traces.pt": "a56d9e54282851b9c335ca27e0f9bdbbafbfc85beb462963471ea5e47dc983dc",
+    "validation/frozen_mac/frozen-mac-interface-20261129/result.json": "d6cd475efb31e80e5a17d3fe127b88fd09021309791f40b5a5e57e22f53d5e58"
+  }
+}

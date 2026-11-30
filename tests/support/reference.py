@@ -16,6 +16,7 @@ def reference_chunk(
     *,
     create_graph: bool = True,
     paper: bool = False,
+    anchor: tuple[Tensor, ...] | None = None,
 ) -> tuple[tuple[Tensor, ...], tuple[Tensor, ...]]:
     """Execute equations 12--14 literally, at the section 3.2 chunk evaluation point.
 
@@ -29,6 +30,7 @@ def reference_chunk(
         theta: Learning rates [batch, tokens].
         create_graph: Whether the reference must retain outer training gradients.
         paper: Evaluate residual GELU and non-affine LayerNorm before the loss.
+        anchor: Optional matrices the forget gate decays toward instead of zero.
 
     Returns:
         Final weights and momentum, retaining the outer autograd graph.
@@ -51,8 +53,11 @@ def reference_chunk(
                 eta[:, token, None, None] * old - theta[:, token, None, None] * grad
                 for old, grad in zip(current_momentum, gradient, strict=True)
             )
+            targets = anchor or tuple(0 for _ in current_weights)
             current_weights = tuple(
-                (1 - alpha[:, token, None, None]) * old + update
-                for old, update in zip(current_weights, current_momentum, strict=True)
+                (1 - alpha[:, token, None, None]) * old + alpha[:, token, None, None] * target
+                + update
+                for old, update, target in zip(current_weights, current_momentum, targets,
+                                               strict=True)
             )
     return current_weights, current_momentum

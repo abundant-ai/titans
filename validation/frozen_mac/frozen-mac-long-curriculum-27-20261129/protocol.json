@@ -1,0 +1,41 @@
+{
+  "source": "frozen-mac-calibrated-27-20261129",
+  "steps": 600,
+  "learning_rate": 2e-05,
+  "seed": 29112029,
+  "batch": "One short pair plus one complete interleaved source pair with distinct final rooms.",
+  "stages": [
+    {
+      "steps": [
+        1,
+        200
+      ],
+      "book_expansion": 1
+    },
+    {
+      "steps": [
+        201,
+        400
+      ],
+      "book_expansion": 4
+    },
+    {
+      "steps": [
+        401,
+        600
+      ],
+      "book_expansion": 16
+    }
+  ],
+  "ordinary_every": 4,
+  "question_variants": 8,
+  "alignment_weight": 0.25,
+  "positive_alignment_weight": 4.0,
+  "capacity_preflight": "Full forward/backward at the longest source before optimizer updates; unchanged phi and zero Qwen gradients required.",
+  "full_graph": true,
+  "qwen_frozen": true,
+  "mac_unchanged": true,
+  "gpus": 1,
+  "selection": "Fixed final update. Development at 200-step intervals is observational; no reserved evaluation or checkpoint selection.",
+  "data_audit": "../expanded-curriculum-check-20261129.json"
+}

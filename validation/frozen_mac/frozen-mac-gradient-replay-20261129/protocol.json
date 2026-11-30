@@ -1,0 +1,22 @@
+{
+  "source": "frozen-mac-long-curriculum-27-20261129",
+  "reference": "frozen-mac-calibrated-27-20261129",
+  "restored_step": 400,
+  "restores": [
+    "all phi",
+    "AdamW state",
+    "sampler RNG"
+  ],
+  "maximum_replayed_updates": 50,
+  "failing_update_applied": false,
+  "diagnostics": [
+    "actual weight/momentum backward adjoints, unmodified",
+    "autograd anomaly detection",
+    "loss scales 2^-16, 2^-32, 2^-64 until finite",
+    "normalized gradient-direction parity at half the first finite scale"
+  ],
+  "all_diagnostic_passes": "No optimizer updates; source text, forward MAC and full gradient horizon unchanged.",
+  "checkpoint_sha256": "1a648a7f51a3900b1033fb935c69b0b32c9700e7147c60227989e70c84fee45f",
+  "gpus": 1,
+  "reserved_evaluation": false
+}

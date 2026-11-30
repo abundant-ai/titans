@@ -1,0 +1,24 @@
+[
+  {
+    "step": 418,
+    "attempts": [
+      {
+        "loss_scale": 1.0,
+        "loss": 3.8973073959350586,
+        "finite": false
+      },
+      {
+        "loss_scale": 1.52587890625e-05,
+        "loss": 3.8973073959350586,
+        "finite": true,
+        "unscaled_gradient_norm": 2.6619122801715812e+40
+      }
+    ],
+    "ids": [
+      "train/qa1/0k/1087/all-people/Daniel/variant/please",
+      "train/qa1/0k/1087/all-people/John/variant/what_room",
+      "train/qa1/interleaved2k-expanded16/1991/all-people/Daniel/variant/trailing_newline",
+      "train/qa1/interleaved2k-expanded16/1991/all-people/John/variant/now"
+    ]
+  }
+]

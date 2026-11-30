@@ -1,0 +1,17 @@
+{
+  "pytest": {
+    "command": ".venv/bin/pytest -q tests/test_mac_balanced_ordinary.py tests/test_mac_verification.py",
+    "passed": 11,
+    "seconds": 0.43
+  },
+  "ruff": {
+    "files": [
+      "checks/frozen_mac/balanced_ordinary.py",
+      "checks/frozen_mac/sandbox_worker.py",
+      "checks/run_frozen_mac_sandbox.py",
+      "tests/test_mac_balanced_ordinary.py",
+      "tests/test_mac_verification.py"
+    ],
+    "passed": true
+  }
+}

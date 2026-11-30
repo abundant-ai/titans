@@ -2,6 +2,49 @@
 
 The reports below describe the revisions that produced them. The serving-engine and CUDA graph measurements are historical. Current training and inference run locally in PyTorch.
 
+## Frozen Qwen on BABILong, 2026-11-27
+
+The [post-training experiment](../docs/babilong_posttraining.md) compares both
+memory reads and inference-time writes on the archived checkpoint and two
+600-step repairs. The [paired measurements](babilong_mac_repair.json) include
+held-out answers, controls and the weight-exchange probe. The
+[full-width memory oracle](babilong_memory_oracle.json) checks the update against
+independent autograd and measures precision on recorded document activations.
+
+## Qwen-tokenized post-training, 2026-11-20
+
+The larger default has **1,149,590,787 registered parameters**. The CPU suite
+passes 318 tests, including answer-only masking, first-answer alignment,
+differentiable document writes, branch isolation, both frozen and trainable
+backbones, custom protocols, and checkpoint compatibility.
+
+The [initial H100 comparison](h100_posttraining_compiled.json) used one
+4,096-token block: real PG19 document text plus a formatted QA with nine
+supervised answer/closing tokens. All model parameters were differentiable;
+execution was FP32 with TF32 disabled. No optimizer was created or stepped.
+
+| Mode | Forward/backward | Peak allocated VRAM | Raw gradient relative L2 | Clipped gradient relative L2 |
+| --- | ---: | ---: | ---: | ---: |
+| Native PyTorch | 6.922 s | 16.66 GiB | Reference | Reference |
+| Liger SwiGLU and fused cross-entropy | 6.844 s | 16.71 GiB | 0.00125% | 0.00080% |
+| Liger plus compilation | 55.951 s, including compilation | 16.68 GiB | 91.48% | 0.04406% |
+
+Native and Liger losses were both 12.4617529. The compiled loss was 12.4619646,
+outside the 1e-4 comparison tolerance. That path failed; clipping does not turn
+it into a passed check. New models now default to `compile_kernels=False`.
+Compilation remains an explicit, unvalidated option for this workload.
+
+The native raw gradient norm was about 8.98e16, finite but large. Norm-1 clipping
+ran on the actual gradients. These checks establish a bounded numerical
+comparison, not convergence or QA quality. Timings are single samples excluding
+model loading, CPU diagnostics, clipping and optimizer work; they do not establish
+a meaningful speed advantage between native and Liger.
+
+A [final rerun](h100_posttraining_rerun.json) of only native and Liger was queued
+after the remaining integration changes. Modal did not allocate a worker within
+the 300-second wait, so the launcher cancelled it and recorded validation as
+pending. The completed measurements above remain the evidence for those paths.
+
 ## Joint pretraining
 
 The joint-training extension passes **131 CPU tests**, Ruff, and an isolated

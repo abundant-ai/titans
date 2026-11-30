@@ -1,0 +1,27 @@
+device NVIDIA H100 80GB HBM3
+native checkpoint reload verified /runs/frozen-mac-long-verified-27-20261129/checkpoint
+reloaded development {'correct': 60, 'strict_correct': 60, 'n': 60, 'reset_memory': False}
+public inference parity verified 12
+control stored {'correct': 72, 'n': 72, 'follows_donor': 72, 'swapped_sources': 0}
+control empty {'correct': 14, 'n': 72, 'follows_donor': 14, 'swapped_sources': 0}
+control initial-context {'correct': 69, 'n': 72, 'follows_donor': 69, 'swapped_sources': 0}
+control initial-gate {'correct': 72, 'n': 72, 'follows_donor': 72, 'swapped_sources': 0}
+control both-initial {'correct': 14, 'n': 72, 'follows_donor': 14, 'swapped_sources': 0}
+control swapped {'correct': 0, 'n': 72, 'follows_donor': 72, 'swapped_sources': 72}
+control stored {'correct': 54, 'n': 60, 'follows_donor': 54, 'swapped_sources': 0}
+control empty {'correct': 10, 'n': 60, 'follows_donor': 10, 'swapped_sources': 0}
+control swapped {'correct': 0, 'n': 60, 'follows_donor': 57, 'swapped_sources': 60}
+reserved progress 5 69 0k {'ordinary': {'correct': 4, 'n': 5}, 'ordinary_temporary': {'correct': 5, 'n': 5}, 'matrices_only': {'correct': 5, 'n': 5}, 'matrices_only_temporary': {'correct': 5, 'n': 5}, 'empty': {'correct': 0, 'n': 5}, 'source_writes_disabled': {'correct': 2, 'n': 5}}
+reserved progress 10 69 0k {'ordinary': {'correct': 8, 'n': 10}, 'ordinary_temporary': {'correct': 10, 'n': 10}, 'matrices_only': {'correct': 10, 'n': 10}, 'matrices_only_temporary': {'correct': 10, 'n': 10}, 'empty': {'correct': 0, 'n': 10}, 'source_writes_disabled': {'correct': 5, 'n': 10}}
+reserved progress 15 69 0k {'ordinary': {'correct': 10, 'n': 15}, 'ordinary_temporary': {'correct': 15, 'n': 15}, 'matrices_only': {'correct': 15, 'n': 15}, 'matrices_only_temporary': {'correct': 15, 'n': 15}, 'empty': {'correct': 0, 'n': 15}, 'source_writes_disabled': {'correct': 7, 'n': 15}}
+reserved progress 20 69 2k {'ordinary': {'correct': 1, 'n': 2}, 'ordinary_temporary': {'correct': 1, 'n': 2}, 'matrices_only': {'correct': 2, 'n': 2}, 'matrices_only_temporary': {'correct': 2, 'n': 2}, 'empty': {'correct': 0, 'n': 2}, 'source_writes_disabled': {'correct': 0, 'n': 2}}
+reserved progress 25 69 2k {'ordinary': {'correct': 6, 'n': 7}, 'ordinary_temporary': {'correct': 6, 'n': 7}, 'matrices_only': {'correct': 7, 'n': 7}, 'matrices_only_temporary': {'correct': 7, 'n': 7}, 'empty': {'correct': 0, 'n': 7}, 'source_writes_disabled': {'correct': 1, 'n': 7}}
+reserved progress 30 69 2k {'ordinary': {'correct': 10, 'n': 12}, 'ordinary_temporary': {'correct': 10, 'n': 12}, 'matrices_only': {'correct': 12, 'n': 12}, 'matrices_only_temporary': {'correct': 12, 'n': 12}, 'empty': {'correct': 0, 'n': 12}, 'source_writes_disabled': {'correct': 2, 'n': 12}}
+reserved progress 35 69 2k {'ordinary': {'correct': 15, 'n': 17}, 'ordinary_temporary': {'correct': 15, 'n': 17}, 'matrices_only': {'correct': 15, 'n': 17}, 'matrices_only_temporary': {'correct': 16, 'n': 17}, 'empty': {'correct': 0, 'n': 17}, 'source_writes_disabled': {'correct': 2, 'n': 17}}
+reserved progress 40 69 4k {'ordinary': {'correct': 2, 'n': 4}, 'ordinary_temporary': {'correct': 2, 'n': 4}, 'matrices_only': {'correct': 1, 'n': 4}, 'matrices_only_temporary': {'correct': 1, 'n': 4}, 'empty': {'correct': 0, 'n': 4}, 'source_writes_disabled': {'correct': 0, 'n': 4}}
+reserved progress 45 69 4k {'ordinary': {'correct': 6, 'n': 9}, 'ordinary_temporary': {'correct': 6, 'n': 9}, 'matrices_only': {'correct': 6, 'n': 9}, 'matrices_only_temporary': {'correct': 6, 'n': 9}, 'empty': {'correct': 0, 'n': 9}, 'source_writes_disabled': {'correct': 1, 'n': 9}}
+reserved progress 50 69 4k {'ordinary': {'correct': 9, 'n': 14}, 'ordinary_temporary': {'correct': 9, 'n': 14}, 'matrices_only': {'correct': 11, 'n': 14}, 'matrices_only_temporary': {'correct': 11, 'n': 14}, 'empty': {'correct': 0, 'n': 14}, 'source_writes_disabled': {'correct': 1, 'n': 14}}
+reserved progress 55 69 16k {'ordinary': {'correct': 1, 'n': 1}, 'ordinary_temporary': {'correct': 1, 'n': 1}, 'matrices_only': {'correct': 1, 'n': 1}, 'matrices_only_temporary': {'correct': 1, 'n': 1}, 'empty': {'correct': 0, 'n': 1}, 'source_writes_disabled': {'correct': 0, 'n': 1}}
+reserved progress 60 69 16k {'ordinary': {'correct': 5, 'n': 6}, 'ordinary_temporary': {'correct': 5, 'n': 6}, 'matrices_only': {'correct': 5, 'n': 6}, 'matrices_only_temporary': {'correct': 5, 'n': 6}, 'empty': {'correct': 0, 'n': 6}, 'source_writes_disabled': {'correct': 0, 'n': 6}}
+reserved progress 65 69 64k {'ordinary': {'correct': 1, 'n': 1}, 'ordinary_temporary': {'correct': 1, 'n': 1}, 'matrices_only': {'correct': 1, 'n': 1}, 'matrices_only_temporary': {'correct': 1, 'n': 1}, 'empty': {'correct': 0, 'n': 1}, 'source_writes_disabled': {'correct': 0, 'n': 1}}
+experiment complete frozen-mac-long-verified-27-20261129

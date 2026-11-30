@@ -67,8 +67,9 @@ Active memory and retrieval cursors continue independently of ordinary KV resets
 
 `RuntimeConfig.memory_layers` lists the zero-based decoder-layer indices where
 the runtime creates a memory module and its connection. In a 24-layer decoder,
-the valid indices are 0 through 23. The default `memory_layers=(0,)` selects
-only the first decoder layer.
+the valid indices are 0 through 23. Leaving it unset selects the backbone's default:
+**every block for the scratch decoder**, as in the paper, and block 0 for pretrained
+Qwen. The model stores the resolved tuple, so checkpoints are always explicit.
 
 | Configuration for a 24-layer decoder | Selected layers |
 | --- | --- |
@@ -76,7 +77,7 @@ only the first decoder layer.
 | `memory_layers=(0, 6, 12, 18)` | Four layers spread through the decoder |
 | `memory_layers=tuple(range(24))` | All 24 layers |
 
-With the default MAC connection, the first configuration produces this stack.
+With the default MAC connection, `memory_layers=(0,)` produces this stack.
 
 ```text
 Token embeddings
@@ -99,7 +100,9 @@ feed-forward network still follows this operation. Unselected layers execute
 the runtime's ordinary sliding-window attention with the persistent prefix.
 
 `connection_factory` determines the connection used at the selected indices.
-Its default is MAC. Supplying `titans_mag_connection` chooses MAG at those
+Its default is MAC with the identity-centered gate `1 + tanh(read)` for both
+decoders. `titans_mac_connection` selects the earlier `silu(read)` gate, which starts
+near 0.005 and would mute every block's attention in an every-block scratch model. Supplying `titans_mag_connection` chooses MAG at those
 indices, and a custom factory can choose a different connection for each
 `layer_index`. The factory receives `(layer_index, hidden_size)`.
 
@@ -120,7 +123,10 @@ then read the updated memory to gate the output.
 
 A new MAC model starts each **512-real-token segment** with a differentiable
 copy of the incoming memory. Each token queries that copy using its own input
-and the retrieval convolution's causal history. The MAC layer attends to
+and the retrieval convolution's causal history. That history continues from the
+preceding segment's retrieval reads (`mac_read_history="cursor"`). Checkpoints
+written before format 6 keep `"live"`, where a new segment inherited the write
+path's history of projected attention outputs for its first two queries. The MAC layer attends to
 `prefix, r1, x1, r2, x2, …` using segment-local rotary positions. Token 100
 can attend to the first 100 retrievals and real tokens. Token 513 starts with
 fresh segment KV and keeps the persistent prefix. Other layers use their usual
@@ -131,6 +137,23 @@ gates. The built-in memory commits after 16 writes. Token 15 reads the old
 weights. Token 16 reads the newly committed weights with the same query it
 computed before the write. Each token uses that read to gate its attention
 output. Incomplete writes carry across documents and prefill calls.
+
+On every fresh model the multiplier is `1 + tanh(read)`. A zero read passes the
+attention output through, and the derivative with respect to the read is still one.
+Earlier scratch and Qwen MAC checkpoints that saved `silu(read)` retain it when
+loaded normally.
+
+Fresh pretrained MAC and every fresh scratch model use a 65,536-token initial forget
+half-life at zero input. The paper's rule is unchanged; only the gate's starting bias is
+chosen. With the historical 103-token half-life, a scratch model's memory matrices shrink
+within one 4,096-token block. The memory's LayerNorm hides that shrinkage from reads while
+its gradients grow, and backpropagation through the block overflowed: gradient norms of
+about 1e12 for one memory layer and 1e20 with memory in every block.
+Use `TitansConfig(initial_forget_half_life=...)` to choose a different horizon.
+For an older Qwen MAC checkpoint, `TitansModel.load_pretrained(path, upgrade_pretrained_mac=True)`
+opts into the new gate and shifts the learned forget bias by the change in its
+initial logit. It preserves an explicitly recorded half-life. Save to a new
+directory to keep the conversion. Both gates use the same retrieval slots and positions.
 
 A question can arrive halfway through either interval. Its branch copies the
 segment cache, retrieval cursor and live memory, including pending writes.
@@ -164,7 +187,8 @@ segment offset across calls and gradient detachment.
 from formats 1 and 2 restore residual connections automatically; format 3 saves
 connection types and weights. Formats 1–3 restore historical one-token MAC segments
 and the saved write chunk (one when absent). Format 4 records the segment length,
-shared causal retrieval policy and each built-in memory configuration. The corrected
+shared causal retrieval policy and each built-in memory configuration. Format 6
+records `mac_read_history`; a file without it loads as `"live"`. The corrected
 convolution read can change historical MAC predictions. Custom connections require an explicit factory when
 loading. A checkpoint never imports arbitrary code from its metadata.
 
@@ -184,6 +208,12 @@ projection. Splitting its channels gives query, key and value, and L2
 normalization produces the final query. These projection parameters belong to
 the outer-trained shared parameters. Each arriving token gets its own query.
 
+The memory network's own matrices are trained only by the inner write rule. Each
+stream copies them from a fixed random starting memory that is stored with the model
+and excluded from `shared_parameters()`. A checkpoint that saved trained starting
+matrices loads them unchanged; later training does not update them. The start cannot
+be zero, because the write gradient of both matrices would then vanish.
+
 For the pre-attention MAC read, that query reads the segment-start snapshot.
 The attention output supplies a second projected query for the post-write gate.
 A 16-token write chunk shares its gradient evaluation weights; its tokens still
@@ -201,8 +231,8 @@ Runtime inference keeps learned embeddings fixed while fast memory adapts.
 
 ## Layer-placement experiments
 
-The following are candidate configurations for comparing placement. The current
-default remains `memory_layers=(0,)`.
+The following are candidate configurations for comparing placement. The scratch
+default is every block; the Qwen default remains `memory_layers=(0,)`.
 
 | Backbone | Four distributed layers | All layers |
 | --- | --- | --- |

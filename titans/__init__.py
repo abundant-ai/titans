@@ -21,8 +21,11 @@ from titans.core.protocols import (
 from titans.core.types import (
     Answer,
     AnswerConfig,
+    AnswerTokens,
     Document,
     LearningResult,
+    Observe,
+    PostTrainingBlock,
     Question,
     RuntimeConfig,
     TrainingConfig,
@@ -30,12 +33,15 @@ from titans.core.types import (
     TrainingQuestion,
     TrainingResult,
 )
+from titans.data.posttraining import pack_posttraining, posttraining_blocks, prepare_answer
 from titans.methods.titans import (
+    PretrainedMACConnection,
     TitansArchitecture,
     TitansConfig,
     TitansMACConnection,
     TitansMAGConnection,
     TitansModel,
+    pretrained_mac_connection,
     titans,
     titans_mac_connection,
     titans_mag_connection,
@@ -47,7 +53,9 @@ from titans.training.learning import GradientUpdate, cross_entropy
 from titans.training.pretraining import pretraining_batches
 
 __all__ = [
+    "AnswerTokens", "Observe", "PostTrainingBlock", "pack_posttraining", "posttraining_blocks", "prepare_answer",
     "pretraining_batches",
+    "PretrainedMACConnection", "pretrained_mac_connection",
     "TitansMACConnection", "titans_mac_connection",
     "BackboneConnection", "ConnectionContext", "ConnectionExecution", "ConnectionFactory", "ConnectionPlan",
     "MemoryArchitecture", "TitansArchitecture", "TitansMAGConnection", "ResidualConnection",

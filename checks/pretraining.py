@@ -14,7 +14,7 @@ from transformers import LlamaForCausalLM, PreTrainedTokenizerFast
 
 from titans import TitansConfig, TitansModel
 from titans.optim.gpu_ops import liger_loss
-from titans.runtime.backbones import scratch_config
+from titans.runtime.backbones import legacy_scratch_config as scratch_config
 
 
 def run_pretraining_checks() -> dict[str, object]:
@@ -35,7 +35,7 @@ def run_pretraining_checks() -> dict[str, object]:
     targets = torch.tensor(ids[1:], device="cuda")
     model.backbone.requires_grad_(True)
     watched = ("backbone.lm_head.weight", "backbone.model.layers.0.self_attn.q_proj.weight",
-               "memories.0.qkv.weight", "memories.0.initial_weights.0")
+               "memories.0.qkv.weight", "memories.0.conv.weight")
     gradients = {}
     losses = []
     gradient_errors = {}

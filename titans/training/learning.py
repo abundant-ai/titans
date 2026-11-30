@@ -19,6 +19,7 @@ from titans.core.protocols import (
     UpdateRule,
 )
 from titans.core.types import LearningResult, Question
+from titans.data.chat import answer_tokens
 from titans.runtime.state import StreamState
 
 if TYPE_CHECKING:
@@ -137,6 +138,10 @@ def feedback_tokens(
     """
     if not target_answer.strip():
         raise ValueError("Feedback requires a nonempty target answer")
+    if model.prompt_format == "qwen_chat_v1":
+        ids, mask = answer_tokens(model.tokenizer, question.text, target_answer, model.prompt_format)
+        first, last = mask.index(1), len(mask) - mask[::-1].index(1)
+        return ids[:first], ids[first:last]
     prompt = model._question_tokens(question)
     targets = model.tokenizer.encode(target_answer, add_special_tokens=False)
     if model.tokenizer.eos_token_id is not None:

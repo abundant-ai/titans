@@ -23,8 +23,8 @@ from titans.runtime.backbones import scratch_config, validate_backbone
 def test_fixed_backbone_configuration() -> None:
     """Validate exact decoder settings without allocating hundreds of millions of weights."""
     config = scratch_config()
-    assert (config.num_hidden_layers, config.hidden_size, config.num_attention_heads) == (24, 1024, 16)
-    assert (config.intermediate_size, config.num_key_value_heads, config.vocab_size) == (2816, 16, 32000)
+    assert (config.num_hidden_layers, config.hidden_size, config.num_attention_heads) == (24, 1536, 16)
+    assert (config.intermediate_size, config.num_key_value_heads, config.vocab_size) == (4096, 16, 151936)
     assert validate_backbone(config) == "scratch"
     config.num_hidden_layers = 12
     with pytest.raises(ValueError, match="fixed scratch"):
@@ -33,7 +33,7 @@ def test_fixed_backbone_configuration() -> None:
         validate_backbone(Qwen2Config(hidden_size=128))
     with torch.device("meta"):
         backbone = LlamaForCausalLM(scratch_config())
-    assert sum(p.numel() for p in backbone.parameters()) == 373867520
+    assert sum(p.numel() for p in backbone.parameters()) == 1146299904
 
 
 @pytest.mark.parametrize("model_id", ["meta-llama/Llama-2-7b-hf", "Qwen/Qwen2.5-0.5B-Instruct", "/tmp/backbone"])

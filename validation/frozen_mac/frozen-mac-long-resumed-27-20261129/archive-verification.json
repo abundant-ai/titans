@@ -1,0 +1,30 @@
+[
+  {
+    "module": "checks/frozen_mac/scaled_backward.py",
+    "archive_matches_launch": true
+  },
+  {
+    "module": "checks/frozen_mac/alignment.py",
+    "archive_matches_launch": true
+  },
+  {
+    "module": "checks/frozen_mac/continuation.py",
+    "archive_matches_launch": true
+  },
+  {
+    "module": "checks/frozen_mac/query_variants.py",
+    "archive_matches_launch": true
+  },
+  {
+    "module": "checks/frozen_mac/curriculum.py",
+    "archive_matches_launch": true
+  },
+  {
+    "module": "checks/run_frozen_mac_sandbox.py",
+    "archive_matches_launch": true
+  },
+  {
+    "module": "checks/frozen_mac/sandbox_worker.py",
+    "archive_matches_launch": true
+  }
+]

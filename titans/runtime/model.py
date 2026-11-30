@@ -6,6 +6,7 @@ import tempfile
 import uuid
 from collections.abc import Iterable
 from dataclasses import asdict, fields, replace
+from itertools import chain
 from pathlib import Path
 from typing import TYPE_CHECKING, Self, final
 
@@ -38,20 +39,34 @@ from titans.core.types import (
     Answer,
     AnswerConfig,
     Document,
+    Observe,
+    PostTrainingBlock,
     Question,
     RuntimeConfig,
     TrainingConfig,
     TrainingEpisode,
     TrainingResult,
 )
+from titans.data.chat import (
+    default_format,
+    format_metadata,
+    generation_stop_ids,
+    question_tokens,
+    tokenizer_fingerprint,
+)
+from titans.data.posttraining import document_tokens, posttraining_blocks
 from titans.runtime.backbones import (
-    LLAMA_TOKENIZER,
     PRETRAINED_BACKBONE,
+    TOKENIZER_ID,
+    TOKENIZER_REVISION,
     scratch_config,
     validate_backbone,
 )
 from titans.runtime.connections import ResidualConnection, residual_connection
 from titans.runtime.state import AttentionState, StreamState
+
+# Largest stream position whose rotary phase the host's float32 product still resolves.
+ROTARY_FLOAT32_LIMIT = 2 ** 18
 
 if TYPE_CHECKING:
     from titans.core.types import LearningResult
@@ -92,8 +107,6 @@ class ContinualModel(nn.Module):
         super().__init__()
         if not isinstance(backbone, (LlamaForCausalLM, Qwen2ForCausalLM)):
             raise ValueError("Only LlamaForCausalLM and Qwen2ForCausalLM backbones are supported")
-        if max(config.memory_layers) >= len(backbone.model.layers):
-            raise ValueError("memory_layers contains an index outside the backbone")
         if len({p.device for p in backbone.parameters()}) != 1:
             raise ValueError("Sharded device maps are not supported")
         rope = backbone.config.rope_scaling or {}
@@ -103,25 +116,50 @@ class ContinualModel(nn.Module):
         if getattr(backbone, "is_quantized", False):
             raise ValueError("Quantized backbones are not supported")
         self.backbone_kind = validate_backbone(backbone.config)
+        if config.memory_layers is None:
+            # The paper places memory in every block. A pretrained decoder keeps one layer.
+            layers = (tuple(range(len(backbone.model.layers)))
+                      if self.backbone_kind == "scratch" else (0,))
+            config = replace(config, memory_layers=layers)
+        if max(config.memory_layers) >= len(backbone.model.layers):
+            raise ValueError("memory_layers contains an index outside the backbone")
         self.backbone = backbone
         self.tokenizer = tokenizer
+        self.prompt_format = default_format(tokenizer)
         self.config = config
         parameter = backbone.model.embed_tokens.weight
         if memory_factory is not None and memory_architecture is not None:
             raise ValueError("Supply memory_architecture or legacy memory_factory, not both")
         if memory_factory is None and memory_architecture is None:
-            from titans.methods.titans import TitansArchitecture, TitansConfig
+            from titans.methods.titans import (
+                PRETRAINED_FORGET_HALF_LIFE,
+                TitansArchitecture,
+                TitansConfig,
+                pretrained_mac_connection,
+            )
 
             memory_config = config if isinstance(config, TitansConfig) else TitansConfig(
-                compile_kernels=config.compile_kernels,
+                memory_layers=config.memory_layers, compile_kernels=config.compile_kernels,
+                mac_read_history=config.mac_read_history,
             )
+            # A scratch model always starts with slow forgetting. With the historical
+            # 103-token half-life the matrices shrink within a 4,096-token block, and the
+            # LayerNorm memory's gradients then grow until backpropagation overflows.
+            if memory_config.initial_forget_half_life is None and (
+                    self.backbone_kind == "scratch"
+                    or connection_factory in (None, pretrained_mac_connection)):
+                memory_config = replace(memory_config, initial_forget_half_life=PRETRAINED_FORGET_HALF_LIFE)
+                if isinstance(config, TitansConfig):
+                    self.config = memory_config
             memory_architecture = TitansArchitecture(memory_config)
         architecture = memory_architecture or memory_factory
         assert architecture is not None
         if connection_factory is None:
-            from titans.methods.titans import titans_mac_connection
+            from titans.methods.titans import pretrained_mac_connection
 
-            connection_factory = titans_mac_connection
+            # Identity-centered for both decoders: with memory in every scratch block,
+            # the silu(read) gate would start all attention near zero.
+            connection_factory = pretrained_mac_connection
         self.connections = nn.ModuleDict({
             str(index): connection_factory(index, backbone.config.hidden_size)
             for index in config.memory_layers
@@ -181,11 +219,13 @@ class ContinualModel(nn.Module):
             raise ValueError("Only " + PRETRAINED_BACKBONE + " is supported; use load_pretrained for library checkpoints")
         backbone = AutoModelForCausalLM.from_pretrained(
             str(model_name_or_path), dtype=dtype, local_files_only=local_files_only,
-            attn_implementation="sdpa",
+            attn_implementation="sdpa", revision=TOKENIZER_REVISION,
         ).to(device)
         tokenizer = AutoTokenizer.from_pretrained(
-            str(model_name_or_path), local_files_only=local_files_only,
+            str(model_name_or_path), local_files_only=local_files_only, revision=TOKENIZER_REVISION,
         )
+        tokenizer.init_kwargs["revision"] = TOKENIZER_REVISION
+        tokenizer.init_kwargs["titans_tokenizer_id"] = TOKENIZER_ID
         return cls(backbone, tokenizer, config, memory_factory=memory_factory,
                    memory_architecture=memory_architecture, connection_factory=connection_factory)
 
@@ -198,7 +238,7 @@ class ContinualModel(nn.Module):
         device: str = "cpu", dtype: torch.dtype = torch.float32,
         seed: int = 0, local_files_only: bool = False,
     ) -> Self:
-        """Initialize the fixed Llama-style decoder and its memory from scratch.
+        """Initialize the 24-layer, 1536-wide paper backbone with Qwen tokenization.
 
         Args:
             config: Memory placement and execution settings; no decoder overrides.
@@ -208,15 +248,18 @@ class ContinualModel(nn.Module):
             device: Single initialization and execution device.
             dtype: Floating-point parameter storage dtype.
             seed: Reproducible initialization seed, isolated from the caller's RNG.
-            local_files_only: Require the fixed Llama 2 tokenizer in the local cache.
+            local_files_only: Require the pinned Qwen tokenizer in the local cache.
 
         Returns:
             An evaluation model whose fit default jointly trains backbone and phi.
         """
-        tokenizer = AutoTokenizer.from_pretrained(LLAMA_TOKENIZER,
+        tokenizer = AutoTokenizer.from_pretrained(TOKENIZER_ID, revision=TOKENIZER_REVISION,
                                                   local_files_only=local_files_only)
-        if len(tokenizer) != 32000:
-            raise ValueError("Scratch training requires the fixed 32K Llama 2 tokenizer")
+        tokenizer.init_kwargs["revision"] = TOKENIZER_REVISION
+        tokenizer.init_kwargs["titans_tokenizer_id"] = TOKENIZER_ID
+        if (default_format(tokenizer) != "qwen_chat_v1"
+                or max(tokenizer.get_vocab().values()) >= scratch_config().vocab_size):
+            raise ValueError("Scratch training requires the pinned Qwen tokenizer and vocabulary")
         target = torch.device(device)
         devices = ([target.index if target.index is not None else torch.cuda.current_device()]
                    if target.type == "cuda" else [])
@@ -344,6 +387,41 @@ class ContinualModel(nn.Module):
         kept_positions = torch.cat((key_positions[:prefix_count], key_positions[tail_start:]))
         return output, AttentionState(kept_keys, kept_values, kept_positions)
 
+    def _rotary(self, reference: Tensor, start: int, count: int) -> tuple[Tensor, Tensor]:
+        """Return rotary cosine and sine tables that stay accurate at any stream position.
+
+        Args:
+            reference: Tensor giving the target device and dtype.
+            start: First absolute position, as a host integer.
+            count: Number of consecutive positions.
+
+        Returns:
+            Tables shaped [1, count, head_dim]. Positions below ROTARY_FLOAT32_LIMIT use
+            the host module unchanged. Later positions form position * frequency in
+            float64, because the float32 product loses the fractional phase: adjacent
+            tokens rotate by the wrong angle and merge entirely past 2**24. Each
+            position is handled alone, so splitting a stream never changes a table.
+        """
+        rope = self.backbone.model.rotary_emb
+        device = reference.device
+        exact = min(max(ROTARY_FLOAT32_LIMIT - start, 0), count)
+        tables: list[tuple[Tensor, Tensor]] = []
+        if exact:
+            tables.append(rope(reference, torch.arange(start, start + exact, device=device)[None, :]))
+        if exact < count:
+            host = torch.device("cpu") if device.type == "mps" else device
+            with torch.no_grad(), torch.autocast(host.type, enabled=False):
+                positions = torch.arange(start + exact, start + count, device=host,
+                                         dtype=torch.float64)
+                angles = positions[:, None] * rope.inv_freq.float().double().to(host)[None, :]
+                angles = torch.cat((angles, angles), dim=-1)[None]
+                tables.append(tuple((table * rope.attention_scaling).to(
+                    device=device, dtype=reference.dtype) for table in (angles.cos(), angles.sin())))
+        if len(tables) == 1:
+            return tables[0]
+        return (torch.cat((tables[0][0], tables[1][0]), dim=1),
+                torch.cat((tables[0][1], tables[1][1]), dim=1))
+
     def _connection_executions(self, position: int, tokens: int) -> dict[int, ConnectionExecution]:
         """Collect and validate connection-owned causal execution requirements.
 
@@ -413,7 +491,7 @@ class ContinualModel(nn.Module):
             return outputs[-1] if last_only else torch.cat(outputs, dim=1)
         positions = torch.arange(state._position, state._position + embeddings.shape[1],
                                  device=embeddings.device)
-        rotary = self.backbone.model.rotary_emb(embeddings, positions[None, :])
+        rotary = self._rotary(embeddings, state._position, embeddings.shape[1])
         hidden = embeddings
         # Keep normalization and rotary arithmetic native across optimization modes.
         use_liger = self.config.use_liger and hidden.device.type == "cuda"
@@ -428,7 +506,11 @@ class ContinualModel(nn.Module):
             if connection is not None:
                 if execution.snapshot_memory:
                     if index not in state._retrieval:
-                        state._retrieval[index] = state._memory[index].copy()
+                        cursor = state._memory[index].copy()
+                        previous = state._retired.pop(index, None)
+                        if previous is not None:
+                            cursor.resume_reads(previous)
+                        state._retrieval[index] = cursor
                 plan = connection.prepare_block(
                     context, self.memories[str(index)], state._memory[index],
                     retrieval=state._retrieval.get(index), write=write,
@@ -454,8 +536,7 @@ class ContinualModel(nn.Module):
                 count = embeddings.shape[1] + extra
                 first = execution.position_start
                 local_positions = torch.arange(first, first + count, device=hidden.device)
-                local_rotary = self.backbone.model.rotary_emb(plan.attention_input,
-                                                              local_positions[None, :])
+                local_rotary = self._rotary(plan.attention_input, first, count)
                 next_position = first + count
             attended, cache = self._local_attention(
                 layer, plan.attention_input if plan is not None else normalized,
@@ -467,7 +548,12 @@ class ContinualModel(nn.Module):
                     n = self.config.persistent_tokens
                     cache = AttentionState(cache.keys[:, :, :n].clone(), cache.values[:, :, :n].clone(),
                                            cache.positions[:n].clone())
-                    state._retrieval.pop(index, None)
+                    finished = state._retrieval.pop(index, None)
+                    # Live memory's convolution history belongs to the write path. Keep
+                    # the finished cursor so the next segment's reads continue their own.
+                    if (finished is not None and self.config.mac_read_history == "cursor"
+                            and hasattr(finished, "resume_reads")):
+                        state._retired[index] = finished
                 first_token = extra if execution.token_start is None else execution.token_start
                 attended = attended[:, first_token::execution.token_stride]
                 if attended.shape != hidden.shape:
@@ -554,11 +640,9 @@ class ContinualModel(nn.Module):
             document: Text and identifier to ingest, in arrival order.
 
         Returns:
-            Tokens for the document header, body and trailing newline.
+            Raw text plus a document separator for chat models, or the historical wrapper.
         """
-        return self.tokenizer.encode(
-            f"\nDocument {document.document_id}:\n{document.text}\n", add_special_tokens=False,
-        )
+        return document_tokens(self.tokenizer, document, self.prompt_format)
 
     def _question_tokens(self, question: Question) -> list[int]:
         """Encode the same question prompt for training and inference.
@@ -567,9 +651,9 @@ class ContinualModel(nn.Module):
             question: The question text; its ID is metadata only.
 
         Returns:
-            Tokens ending with the answer prefix.
+            Tokens ending with the assistant opening, or the legacy answer prefix.
         """
-        return self.tokenizer.encode(f"\nQuestion: {question.text}\nAnswer:", add_special_tokens=False)
+        return question_tokens(self.tokenizer, question.text, self.prompt_format)
 
     @final
     @torch.no_grad()
@@ -643,6 +727,8 @@ class ContinualModel(nn.Module):
         generated: list[int] = []
         eos = self.backbone.generation_config.eos_token_id
         eos_ids = set(eos if isinstance(eos, list) else [eos])
+        if self.prompt_format == "qwen_chat_v1":
+            eos_ids.update(generation_stop_ids(self.tokenizer, self.prompt_format))
         stopped_by_limit = True
         for _ in range(config.max_new_tokens):
             if branch._next_logits is None:
@@ -686,14 +772,15 @@ class ContinualModel(nn.Module):
         return pretrain_model(self, batches, output_dir=output_dir, learning_rate=learning_rate)
 
     def fit(
-        self, episodes: Iterable[TrainingEpisode] | DataGenerator, config: TrainingConfig,
+        self, episodes: Iterable[TrainingEpisode] | Iterable[PostTrainingBlock] | DataGenerator,
+        config: TrainingConfig,
         *, loss: Objective | None = None, update: UpdateRule | None = None,
     ) -> TrainingResult:
         """Train memory alone or jointly with the selected backbone.
 
         Args:
-            episodes: One pass over streams, or a generator called with config.seed.
-            config: Budget, truncation, supervision routing and output checkpoint.
+            episodes: Pretokenized QA blocks, raw episodes, or a generator called with config.seed.
+            config: Budget, trainable parameters, supervision routing and output checkpoint.
             loss: Arbitrary objective; defaults to token cross-entropy.
             update: Explicit checkpoint rule for phi, W, both, or joint theta/phi. When supplied,
                 use document_qa routing; updates occur after complete QA checkpoints.
@@ -705,15 +792,64 @@ class ContinualModel(nn.Module):
             ValueError: Episode supervision or configuration is invalid.
             FileExistsError: The requested checkpoint directory already exists.
 
-        Existing streams become incompatible when fit starts. Training uses
-        truncated backpropagation through memory writes. The keyword-only
-        config.episode_memory selects fresh state ("reset", default) or sequential
-        continuity ("carry") between episodes within this call. Each standard
-        training question runs on a disposable branch.
+        Pretokenized blocks and document_qa use fixed FP32 4096-token blocks with
+        continuous document memory. New chat models also use this path for mixed
+        QA inputs; their document tokens have no direct loss. Legacy language
+        modeling retains its older configuration adapter. Explicit update rules
+        own their optimizer and run after each complete QA event.
         """
         from titans.training.trainer import fit_model
 
-        return fit_model(self, episodes, config, loss=loss, update=update)
+        if config.output_dir.exists():
+            raise FileExistsError(config.output_dir)
+        source = episodes(config.seed) if callable(episodes) else episodes
+        iterator = iter(source)
+        first = next(iterator, None)
+        if first is None:
+            raise ValueError("fit requires at least one training item")
+        source = chain((first,), iterator)
+        if (isinstance(first, PostTrainingBlock) or config.objective == "document_qa"
+                or (self.prompt_format == "qwen_chat_v1" and config.objective != "language_modeling")):
+            from titans.training.posttraining import fit_blocks
+
+            if isinstance(first, PostTrainingBlock):
+                blocks = source
+            else:
+                prepared: list[PostTrainingBlock] = []
+                prepared_tokens = 0
+                for block in posttraining_blocks(source, self.tokenizer, prompt_format=self.prompt_format):
+                    prepared.append(block)
+                    prepared_tokens += sum((event.token_ids if isinstance(event, Observe)
+                                            else event.input_ids).numel() for event in block.events)
+                    if prepared_tokens >= config.max_tokens:
+                        break
+                blocks = prepared
+            return fit_blocks(self, blocks, config, loss=loss, update=update)
+        return fit_model(self, source, config, loss=loss, update=update)
+
+    def parameter_counts(self) -> dict[str, int]:
+        """Count unique registered parameters by component, excluding runtime buffers.
+
+        Returns:
+            Component counts and total; tied weights are counted only once.
+        """
+        counts = dict.fromkeys(("decoder", "input_embeddings", "output_head", "neural_memory",
+                                "connections", "persistent_memory"), 0)
+        for name, parameter in self.named_parameters():
+            if name.startswith("backbone.model.embed_tokens."):
+                component = "input_embeddings"
+            elif name.startswith("backbone.lm_head."):
+                component = "output_head"
+            elif name.startswith("backbone."):
+                component = "decoder"
+            elif name.startswith("memories."):
+                component = "neural_memory"
+            elif name.startswith("connections."):
+                component = "connections"
+            else:
+                component = "persistent_memory"
+            counts[component] += parameter.numel()
+        return {**counts, "total": sum(counts.values())}
 
     def start_stream(self) -> StreamState:
         """Create a local stream; documents and questions never reset it implicitly.
@@ -737,9 +873,16 @@ class ContinualModel(nn.Module):
         return tuple(dict.fromkeys(parameters))
 
     def shared_parameters(self) -> tuple[nn.Parameter, ...]:
-        """Return phi, excluding backbone parameters regardless of training mode."""
-        return (tuple(self.memories.parameters()) + tuple(self.connections.parameters())
-                + (self.persistent,))
+        """Return phi: outer-trained memory, connection and prefix parameters.
+
+        Backbone parameters are excluded regardless of training mode. So is anything a
+        memory declares through an optional inner_parameters(): memory weights are
+        trained only by the inner write rule, starting from a fixed initialization.
+        """
+        inner = {id(parameter) for memory in self.memories.values()
+                 for parameter in getattr(memory, "inner_parameters", tuple)()}
+        return (tuple(p for p in self.memories.parameters() if id(p) not in inner)
+                + tuple(self.connections.parameters()) + (self.persistent,))
 
     def learn(
         self, question: Question, target_answer: str, state: StreamState,
@@ -807,7 +950,10 @@ class ContinualModel(nn.Module):
             if len(memory_configs) == len(self.memories) and len(variants) == 1:
                 settings["memory_variant"] = variants.pop()
             (temporary / "titans.json").write_text(json.dumps({
-                "format_version": 4,
+                "format_version": 6,
+                "parameter_counts": self.parameter_counts(),
+                "formatting": format_metadata(self.tokenizer, self.prompt_format),
+                "vocabulary_capacity": self.backbone.config.vocab_size,
                 "mac_retrieval_policy": "shared_causal",
                 "builtin_memory_configs": memory_configs,
                 "connection_types": {key: type(module).__module__ + "." + type(module).__qualname__
@@ -826,7 +972,7 @@ class ContinualModel(nn.Module):
         memory_architecture: MemoryArchitecture | None = None,
         connection_factory: ConnectionFactory | None = None,
         config: RuntimeConfig | None = None, device: str = "cpu",
-        dtype: torch.dtype = torch.float32,
+        dtype: torch.dtype = torch.float32, upgrade_pretrained_mac: bool = False,
     ) -> Self:
         """Restore trained weights from an offline checkpoint created by this library.
 
@@ -838,6 +984,9 @@ class ContinualModel(nn.Module):
             config: Optional method-specific settings; otherwise restore runtime fields.
             device: Single destination device.
             dtype: Backbone and learned-adapter dtype.
+            upgrade_pretrained_mac: Convert built-in Qwen MAC to the identity-centered gate.
+                When the original half-life is unspecified, shift only the forget bias
+                to the pretrained prior, preserving the learned offset and input weights.
 
         Returns:
             An evaluation model with fresh stream ownership. Optimizer and live
@@ -845,12 +994,14 @@ class ContinualModel(nn.Module):
         """
         source = Path(path)
         metadata = json.loads((source / "titans.json").read_text())
-        if metadata["format_version"] not in (1, 2, 3, 4):
+        if metadata["format_version"] not in (1, 2, 3, 4, 5, 6):
             raise ValueError("Unsupported Titans checkpoint format")
         settings = metadata["config"]
         settings.setdefault("memory_variant", "legacy")
         if settings["memory_variant"] == "legacy":
             settings.setdefault("memory_hidden_dim", 256)
+        # A file without this key was written when new segments inherited live history.
+        settings.setdefault("mac_read_history", "live")
         settings.pop("attention_backend", None)
         settings.pop("inference_backend", None)  # Restore old checkpoints onto the local runtime.
         settings.pop("cuda_graphs", None)
@@ -864,10 +1015,13 @@ class ContinualModel(nn.Module):
         if config is None:
             config = cls._config_type(**{k: v for k, v in settings.items() if k in runtime_fields})
         else:
-            config = replace(config, mac_segment_length=settings["mac_segment_length"])
+            config = replace(config, mac_segment_length=settings["mac_segment_length"],
+                             mac_read_history=settings["mac_read_history"])
         from titans.methods.titans import (
+            PretrainedMACConnection,
             TitansMACConnection,
             TitansMAGConnection,
+            pretrained_mac_connection,
             titans_mac_connection,
             titans_mag_connection,
         )
@@ -876,21 +1030,23 @@ class ContinualModel(nn.Module):
             from titans.methods.titans import NeuralMemory, TitansConfig
 
             saved = metadata.get("builtin_memory_configs", {})
-            if metadata["format_version"] == 4 and set(saved) != {str(i) for i in config.memory_layers}:
+            if metadata["format_version"] >= 4 and set(saved) != {str(i) for i in config.memory_layers}:
                 raise ValueError("Custom checkpoint requires an explicit memory_architecture")
-            layer_settings = iter(saved[str(i)] if metadata["format_version"] == 4 else settings
+            layer_settings = iter(saved[str(i)] if metadata["format_version"] >= 4 else settings
                                   for i in config.memory_layers)
 
             def restore_memory(hidden_size: int) -> NeuralMemory:
                 """Restore the next configured memory layer at the decoder's hidden width."""
                 options = dict(next(layer_settings))
                 options.setdefault("memory_variant", "legacy")
+                options.setdefault("mac_read_history", settings["mac_read_history"])
                 if options["memory_variant"] == "legacy":
                     options.setdefault("memory_hidden_dim", 256)
                 options.pop("attention_backend", None)
                 options.pop("inference_backend", None)
                 options.pop("cuda_graphs", None)
-                options["memory_layers"] = tuple(options["memory_layers"])
+                if options.get("memory_layers") is not None:
+                    options["memory_layers"] = tuple(options["memory_layers"])
                 return NeuralMemory(hidden_size, TitansConfig(**options))
 
             memory_architecture = restore_memory
@@ -912,6 +1068,8 @@ class ContinualModel(nn.Module):
                 connection_factory = residual_connection
             elif names == {TitansMACConnection.__module__ + ".TitansMACConnection"}:
                 connection_factory = titans_mac_connection
+            elif names == {PretrainedMACConnection.__module__ + ".PretrainedMACConnection"}:
+                connection_factory = pretrained_mac_connection
             elif names == {TitansMAGConnection.__module__ + ".TitansMAGConnection"}:
                 connection_factory = titans_mag_connection
             else:
@@ -923,6 +1081,21 @@ class ContinualModel(nn.Module):
         tokenizer = AutoTokenizer.from_pretrained(source / "backbone", local_files_only=True)
         model = cls(backbone, tokenizer, config, memory_factory=memory_factory,
                     memory_architecture=memory_architecture, connection_factory=connection_factory)
+        formatting = metadata.get("formatting", {"version": "legacy"})
+        if formatting["version"] not in ("legacy", "qwen_chat_v1"):
+            raise ValueError("Unsupported checkpoint prompt format")
+        model.prompt_format = formatting["version"]
+        if metadata["format_version"] >= 5:
+            if (formatting.get("fingerprint") != tokenizer_fingerprint(tokenizer)
+                    or metadata.get("vocabulary_capacity") != backbone.config.vocab_size
+                    or metadata.get("parameter_counts") != model.parameter_counts()):
+                raise ValueError("Checkpoint tokenizer, vocabulary or parameter counts do not match")
+            expected_formatting = format_metadata(tokenizer, model.prompt_format)
+            if any(formatting.get(key) != expected_formatting[key]
+                   for key in ("chat_template", "document_separator", "stop_token_ids")):
+                raise ValueError("Checkpoint formatting does not match the saved tokenizer")
+            tokenizer.init_kwargs["titans_tokenizer_id"] = formatting["tokenizer_id"]
+            tokenizer.init_kwargs["revision"] = formatting["tokenizer_revision"]
         adapter = load_file(source / "memory.safetensors")
         model.memories.load_state_dict({
             key.removeprefix("memories."): value
@@ -941,4 +1114,29 @@ class ContinualModel(nn.Module):
             if "rotary_inv_freq" in adapter:
                 model.backbone.model.rotary_emb.inv_freq.copy_(adapter["rotary_inv_freq"])
         model._revision = int(metadata["revision"])
+        if upgrade_pretrained_mac:
+            from titans.methods.titans import (
+                PRETRAINED_FORGET_HALF_LIFE,
+                NeuralMemory,
+                TitansConfig,
+            )
+
+            if model.backbone_kind != "qwen" or any(
+                type(connection) not in (TitansMACConnection, PretrainedMACConnection)
+                for connection in model.connections.values()
+            ) or any(type(memory) is not NeuralMemory for memory in model.memories.values()):
+                raise ValueError("Conversion requires pretrained Qwen with built-in MAC and neural memory")
+            for layer, connection in model.connections.items():
+                if type(connection) is TitansMACConnection:
+                    model.connections[layer] = PretrainedMACConnection().train(connection.training)
+            for memory in model.memories.values():
+                if memory.config.initial_forget_half_life is None:
+                    updated = replace(memory.config, initial_forget_half_life=PRETRAINED_FORGET_HALF_LIFE)
+                    with torch.no_grad():
+                        memory.gates.bias[0].add_(updated.initial_forget_logit - memory.config.initial_forget_logit)
+                    memory.config = updated
+            if isinstance(model.config, TitansConfig) and model.config.initial_forget_half_life is None:
+                half_lives = {memory.config.initial_forget_half_life for memory in model.memories.values()}
+                if len(half_lives) == 1:
+                    model.config = replace(model.config, initial_forget_half_life=half_lives.pop())
         return model

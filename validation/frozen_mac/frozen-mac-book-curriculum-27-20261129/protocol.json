@@ -1,0 +1,27 @@
+{
+  "source": "frozen-mac-query-context-27-20261129",
+  "steps": 1200,
+  "learning_rate": 5e-05,
+  "seed": 29112028,
+  "batch_size": 4,
+  "short_pairs_per_update": 1,
+  "long_pairs_per_update": 1,
+  "long_family": "uniform random distant or official interleaved, independent of ordinary schedule",
+  "distant_gaps": [
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "gap_stage_updates": 300,
+  "interleaved_tokens": "complete official 2K presentation",
+  "ordinary_every": 4,
+  "alignment_weight": 0.25,
+  "positive_alignment_weight": 4,
+  "question_forms": 8,
+  "checkpoint_selection": "fixed final update only",
+  "next_evaluation": "Repeat complete development robustness, including official 2K interleaving and fixed scaled-book development sets, plus association/retention controls; no new reserved outcomes.",
+  "reservation_sha256": "18c9ad9a14f8c88db4a091b120234d7fe7ffe84f24bf6dacd059437f498f5135",
+  "sampling_checks_sha256": "b0e5f9973db977c33eaa63238752e37b62dda7ded127453154f386ed0c82a9f9",
+  "scaled_development_manifest_sha256": "d3486052614b4037adb3bb7874c02c8627824c2f182c4d244ab1ae1e6f3a789e"
+}

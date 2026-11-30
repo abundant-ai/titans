@@ -39,7 +39,7 @@ def audit(batch_report: str) -> dict[str, object]:
 
     import titans.optim.gpu_ops as ops
     from titans import TitansConfig, TitansModel
-    from titans.runtime.backbones import scratch_config
+    from titans.runtime.backbones import legacy_scratch_config as scratch_config
     from titans.training.pretraining import _block_loss, fp32_execution
 
     def native_norm(hidden: Tensor, weight: Tensor, epsilon: float) -> Tensor:
@@ -137,7 +137,7 @@ def audit(batch_report: str) -> dict[str, object]:
             captured.append(arguments[0].detach().clone())
 
         watched = ("backbone.lm_head.weight", "backbone.model.layers.0.self_attn.q_proj.weight",
-                   "memories.0.qkv.weight", "memories.0.initial_weights.0")
+                   "memories.0.qkv.weight", "memories.0.conv.weight")
         gradients: dict[str, dict[str, Tensor]] = {}
         outputs = {}
         modes = (("native", set(), True), ("native_wrappers", set(), True),

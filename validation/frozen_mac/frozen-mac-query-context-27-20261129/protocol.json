@@ -1,0 +1,12 @@
+{
+  "source": "frozen-mac-exact-address-27-20261129",
+  "steps": 1400,
+  "learning_rate": 0.0001,
+  "seed": 29112027,
+  "question_forms": 8,
+  "ordinary_every": 4,
+  "reserved_manifest_sha256": "18c9ad9a14f8c88db4a091b120234d7fe7ffe84f24bf6dacd059437f498f5135",
+  "augmentation_validation_sha256": "d868bbf62988fe32e066634b194bf69e3396b7c5e6c6a941a54bab3cf00ec200",
+  "checkpoint_selection": "fixed final update only",
+  "next_evaluation": "Repeat four question variants on short/fact-prefix development, plus original/trailing-space questions on all 60 official interleaved 2K development presentations. Do not read new reserved outcomes."
+}

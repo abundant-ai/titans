@@ -1,0 +1,17 @@
+{
+  "scope": "All 60 canonical short development cases. Categorize the last room token relative to full 16-token write chunks, not all information present in attention or other tokens.",
+  "counts": {
+    "requested_room_uncommitted": {
+      "n": 31,
+      "ordinary": 14,
+      "committed_ordinary": 29,
+      "matrices_only": 31
+    },
+    "requested_room_committed": {
+      "n": 29,
+      "ordinary": 25,
+      "committed_ordinary": 26,
+      "matrices_only": 29
+    }
+  }
+}

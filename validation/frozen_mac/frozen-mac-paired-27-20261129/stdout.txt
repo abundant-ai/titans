@@ -1,0 +1,38 @@
+device NVIDIA H100 80GB HBM3
+reloaded frozen-mac-isolation-20261129/27 {'correct': 31, 'strict_correct': 31, 'n': 60, 'reset_memory': False}
+{'step': 50, 'mean_loss': 0.5435425597429275, 'gradient_norm': 1.574282551087265}
+{'step': 100, 'mean_loss': 0.5421584987640381, 'gradient_norm': 3.4151236351506213}
+{'step': 150, 'mean_loss': 0.5240353107452392, 'gradient_norm': 1.0215654732153467}
+{'step': 200, 'mean_loss': 0.5527381432056427, 'gradient_norm': 3.5776915450696833}
+development 200 {'correct': 27, 'strict_correct': 27, 'n': 60, 'reset_memory': False}
+{'step': 250, 'mean_loss': 0.5372447258234024, 'gradient_norm': 3.841604735442729}
+{'step': 300, 'mean_loss': 0.5237023413181305, 'gradient_norm': 1.7710972270814125}
+{'step': 350, 'mean_loss': 0.4867618948221207, 'gradient_norm': 3.0715377800224815}
+{'step': 400, 'mean_loss': 0.5243765985965729, 'gradient_norm': 2.4782993697261446}
+development 400 {'correct': 28, 'strict_correct': 28, 'n': 60, 'reset_memory': False}
+{'step': 450, 'mean_loss': 0.5529273813962936, 'gradient_norm': 2.197448620403236}
+{'step': 500, 'mean_loss': 0.5038113033771515, 'gradient_norm': 1.6231187437728636}
+{'step': 550, 'mean_loss': 0.5194397503137589, 'gradient_norm': 2.159519360706753}
+{'step': 600, 'mean_loss': 0.5062018048763275, 'gradient_norm': 2.5182272000712373}
+development 600 {'correct': 36, 'strict_correct': 36, 'n': 60, 'reset_memory': False}
+{'step': 650, 'mean_loss': 0.5094454205036163, 'gradient_norm': 1.5936396299694024}
+{'step': 700, 'mean_loss': 0.49967700242996216, 'gradient_norm': 1.68488490297932}
+{'step': 750, 'mean_loss': 0.486530619263649, 'gradient_norm': 1.8205002281264058}
+{'step': 800, 'mean_loss': 0.4784886133670807, 'gradient_norm': 2.0253792466481144}
+development 800 {'correct': 31, 'strict_correct': 31, 'n': 60, 'reset_memory': False}
+{'step': 850, 'mean_loss': 0.49927655816078187, 'gradient_norm': 4.930126720568751}
+{'step': 900, 'mean_loss': 0.5115626549720764, 'gradient_norm': 1.908187551026998}
+{'step': 950, 'mean_loss': 0.49958364546298983, 'gradient_norm': 1.3904475065598803}
+{'step': 1000, 'mean_loss': 0.5072035759687423, 'gradient_norm': 1.542731552140566}
+development 1000 {'correct': 27, 'strict_correct': 27, 'n': 60, 'reset_memory': False}
+{'step': 1050, 'mean_loss': 0.48833163261413576, 'gradient_norm': 1.8180580197281415}
+{'step': 1100, 'mean_loss': 0.47055397033691404, 'gradient_norm': 2.5781064707259986}
+{'step': 1150, 'mean_loss': 0.469339502453804, 'gradient_norm': 2.703889179752963}
+{'step': 1200, 'mean_loss': 0.5038784098625183, 'gradient_norm': 2.8549228354428635}
+development 1200 {'correct': 31, 'strict_correct': 31, 'n': 60, 'reset_memory': False}
+{'step': 1250, 'mean_loss': 0.5026212394237518, 'gradient_norm': 4.035372292789077}
+{'step': 1300, 'mean_loss': 0.4994154381752014, 'gradient_norm': 4.1494043568761185}
+{'step': 1350, 'mean_loss': 0.49250857830047606, 'gradient_norm': 3.936410396016896}
+{'step': 1400, 'mean_loss': 0.4815188956260681, 'gradient_norm': 4.117683615842367}
+development 1400 {'correct': 31, 'strict_correct': 31, 'n': 60, 'reset_memory': False}
+experiment complete frozen-mac-paired-27-20261129

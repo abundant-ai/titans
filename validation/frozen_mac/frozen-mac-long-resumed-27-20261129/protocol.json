@@ -1,0 +1,33 @@
+{
+  "source": "frozen-mac-calibrated-27-20261129",
+  "resume_from": "frozen-mac-gradient-replay-20261129",
+  "restored_step": 417,
+  "first_update": 418,
+  "target_step": 600,
+  "remaining_optimizer_updates": 183,
+  "learning_rate": 2e-05,
+  "seed": 29112029,
+  "optimizer_restored": true,
+  "sampler_rng_restored": true,
+  "expanded_curriculum": [
+    1,
+    4,
+    16
+  ],
+  "ordinary_every": 4,
+  "question_variants": 8,
+  "alignment_weight": 0.25,
+  "positive_alignment_weight": 4.0,
+  "backward_scales": [
+    1.0,
+    1.52587890625e-05,
+    2.3283064365386963e-10,
+    5.421010862427522e-20
+  ],
+  "backward_policy": "Only retry nonfinite gradients. Preserve the complete graph, identical forward loss, and original globally clipped direction. Never apply a bad update.",
+  "first_update_guard": "Exact failing example IDs and forward loss, plus normalized gradient-direction agreement within 1e-6 before optimizer.step().",
+  "selection": "Same fixed global update 600 as the interrupted run. No reserved cases or intermediate-checkpoint selection.",
+  "qwen_frozen": true,
+  "mac_unchanged": true,
+  "gpus": 1
+}

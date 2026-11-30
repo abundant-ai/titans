@@ -12,10 +12,10 @@ library checkpoint with one of the supported decoder configurations.
 | Setting | Value |
 | --- | --- |
 | Decoder blocks | 24 |
-| Hidden width | 1,024 |
+| Hidden width | 1,536 |
 | Query / KV heads | 16 / 16 |
-| SwiGLU intermediate width | 2,816 |
-| Vocabulary | 32,000 |
+| SwiGLU intermediate width | 4,096 |
+| Vocabulary capacity | 151,936 |
 | Position limit / RoPE base | 4,096 / 10,000 |
 | RMSNorm epsilon | 1e-5 |
 | Attention / MLP biases | Disabled |
@@ -23,13 +23,16 @@ library checkpoint with one of the supported decoder configurations.
 | Attention dropout | 0 |
 | Initializer standard deviation | 0.02 |
 
-The block count, width and head count follow the paper's 340M configuration
+The block count, width and head count follow the paper's 760M configuration
 ([Table 5](https://proceedings.neurips.cc/paper_files/paper/2025/file/a4ca07aa108036f80cbb5b82285fd4b1-Paper-Conference.pdf#page=32)).
 The remaining settings are this library's fixed Llama-style choices. The decoder
-has **373,867,520 parameters** before memory and connections, so this is not an
-exact reproduction of the paper's 340M parameter budget. The Llama 2 tokenizer
-is loaded from the public `NousResearch/Llama-2-7b-hf` mirror; its model weights
-are never downloaded. Initialization uses an isolated seed.
+has **1,146,299,904 parameters** before memory and connections. The default Titans
+model places memory in every block and totals **1,225,139,784 parameters**. Qwen tokenization expands the untied
+input and output vocabulary matrices; it does not replace the Llama-style
+decoder architecture. The tokenizer comes from `Qwen/Qwen2.5-1.5B-Instruct`,
+revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`; its model weights are not
+downloaded for scratch initialization. Initialization uses an isolated seed.
+Historical 32K-vocabulary checkpoints remain loadable with their original settings.
 
 ## Continuous scratch pretraining
 
@@ -132,7 +135,11 @@ python -m modal run --env testing -m checks.modal_liger_clipping \
     --output validation/h100_liger_clipping.json
 ```
 
-## Episode-based joint training
+## Legacy episode-based language-model training
+
+This section describes the retained language-modeling compatibility path.
+QA post-training now uses [pretokenized FP32 blocks](posttraining.md); it does
+not use the scheduling or episode-reset controls below.
 
 ```python
 from pathlib import Path
@@ -159,7 +166,8 @@ single-device trainer, without distributed sharding or optimizer-resume support.
 The inner transition updates active memory W while processing the stream. The
 outer AdamW optimizer updates backbone parameters theta and shared memory,
 connection and persistent-prefix parameters phi. Active W is never an outer
-optimizer parameter. Its learned initialization is part of phi.
+optimizer parameter, and neither is its starting value: every stream begins from a
+fixed random initialization that is saved with the model and never trained.
 
 Backpropagation includes memory writes within `sequence_length`. The trainer
 scores the next known supervised token before detaching a window's prediction.
@@ -211,13 +219,13 @@ The [H100 report](../validation/h100_memory_gradients.json) includes the fixed-i
 losses, gradient differences, throughput, peak allocation and source hashes.
 
 
-## Choose whether episodes share memory
+## Legacy language-model episode continuation
 
 **Set `TrainingConfig.episode_memory` explicitly when preparing a training run.**
 
 | Value | Behavior at the start of each episode | Use |
 | --- | --- | --- |
-| `"reset"` (default) | Fresh fast weights from learned initialization, zero momentum, empty pending writes and document caches | Independent examples, users, or worker-local streams |
+| `"reset"` (default) | Fresh fast weights from the fixed starting memory, zero momentum, empty pending writes and document caches | Independent examples, users, or worker-local streams |
 | `"carry"` | Continue the previous episode's document state inside this `fit` call | Consecutive parts of one ordered continual-learning stream |
 
 ```python

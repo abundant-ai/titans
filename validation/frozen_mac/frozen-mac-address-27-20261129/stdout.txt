@@ -1,0 +1,46 @@
+device NVIDIA H100 80GB HBM3
+reloaded frozen-mac-isolation-20261129/27 {'correct': 31, 'strict_correct': 31, 'n': 60, 'reset_memory': False}
+initial addresses {'address_loss': 1.1754268496124833, 'address_accuracy': 0.2777777777777778, 'n': 54, 'uniform_accuracy': 0.33641975308641975}
+{'step': 50, 'mean_loss': 0.8303130459785462, 'gradient_norm': 1.67178385886848, 'answer_loss': 0.5439051991701126, 'address_loss': 1.145631368160248, 'address_accuracy': 0.345}
+{'step': 100, 'mean_loss': 0.83764728307724, 'gradient_norm': 3.6682145641455293, 'answer_loss': 0.540873891711235, 'address_loss': 1.1870935654640198, 'address_accuracy': 0.335}
+{'step': 150, 'mean_loss': 0.7970733249187469, 'gradient_norm': 1.0805214518333912, 'answer_loss': 0.5256085586547852, 'address_loss': 1.085859067440033, 'address_accuracy': 0.4}
+{'step': 200, 'mean_loss': 0.8424595046043396, 'gradient_norm': 3.5219256740327296, 'answer_loss': 0.5531208127737045, 'address_loss': 1.1573547792434693, 'address_accuracy': 0.32}
+development 200 {'correct': 27, 'strict_correct': 27, 'n': 60, 'reset_memory': False}
+development addresses 200 {'address_loss': 1.1228915320502386, 'address_accuracy': 0.2962962962962963, 'n': 54, 'uniform_accuracy': 0.33641975308641975}
+{'step': 250, 'mean_loss': 0.82427011013031, 'gradient_norm': 4.233554727388906, 'answer_loss': 0.5374582451581955, 'address_loss': 1.1472474646568298, 'address_accuracy': 0.395}
+{'step': 300, 'mean_loss': 0.800303715467453, 'gradient_norm': 1.9394838618416372, 'answer_loss': 0.521663710474968, 'address_loss': 1.1145600199699401, 'address_accuracy': 0.355}
+{'step': 350, 'mean_loss': 0.7696963798999786, 'gradient_norm': 3.323705779477109, 'answer_loss': 0.48728590190410614, 'address_loss': 1.1296418833732604, 'address_accuracy': 0.355}
+{'step': 400, 'mean_loss': 0.8066114497184753, 'gradient_norm': 2.568984122955044, 'answer_loss': 0.5248279958963394, 'address_loss': 1.1271338284015655, 'address_accuracy': 0.35}
+development 400 {'correct': 28, 'strict_correct': 28, 'n': 60, 'reset_memory': False}
+development addresses 400 {'address_loss': 1.1527199038752802, 'address_accuracy': 0.24074074074074073, 'n': 54, 'uniform_accuracy': 0.33641975308641975}
+{'step': 450, 'mean_loss': 0.8431979262828827, 'gradient_norm': 2.0424890413419945, 'answer_loss': 0.5529444909095764, 'address_loss': 1.1610137581825257, 'address_accuracy': 0.365}
+{'step': 500, 'mean_loss': 0.7766760259866714, 'gradient_norm': 1.5608210008954586, 'answer_loss': 0.5057244277000428, 'address_loss': 1.0838063871860504, 'address_accuracy': 0.42}
+{'step': 550, 'mean_loss': 0.7995774412155151, 'gradient_norm': 2.2974062232121923, 'answer_loss': 0.5187962472438812, 'address_loss': 1.1231247794628143, 'address_accuracy': 0.375}
+{'step': 600, 'mean_loss': 0.7816013610363006, 'gradient_norm': 2.744015408718127, 'answer_loss': 0.5062581533193589, 'address_loss': 1.101372821331024, 'address_accuracy': 0.465}
+development 600 {'correct': 33, 'strict_correct': 33, 'n': 60, 'reset_memory': False}
+development addresses 600 {'address_loss': 1.1004545909387093, 'address_accuracy': 0.3888888888888889, 'n': 54, 'uniform_accuracy': 0.33641975308641975}
+{'step': 650, 'mean_loss': 0.7728604447841644, 'gradient_norm': 1.7579846457001196, 'answer_loss': 0.5107493823766709, 'address_loss': 1.0484442329406738, 'address_accuracy': 0.47}
+{'step': 700, 'mean_loss': 0.7683825713396072, 'gradient_norm': 2.0529596977866333, 'answer_loss': 0.4976032429933548, 'address_loss': 1.0831173384189605, 'address_accuracy': 0.48}
+{'step': 750, 'mean_loss': 0.7268844896554947, 'gradient_norm': 3.6303556785218234, 'answer_loss': 0.48523227632045746, 'address_loss': 0.9666088461875916, 'address_accuracy': 0.53}
+{'step': 800, 'mean_loss': 0.6698575556278229, 'gradient_norm': 3.369433659324386, 'answer_loss': 0.47490468561649324, 'address_loss': 0.7798114877939224, 'address_accuracy': 0.635}
+development 800 {'correct': 31, 'strict_correct': 31, 'n': 60, 'reset_memory': False}
+development addresses 800 {'address_loss': 0.7947001059850057, 'address_accuracy': 0.6851851851851852, 'n': 54, 'uniform_accuracy': 0.33641975308641975}
+{'step': 850, 'mean_loss': 0.6827898353338242, 'gradient_norm': 4.901261345063233, 'answer_loss': 0.49852484226226806, 'address_loss': 0.7370599520206451, 'address_accuracy': 0.68}
+{'step': 900, 'mean_loss': 0.6303455543518066, 'gradient_norm': 2.4735572517845412, 'answer_loss': 0.5037784171104431, 'address_loss': 0.5062685470283032, 'address_accuracy': 0.82}
+{'step': 950, 'mean_loss': 0.5750469785928726, 'gradient_norm': 3.4076819746839107, 'answer_loss': 0.4964278531074524, 'address_loss': 0.3144764892756939, 'address_accuracy': 0.935}
+{'step': 1000, 'mean_loss': 0.5552147477865219, 'gradient_norm': 1.4622496389700075, 'answer_loss': 0.5075210171937943, 'address_loss': 0.19077491375617683, 'address_accuracy': 0.955}
+development 1000 {'correct': 28, 'strict_correct': 28, 'n': 60, 'reset_memory': False}
+development addresses 1000 {'address_loss': 0.1417730171923284, 'address_accuracy': 0.9629629629629629, 'n': 54, 'uniform_accuracy': 0.33641975308641975}
+{'step': 1050, 'mean_loss': 0.5104915577173234, 'gradient_norm': 2.3666195159630945, 'answer_loss': 0.48676281452178954, 'address_loss': 0.09491498013958335, 'address_accuracy': 0.995}
+{'step': 1100, 'mean_loss': 0.4786881107091904, 'gradient_norm': 4.141118122784917, 'answer_loss': 0.4675733208656311, 'address_loss': 0.04445915217045695, 'address_accuracy': 0.99}
+{'step': 1150, 'mean_loss': 0.4834170764684677, 'gradient_norm': 2.6703741956729345, 'answer_loss': 0.4793101328611374, 'address_loss': 0.01642778527457267, 'address_accuracy': 1.0}
+{'step': 1200, 'mean_loss': 0.5115238744020462, 'gradient_norm': 3.6416659746097366, 'answer_loss': 0.5077614849805832, 'address_loss': 0.015049560400657356, 'address_accuracy': 1.0}
+development 1200 {'correct': 32, 'strict_correct': 32, 'n': 60, 'reset_memory': False}
+development addresses 1200 {'address_loss': 0.007172684327492284, 'address_accuracy': 1.0, 'n': 54, 'uniform_accuracy': 0.33641975308641975}
+{'step': 1250, 'mean_loss': 0.5048797577619553, 'gradient_norm': 3.836175897646399, 'answer_loss': 0.5023941123485565, 'address_loss': 0.009942585076205433, 'address_accuracy': 1.0}
+{'step': 1300, 'mean_loss': 0.49850324392318723, 'gradient_norm': 5.011726549497553, 'answer_loss': 0.4958372533321381, 'address_loss': 0.010663952675531618, 'address_accuracy': 1.0}
+{'step': 1350, 'mean_loss': 0.49304163217544555, 'gradient_norm': 3.6652642708165217, 'answer_loss': 0.48996159315109256, 'address_loss': 0.012320156521163882, 'address_accuracy': 0.995}
+{'step': 1400, 'mean_loss': 0.48420223355293274, 'gradient_norm': 4.552776371629648, 'answer_loss': 0.48276432275772097, 'address_loss': 0.00575165317975916, 'address_accuracy': 1.0}
+development 1400 {'correct': 28, 'strict_correct': 28, 'n': 60, 'reset_memory': False}
+development addresses 1400 {'address_loss': 0.007373166427930334, 'address_accuracy': 1.0, 'n': 54, 'uniform_accuracy': 0.33641975308641975}
+experiment complete frozen-mac-address-27-20261129

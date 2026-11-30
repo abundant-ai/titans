@@ -2,8 +2,10 @@
 
 The decoder architecture is fixed to one of two supported configurations. Its
 parameters theta are frozen during ordinary streaming and trainable during joint
-pretraining. Phi is the shared method initialization, projections and other
-registered memory/connection parameters. W is algorithm-owned active memory within a stream.
+pretraining. Phi is the shared projections, gates and other outer-trained
+memory/connection parameters. W is algorithm-owned active memory within a stream.
+W is trained only by the inner write rule; its starting value W0 is stored with the
+model but is not part of phi.
 Different methods may use different W representations and auxiliary buffers.
 
 ## Fixed ingestion
@@ -11,9 +13,10 @@ Different methods may use different W representations and auxiliary buffers.
 `ContinualModel.ingest(document, state)` encodes the document with the runtime's
 fixed boundary format, processes every token in arrival order, and carries the
 same stream through bounded blocks. It neither shuffles documents nor resets W
-at a document boundary. Only an omitted state, `start_stream`, or a new training
-episode creates a new stream when `TrainingConfig.episode_memory="reset"` (the default).
-With `"carry"`, episodes continue the same document state within a fit call. `ingest` is marked final in the type contract.
+at a document boundary. An omitted state or `start_stream` creates a new stream.
+Standard QA training carries document memory throughout a `fit` call. The
+`episode_memory` switch affects only legacy language-model training. `ingest` is
+marked final in the type contract.
 
 Each selected layer calls its method's `transition(hidden, state, write=...)`.
 The runtime retains ownership of attention, position accounting, token budgets,
@@ -29,8 +32,13 @@ The runtime moves registered parameters to the backbone's device and dtype.
 
 The module provides:
 
-- `initial_state(batch_size)`: independent tensors, optionally differentiable
-  copies of a learned initialization.
+- `initial_state(batch_size)`: independent tensors copied from the starting memory.
+  The built-in memory cuts this copy from any graph.
+- `inner_parameters()` (optional): registered parameters that only the inner rule may
+  shape. The runtime leaves them out of `shared_parameters()` and so out of every
+  outer optimizer. The built-in memory returns its fixed starting matrices.
+- State `resume_reads(previous)` (optional): adopt the read-side history of the
+  retrieval cursor that served the preceding MAC segment.
 - `transition(hidden, state, write)`: a causal memory read and optional state
   update. It returns the same shape/device/dtype as `hidden`.
 
@@ -89,8 +97,8 @@ The built-in `GradientUpdate` performs clipped SGD on `phi`, `memory`, `both`
 (phi and W), or `joint` (phi and theta).
 If targets include phi, the gradient can pass through the current document unroll.
 Selecting both computes both derivatives on the same loss graph before changes.
-Learning W directly does not change the shared initial W0 unless the selected
-phi objective also provides a gradient to W0.
+Learning W directly never changes the stored starting memory W0, and neither does a
+phi update: W0 is outside phi.
 
 After a shared update, other streams are stale and rejected. The supplied stream
 keeps its existing history; it is not reconstructed under the new parameters.
@@ -116,6 +124,17 @@ must be counted by the experiment.
 
 ## Training paths and gradient boundaries
 
+Pretokenized `PostTrainingBlock` inputs and `document_qa` use the
+[FP32 block trainer](posttraining.md). Blocks contain at most 4,096 forwarded
+tokens, preserve document memory, and mask all direct loss before assistant content.
+The default optimizer steps once per supervised block. A supplied `UpdateRule`
+still owns its update and runs once per complete QA with pre-question memory.
+`sequence_length`, `tokens_per_step`, `prefill_chunk_size` and `episode_memory`
+do not schedule that path. Ordinary attention resets between blocks; connection-owned
+context follows its existing execution protocol.
+
+The description below applies to retained legacy language-model inputs.
+
 The accumulated AdamW path updates phi and, in joint training, theta. It supports document LM, answer QA or
 mixed supervision, custom objectives and token-based gradient accumulation.
 The existing Liger optimization is used only for its built-in cross-entropy.
@@ -130,7 +149,7 @@ space for both their supporting documents and answer supervision.
 The graph is detached after each update and at document unroll boundaries.
 Values survive truncation; gradients cannot reach writes before that boundary.
 W-only checkpoint training produces a continuing state but does not post-train
-shared initialization. The final state is returned separately from the saved
+shared parameters. The final state is returned separately from the saved
 model artifact. Feedback losses are averaged per checkpoint in this path;
 accumulated training normalizes by the objective's supplied weights.
 
@@ -141,15 +160,16 @@ objective/update implementation, generator seed and checkpoint revision together
 
 ## Scope
 
-The default Titans path retains compiled memory kernels, Liger backbone kernels
-and fused cross-entropy, activation checkpointing, truncated backpropagation and
-token-based gradient accumulation. All connections use PyTorch SDPA and share the same
-training and inference runtime.
+All connections use PyTorch SDPA and share the same training and inference
+runtime. Standard QA uses one FP32 step per block and detaches between blocks.
+Activation checkpointing and optional Liger SwiGLU/fused cross-entropy remain
+available. Compiled operations are a separate opt-in; their long-unroll gradient
+comparison failed, so new models disable them by default. Accumulation and the
+older truncation schedule remain available only through the legacy trainer.
 
 An arbitrary custom objective uses ordinary logits/loss evaluation rather than
 the fused cross-entropy shortcut. Custom checkpoint updates use their own policy
-instead of the accumulated AdamW schedule. These are explicit extension choices;
-the original optimized default training path remains available.
+instead of the built-in AdamW schedule. These are explicit extension choices.
 
 The fixed scratch Llama and pretrained Qwen2.5-1.5B-Instruct are supported on one device.
 See [pretraining](pretraining.md) for joint theta/phi updates. Shared

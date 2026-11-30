@@ -37,7 +37,7 @@ def verify(previous_report: str) -> dict[str, object]:
 
     import titans.optim.gpu_ops as ops
     from titans import TitansConfig, TitansModel
-    from titans.runtime.backbones import scratch_config
+    from titans.runtime.backbones import legacy_scratch_config as scratch_config
     from titans.training.pretraining import _block_loss, fp32_execution
 
     def forbidden(*args: object, **kwargs: object) -> Never:

@@ -1,0 +1,26 @@
+{
+  "source": "frozen-mac-book-curriculum-27-20261129",
+  "reference": "frozen-mac-book-robustness-27-20261129",
+  "selection": "All predeclared 20 scaled8 and 5 scaled32 development sources; no reserved evaluation.",
+  "conditions": [
+    "original",
+    "alpha logit bias reduced by log(100), retaining positive input-dependent forgetting",
+    "alpha forced to zero, diagnostic only"
+  ],
+  "all_conditions": "Normal MAC context reads, attention-driven writes, momentum and multiplicative gate remain active. Original Qwen stays frozen.",
+  "training": false,
+  "selection_of_final_candidate": false,
+  "guards": [
+    "original early/full strings reproduce reference",
+    "full decoder unchanged",
+    "shared phi restored after scoped controls"
+  ],
+  "executed_sha256": {
+    "checks/frozen_mac/forgetting.py": "a9b0568e0c6fcb1a9c060ccd915b192448e68ced45426fc562a22565ce757339",
+    "checks/frozen_mac/feedback.py": "227840c87272fd112e71f770bf7349c308089c638c06aedec5caa0565b18a81d",
+    "checks/frozen_mac/write_trace.py": "a234476ec9060857935c4e599232149d1e71dce8d6e5c94494102efe9e4a4af9",
+    "checks/frozen_mac/checkpoint.py": "eb1de9666a72405c64ed6e1254dddedcd6cce94a7f02bcc631ec37f1c72d710d",
+    "checks/frozen_mac/sandbox_worker.py": "2d944ee5d65de8f917fd4bd557764a6dc501bc2efbb45e227e393d46763c5504",
+    "checks/run_frozen_mac_sandbox.py": "e7f6b32d71503e19cfbf77b3fa85e23e581a196ef30c8352b4e4a8a379f83a82"
+  }
+}

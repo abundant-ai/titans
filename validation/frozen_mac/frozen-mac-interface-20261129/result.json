@@ -1,0 +1,4383 @@
+{
+  "source": "frozen-mac-layers-20261128",
+  "conditions": {
+    "0": {
+      "fresh": {
+        "geometry": {
+          "0": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.6208319664001465,
+              "write_input_rms": 0.3031807839870453,
+              "write_input_pair_cosine": 0.3854079006206422,
+              "key_pair_cosine": 0.9357447053677361,
+              "projected_value_rms": 0.18296770751476288,
+              "initial_memory_output_rms": 1.0043306350708008,
+              "initial_association_mse": 1.017141580581665,
+              "relative_fast_weight_change": 0.08607616275548935,
+              "context_read_rms": 0.28595611453056335,
+              "context_read_relative_change": 0.1894037276506424,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.6139592528343201,
+              "write_input_rms": 0.3061838448047638,
+              "write_input_pair_cosine": 0.4124091890519439,
+              "key_pair_cosine": 0.9387795512320489,
+              "projected_value_rms": 0.1846892088651657,
+              "initial_memory_output_rms": 1.003342628479004,
+              "initial_association_mse": 1.017083764076233,
+              "relative_fast_weight_change": 0.05336763709783554,
+              "context_read_rms": 0.2857523560523987,
+              "context_read_relative_change": 0.13048070669174194,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.6139019131660461,
+              "write_input_rms": 0.3070952296257019,
+              "write_input_pair_cosine": 0.3793507451554134,
+              "key_pair_cosine": 0.9343277850097472,
+              "projected_value_rms": 0.18289273977279663,
+              "initial_memory_output_rms": 1.0048478841781616,
+              "initial_association_mse": 1.0183377265930176,
+              "relative_fast_weight_change": 0.09228931367397308,
+              "context_read_rms": 0.28592538833618164,
+              "context_read_relative_change": 0.20945186913013458,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 0.6100431680679321,
+              "write_input_rms": 0.3068732023239136,
+              "write_input_pair_cosine": 0.40332832708146465,
+              "key_pair_cosine": 0.9381468948492031,
+              "projected_value_rms": 0.18319162726402283,
+              "initial_memory_output_rms": 1.0048812627792358,
+              "initial_association_mse": 1.0198719501495361,
+              "relative_fast_weight_change": 0.09469902515411377,
+              "context_read_rms": 0.285629540681839,
+              "context_read_relative_change": 0.20763227343559265,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.6134411692619324,
+              "write_input_rms": 0.3046710193157196,
+              "write_input_pair_cosine": 0.4059794028965592,
+              "key_pair_cosine": 0.9415139415500913,
+              "projected_value_rms": 0.18317490816116333,
+              "initial_memory_output_rms": 1.0046122074127197,
+              "initial_association_mse": 1.019862174987793,
+              "relative_fast_weight_change": 0.09327917546033859,
+              "context_read_rms": 0.2855534851551056,
+              "context_read_relative_change": 0.20594669878482819,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.6492624282836914,
+              "write_input_rms": 0.31905651092529297,
+              "write_input_pair_cosine": 0.38932803261873944,
+              "key_pair_cosine": 0.9340089339567799,
+              "projected_value_rms": 0.18507124483585358,
+              "initial_memory_output_rms": 1.0044114589691162,
+              "initial_association_mse": 1.0175867080688477,
+              "relative_fast_weight_change": 0.09498023241758347,
+              "context_read_rms": 0.2858867347240448,
+              "context_read_relative_change": 0.20224140584468842,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 0.6158581376075745,
+              "write_input_rms": 0.30346524715423584,
+              "write_input_pair_cosine": 0.40495841224112755,
+              "key_pair_cosine": 0.9415284989467786,
+              "projected_value_rms": 0.18335719406604767,
+              "initial_memory_output_rms": 1.0043047666549683,
+              "initial_association_mse": 1.0177143812179565,
+              "relative_fast_weight_change": 0.0953945741057396,
+              "context_read_rms": 0.2858503460884094,
+              "context_read_relative_change": 0.20966699719429016,
+              "mean_gates": [
+                1.0576532076811418e-05,
+                0.8807970881462097,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.6112509965896606,
+              "write_input_rms": 0.3066420257091522,
+              "write_input_pair_cosine": 0.4097707782242568,
+              "key_pair_cosine": 0.9416504281299355,
+              "projected_value_rms": 0.18354278802871704,
+              "initial_memory_output_rms": 1.0041868686676025,
+              "initial_association_mse": 1.0193121433258057,
+              "relative_fast_weight_change": 0.08671875298023224,
+              "context_read_rms": 0.28552526235580444,
+              "context_read_relative_change": 0.1873198300600052,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.6119091510772705,
+              "write_input_rms": 0.3025124669075012,
+              "write_input_pair_cosine": 0.36798642539282356,
+              "key_pair_cosine": 0.9411848503452194,
+              "projected_value_rms": 0.18251919746398926,
+              "initial_memory_output_rms": 1.004149079322815,
+              "initial_association_mse": 1.0221933126449585,
+              "relative_fast_weight_change": 0.05287327244877815,
+              "context_read_rms": 0.2859410345554352,
+              "context_read_relative_change": 0.12149237096309662,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.6270802617073059,
+              "write_input_rms": 0.3026653826236725,
+              "write_input_pair_cosine": 0.36339478399801184,
+              "key_pair_cosine": 0.9396869459948087,
+              "projected_value_rms": 0.182557612657547,
+              "initial_memory_output_rms": 1.0031388998031616,
+              "initial_association_mse": 1.0142853260040283,
+              "relative_fast_weight_change": 0.05280665308237076,
+              "context_read_rms": 0.2858441174030304,
+              "context_read_relative_change": 0.11708062142133713,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.6224052309989929,
+              "write_input_rms": 0.30423399806022644,
+              "write_input_pair_cosine": 0.3849170199680304,
+              "key_pair_cosine": 0.9393532956599335,
+              "projected_value_rms": 0.18253488838672638,
+              "initial_memory_output_rms": 1.0036125183105469,
+              "initial_association_mse": 1.0196255445480347,
+              "relative_fast_weight_change": 0.052631717175245285,
+              "context_read_rms": 0.2855791449546814,
+              "context_read_relative_change": 0.12723055481910706,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.6160624623298645,
+              "write_input_rms": 0.3024357259273529,
+              "write_input_pair_cosine": 0.3834086883894713,
+              "key_pair_cosine": 0.9381419027554104,
+              "projected_value_rms": 0.18306735157966614,
+              "initial_memory_output_rms": 1.0043953657150269,
+              "initial_association_mse": 1.017979383468628,
+              "relative_fast_weight_change": 0.05242031067609787,
+              "context_read_rms": 0.2858888804912567,
+              "context_read_relative_change": 0.11087625473737717,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            }
+          ]
+        },
+        "gradients": [
+          {
+            "0": {
+              "total_norm": 20.752546138233924,
+              "query_norm": 14.766270205363144,
+              "source_state_norm": 14.590824543345251,
+              "write_only_norm": 5.110868700812843
+            }
+          },
+          {
+            "0": {
+              "total_norm": 19.544632916812784,
+              "query_norm": 14.52910492636016,
+              "source_state_norm": 13.06834661370358,
+              "write_only_norm": 2.353345278158645
+            }
+          },
+          {
+            "0": {
+              "total_norm": 18.0713911420572,
+              "query_norm": 14.33244298601879,
+              "source_state_norm": 11.018631186241628,
+              "write_only_norm": 2.6690236888617784
+            }
+          }
+        ]
+      },
+      "trained": {
+        "geometry": {
+          "0": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.6208319664001465,
+              "write_input_rms": 0.3468415141105652,
+              "write_input_pair_cosine": 0.45189611419331915,
+              "key_pair_cosine": 0.8806442944495728,
+              "projected_value_rms": 0.28723323345184326,
+              "initial_memory_output_rms": 1.0062741041183472,
+              "initial_association_mse": 1.0294203758239746,
+              "relative_fast_weight_change": 0.010127359069883823,
+              "context_read_rms": 0.47491544485092163,
+              "context_read_relative_change": 0.019380873069167137,
+              "mean_gates": [
+                2.223091087216744e-06,
+                0.5597473978996277,
+                2.5753244699444622e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.6139592528343201,
+              "write_input_rms": 0.3503989577293396,
+              "write_input_pair_cosine": 0.47337599287336096,
+              "key_pair_cosine": 0.8780989863111737,
+              "projected_value_rms": 0.284691721200943,
+              "initial_memory_output_rms": 1.005872130393982,
+              "initial_association_mse": 1.029029130935669,
+              "relative_fast_weight_change": 0.004515815991908312,
+              "context_read_rms": 0.47524380683898926,
+              "context_read_relative_change": 0.008418779820203781,
+              "mean_gates": [
+                2.1392881990323076e-06,
+                0.5516278743743896,
+                2.38558877754258e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.6139019131660461,
+              "write_input_rms": 0.34920260310173035,
+              "write_input_pair_cosine": 0.44751516686766757,
+              "key_pair_cosine": 0.8907272058423995,
+              "projected_value_rms": 0.2845802307128906,
+              "initial_memory_output_rms": 1.00601327419281,
+              "initial_association_mse": 1.0245091915130615,
+              "relative_fast_weight_change": 0.01400639396160841,
+              "context_read_rms": 0.47473976016044617,
+              "context_read_relative_change": 0.02762909233570099,
+              "mean_gates": [
+                2.2158176307129906e-06,
+                0.55384761095047,
+                2.4442408175673336e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 0.6100431680679321,
+              "write_input_rms": 0.3503462076187134,
+              "write_input_pair_cosine": 0.47510006108865316,
+              "key_pair_cosine": 0.8985227941189964,
+              "projected_value_rms": 0.2892044484615326,
+              "initial_memory_output_rms": 1.0059086084365845,
+              "initial_association_mse": 1.0312618017196655,
+              "relative_fast_weight_change": 0.01834079623222351,
+              "context_read_rms": 0.47562292218208313,
+              "context_read_relative_change": 0.03532252833247185,
+              "mean_gates": [
+                2.1591085896943696e-06,
+                0.5462164878845215,
+                2.4777415092103183e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.6134411692619324,
+              "write_input_rms": 0.3490278720855713,
+              "write_input_pair_cosine": 0.4801782488672175,
+              "key_pair_cosine": 0.9038845063601566,
+              "projected_value_rms": 0.2891700565814972,
+              "initial_memory_output_rms": 1.0058960914611816,
+              "initial_association_mse": 1.030328631401062,
+              "relative_fast_weight_change": 0.014211644418537617,
+              "context_read_rms": 0.4757593274116516,
+              "context_read_relative_change": 0.027284566313028336,
+              "mean_gates": [
+                2.1129451397428056e-06,
+                0.5472031831741333,
+                2.4276640033349395e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.6492624282836914,
+              "write_input_rms": 0.3601767420768738,
+              "write_input_pair_cosine": 0.4474565465024529,
+              "key_pair_cosine": 0.8909597451193465,
+              "projected_value_rms": 0.28370094299316406,
+              "initial_memory_output_rms": 1.0055546760559082,
+              "initial_association_mse": 1.0176010131835938,
+              "relative_fast_weight_change": 0.016776829957962036,
+              "context_read_rms": 0.47546836733818054,
+              "context_read_relative_change": 0.03141259774565697,
+              "mean_gates": [
+                2.169056187995011e-06,
+                0.5379391312599182,
+                2.3399043129757047e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 0.6158581376075745,
+              "write_input_rms": 0.3493782579898834,
+              "write_input_pair_cosine": 0.4802822204661924,
+              "key_pair_cosine": 0.9045427434264806,
+              "projected_value_rms": 0.2919294834136963,
+              "initial_memory_output_rms": 1.006120204925537,
+              "initial_association_mse": 1.036240577697754,
+              "relative_fast_weight_change": 0.022024882957339287,
+              "context_read_rms": 0.4752228260040283,
+              "context_read_relative_change": 0.040556881576776505,
+              "mean_gates": [
+                2.1434250356833218e-06,
+                0.5453065633773804,
+                2.4703693270566873e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.6112509965896606,
+              "write_input_rms": 0.3492463231086731,
+              "write_input_pair_cosine": 0.4798664013605818,
+              "key_pair_cosine": 0.8974392296147005,
+              "projected_value_rms": 0.28684836626052856,
+              "initial_memory_output_rms": 1.0055574178695679,
+              "initial_association_mse": 1.0284041166305542,
+              "relative_fast_weight_change": 0.01037884596735239,
+              "context_read_rms": 0.4758872389793396,
+              "context_read_relative_change": 0.019905932247638702,
+              "mean_gates": [
+                2.1460764401126653e-06,
+                0.5549811720848083,
+                2.6777472157846205e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.6119091510772705,
+              "write_input_rms": 0.34577298164367676,
+              "write_input_pair_cosine": 0.4410331073777582,
+              "key_pair_cosine": 0.876715453879477,
+              "projected_value_rms": 0.27976542711257935,
+              "initial_memory_output_rms": 1.0055556297302246,
+              "initial_association_mse": 1.0188292264938354,
+              "relative_fast_weight_change": 0.004400977399200201,
+              "context_read_rms": 0.475219190120697,
+              "context_read_relative_change": 0.008746174164116383,
+              "mean_gates": [
+                2.2669451027468313e-06,
+                0.5512979626655579,
+                2.4274761017295532e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.6270802617073059,
+              "write_input_rms": 0.34312036633491516,
+              "write_input_pair_cosine": 0.4234432632154097,
+              "key_pair_cosine": 0.8598319868281031,
+              "projected_value_rms": 0.28017914295196533,
+              "initial_memory_output_rms": 1.0054978132247925,
+              "initial_association_mse": 1.0148102045059204,
+              "relative_fast_weight_change": 0.005314467940479517,
+              "context_read_rms": 0.47588884830474854,
+              "context_read_relative_change": 0.009609253145754337,
+              "mean_gates": [
+                2.43573867919622e-06,
+                0.5773364305496216,
+                2.9217320843599737e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.6224052309989929,
+              "write_input_rms": 0.34848707914352417,
+              "write_input_pair_cosine": 0.44741518464719504,
+              "key_pair_cosine": 0.8581326549595194,
+              "projected_value_rms": 0.2840370833873749,
+              "initial_memory_output_rms": 1.0055011510849,
+              "initial_association_mse": 1.0225635766983032,
+              "relative_fast_weight_change": 0.004424182698130608,
+              "context_read_rms": 0.4762412905693054,
+              "context_read_relative_change": 0.008289939723908901,
+              "mean_gates": [
+                2.255538674944546e-06,
+                0.5542185306549072,
+                2.4286087864311412e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.6160624623298645,
+              "write_input_rms": 0.3470151424407959,
+              "write_input_pair_cosine": 0.4463380855988633,
+              "key_pair_cosine": 0.8565401830631734,
+              "projected_value_rms": 0.28477826714515686,
+              "initial_memory_output_rms": 1.0056757926940918,
+              "initial_association_mse": 1.0227599143981934,
+              "relative_fast_weight_change": 0.0043363431468605995,
+              "context_read_rms": 0.4753029942512512,
+              "context_read_relative_change": 0.008012416772544384,
+              "mean_gates": [
+                2.198972651967779e-06,
+                0.5535931587219238,
+                2.3835607862565666e-05
+              ]
+            }
+          ]
+        },
+        "gradients": [
+          {
+            "0": {
+              "total_norm": 1.9653533253947022,
+              "query_norm": 1.815385060226114,
+              "source_state_norm": 0.7453829949605266,
+              "write_only_norm": 0.06748357528918394
+            }
+          },
+          {
+            "0": {
+              "total_norm": 1.9149341795772312,
+              "query_norm": 1.770964490023743,
+              "source_state_norm": 0.7275367787429016,
+              "write_only_norm": 0.052416266468858254
+            }
+          },
+          {
+            "0": {
+              "total_norm": 2.002889863046965,
+              "query_norm": 1.8408600364959877,
+              "source_state_norm": 0.7863000660776001,
+              "write_only_norm": 0.04061825448667376
+            }
+          }
+        ]
+      }
+    },
+    "14": {
+      "fresh": {
+        "geometry": {
+          "14": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.955080509185791,
+              "write_input_rms": 0.20862868428230286,
+              "write_input_pair_cosine": 0.37344630816662855,
+              "key_pair_cosine": 0.9621949013355969,
+              "projected_value_rms": 0.18109916150569916,
+              "initial_memory_output_rms": 1.0085469484329224,
+              "initial_association_mse": 1.0489227771759033,
+              "relative_fast_weight_change": 0.08188401907682419,
+              "context_read_rms": 0.29127007722854614,
+              "context_read_relative_change": 0.5807257294654846,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9695762395858765,
+              "write_input_rms": 0.2300647497177124,
+              "write_input_pair_cosine": 0.35022252279066274,
+              "key_pair_cosine": 0.9542485316626506,
+              "projected_value_rms": 0.18300871551036835,
+              "initial_memory_output_rms": 1.0087146759033203,
+              "initial_association_mse": 1.0505955219268799,
+              "relative_fast_weight_change": 0.04979017749428749,
+              "context_read_rms": 0.29227885603904724,
+              "context_read_relative_change": 0.3657448887825012,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9519858956336975,
+              "write_input_rms": 0.25108787417411804,
+              "write_input_pair_cosine": 0.27244381961076286,
+              "key_pair_cosine": 0.9439778924751129,
+              "projected_value_rms": 0.18226474523544312,
+              "initial_memory_output_rms": 1.0088942050933838,
+              "initial_association_mse": 1.0501073598861694,
+              "relative_fast_weight_change": 0.08935470134019852,
+              "context_read_rms": 0.29066234827041626,
+              "context_read_relative_change": 0.604616641998291,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 0.9646193385124207,
+              "write_input_rms": 0.25368353724479675,
+              "write_input_pair_cosine": 0.3019935592735287,
+              "key_pair_cosine": 0.9459402376002825,
+              "projected_value_rms": 0.18090924620628357,
+              "initial_memory_output_rms": 1.0089961290359497,
+              "initial_association_mse": 1.0515949726104736,
+              "relative_fast_weight_change": 0.09173420071601868,
+              "context_read_rms": 0.2908725440502167,
+              "context_read_relative_change": 0.6137276291847229,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.96592116355896,
+              "write_input_rms": 0.23566891252994537,
+              "write_input_pair_cosine": 0.29118434303230056,
+              "key_pair_cosine": 0.9508008698942263,
+              "projected_value_rms": 0.18166428804397583,
+              "initial_memory_output_rms": 1.008897066116333,
+              "initial_association_mse": 1.0496478080749512,
+              "relative_fast_weight_change": 0.08918916434049606,
+              "context_read_rms": 0.290987104177475,
+              "context_read_relative_change": 0.6096531748771667,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.9362270832061768,
+              "write_input_rms": 0.26932385563850403,
+              "write_input_pair_cosine": 0.27609039681737146,
+              "key_pair_cosine": 0.9376874555162698,
+              "projected_value_rms": 0.18231572210788727,
+              "initial_memory_output_rms": 1.0095783472061157,
+              "initial_association_mse": 1.0546846389770508,
+              "relative_fast_weight_change": 0.09118455648422241,
+              "context_read_rms": 0.2906934320926666,
+              "context_read_relative_change": 0.6163402795791626,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 0.9703977108001709,
+              "write_input_rms": 0.24050746858119965,
+              "write_input_pair_cosine": 0.29443029327636283,
+              "key_pair_cosine": 0.9506021457383842,
+              "projected_value_rms": 0.1801220327615738,
+              "initial_memory_output_rms": 1.0091044902801514,
+              "initial_association_mse": 1.0522102117538452,
+              "relative_fast_weight_change": 0.0924987718462944,
+              "context_read_rms": 0.29070448875427246,
+              "context_read_relative_change": 0.6169453263282776,
+              "mean_gates": [
+                1.0576532076811418e-05,
+                0.8807970881462097,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.9598681926727295,
+              "write_input_rms": 0.23029400408267975,
+              "write_input_pair_cosine": 0.2884705802684425,
+              "key_pair_cosine": 0.951473580723372,
+              "projected_value_rms": 0.18130812048912048,
+              "initial_memory_output_rms": 1.0084526538848877,
+              "initial_association_mse": 1.0514702796936035,
+              "relative_fast_weight_change": 0.08171158283948898,
+              "context_read_rms": 0.2917943298816681,
+              "context_read_relative_change": 0.560356080532074,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.9540608525276184,
+              "write_input_rms": 0.20887614786624908,
+              "write_input_pair_cosine": 0.39478772770566006,
+              "key_pair_cosine": 0.9638092939903237,
+              "projected_value_rms": 0.1815846562385559,
+              "initial_memory_output_rms": 1.007742166519165,
+              "initial_association_mse": 1.0469789505004883,
+              "relative_fast_weight_change": 0.0488164983689785,
+              "context_read_rms": 0.29218700528144836,
+              "context_read_relative_change": 0.3722310960292816,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9570297598838806,
+              "write_input_rms": 0.18635934591293335,
+              "write_input_pair_cosine": 0.3814743642326017,
+              "key_pair_cosine": 0.9727025800742469,
+              "projected_value_rms": 0.1811339408159256,
+              "initial_memory_output_rms": 1.008264183998108,
+              "initial_association_mse": 1.0505177974700928,
+              "relative_fast_weight_change": 0.049123432487249374,
+              "context_read_rms": 0.29264211654663086,
+              "context_read_relative_change": 0.38144728541374207,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9736325740814209,
+              "write_input_rms": 0.21098282933235168,
+              "write_input_pair_cosine": 0.35839310419895676,
+              "key_pair_cosine": 0.9620910255470505,
+              "projected_value_rms": 0.1827043741941452,
+              "initial_memory_output_rms": 1.0082464218139648,
+              "initial_association_mse": 1.048621654510498,
+              "relative_fast_weight_change": 0.049326274544000626,
+              "context_read_rms": 0.2925804555416107,
+              "context_read_relative_change": 0.37760716676712036,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.9675684571266174,
+              "write_input_rms": 0.21402831375598907,
+              "write_input_pair_cosine": 0.4134112096037533,
+              "key_pair_cosine": 0.9635042892064544,
+              "projected_value_rms": 0.1819772720336914,
+              "initial_memory_output_rms": 1.0081934928894043,
+              "initial_association_mse": 1.0480915307998657,
+              "relative_fast_weight_change": 0.048960812389850616,
+              "context_read_rms": 0.29251211881637573,
+              "context_read_relative_change": 0.37215137481689453,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            }
+          ]
+        },
+        "gradients": [
+          {
+            "14": {
+              "total_norm": 4.029485483386019,
+              "query_norm": 3.4035881168349245,
+              "source_state_norm": 2.153556875693933,
+              "write_only_norm": 0.8087285820925743
+            }
+          },
+          {
+            "14": {
+              "total_norm": 3.5544467484904567,
+              "query_norm": 2.928816173502543,
+              "source_state_norm": 2.008608687884356,
+              "write_only_norm": 0.6743555379592633
+            }
+          },
+          {
+            "14": {
+              "total_norm": 3.5089216223516986,
+              "query_norm": 2.726429005554736,
+              "source_state_norm": 2.204594383324007,
+              "write_only_norm": 0.7785802587182958
+            }
+          }
+        ]
+      },
+      "trained": {
+        "geometry": {
+          "14": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.955080509185791,
+              "write_input_rms": 0.31964772939682007,
+              "write_input_pair_cosine": 0.649284905749145,
+              "key_pair_cosine": 0.9275004838936866,
+              "projected_value_rms": 0.4578886330127716,
+              "initial_memory_output_rms": 1.005958914756775,
+              "initial_association_mse": 1.153659462928772,
+              "relative_fast_weight_change": 0.014361823908984661,
+              "context_read_rms": 0.6775055527687073,
+              "context_read_relative_change": 0.017520394176244736,
+              "mean_gates": [
+                7.380890565400477e-07,
+                0.4870712161064148,
+                2.6174020604230464e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9695762395858765,
+              "write_input_rms": 0.323350727558136,
+              "write_input_pair_cosine": 0.5526445425353932,
+              "key_pair_cosine": 0.8726313155654601,
+              "projected_value_rms": 0.4244096577167511,
+              "initial_memory_output_rms": 1.005059838294983,
+              "initial_association_mse": 1.1039482355117798,
+              "relative_fast_weight_change": 0.008479312062263489,
+              "context_read_rms": 0.6765457391738892,
+              "context_read_relative_change": 0.009543700143694878,
+              "mean_gates": [
+                1.074216243068804e-06,
+                0.5396789312362671,
+                3.177425969624892e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9519858956336975,
+              "write_input_rms": 0.35139888525009155,
+              "write_input_pair_cosine": 0.6004881123424428,
+              "key_pair_cosine": 0.9354817971536821,
+              "projected_value_rms": 0.486440509557724,
+              "initial_memory_output_rms": 1.0074278116226196,
+              "initial_association_mse": 1.2047090530395508,
+              "relative_fast_weight_change": 0.01766299270093441,
+              "context_read_rms": 0.6775699257850647,
+              "context_read_relative_change": 0.021744024008512497,
+              "mean_gates": [
+                5.379851018005866e-07,
+                0.4379832446575165,
+                2.2176023776410148e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 0.9646193385124207,
+              "write_input_rms": 0.33437579870224,
+              "write_input_pair_cosine": 0.5834224552916294,
+              "key_pair_cosine": 0.9482197994345879,
+              "projected_value_rms": 0.461747407913208,
+              "initial_memory_output_rms": 1.0077179670333862,
+              "initial_association_mse": 1.1798982620239258,
+              "relative_fast_weight_change": 0.0231490358710289,
+              "context_read_rms": 0.6762557625770569,
+              "context_read_relative_change": 0.0315995030105114,
+              "mean_gates": [
+                6.022362413204974e-07,
+                0.46058160066604614,
+                2.404110273346305e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.96592116355896,
+              "write_input_rms": 0.34696245193481445,
+              "write_input_pair_cosine": 0.6219281398492413,
+              "key_pair_cosine": 0.9362050567324912,
+              "projected_value_rms": 0.4853951334953308,
+              "initial_memory_output_rms": 1.0070514678955078,
+              "initial_association_mse": 1.1949515342712402,
+              "relative_fast_weight_change": 0.017746740952134132,
+              "context_read_rms": 0.6759532690048218,
+              "context_read_relative_change": 0.02233000099658966,
+              "mean_gates": [
+                5.797919016004016e-07,
+                0.4448811411857605,
+                2.2844196791993454e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.9362270832061768,
+              "write_input_rms": 0.37084320187568665,
+              "write_input_pair_cosine": 0.6070333579435131,
+              "key_pair_cosine": 0.9455473303862066,
+              "projected_value_rms": 0.5159368515014648,
+              "initial_memory_output_rms": 1.0086039304733276,
+              "initial_association_mse": 1.2467857599258423,
+              "relative_fast_weight_change": 0.01835482567548752,
+              "context_read_rms": 0.6762112975120544,
+              "context_read_relative_change": 0.022047435864806175,
+              "mean_gates": [
+                4.241091460244206e-07,
+                0.3918693959712982,
+                1.926937693497166e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 0.9703977108001709,
+              "write_input_rms": 0.35432466864585876,
+              "write_input_pair_cosine": 0.6519252633480355,
+              "key_pair_cosine": 0.9547226324205849,
+              "projected_value_rms": 0.5053414702415466,
+              "initial_memory_output_rms": 1.0078338384628296,
+              "initial_association_mse": 1.229546070098877,
+              "relative_fast_weight_change": 0.022930635139346123,
+              "context_read_rms": 0.6760848760604858,
+              "context_read_relative_change": 0.0305669866502285,
+              "mean_gates": [
+                4.284540011667559e-07,
+                0.40671420097351074,
+                1.9538641936378554e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.9598681926727295,
+              "write_input_rms": 0.3360465168952942,
+              "write_input_pair_cosine": 0.6028397985223845,
+              "key_pair_cosine": 0.9172449761163382,
+              "projected_value_rms": 0.4652223587036133,
+              "initial_memory_output_rms": 1.0064619779586792,
+              "initial_association_mse": 1.166804552078247,
+              "relative_fast_weight_change": 0.013765847310423851,
+              "context_read_rms": 0.6758678555488586,
+              "context_read_relative_change": 0.016376769170165062,
+              "mean_gates": [
+                7.158049015743018e-07,
+                0.4738362431526184,
+                2.5751542125362903e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.9540608525276184,
+              "write_input_rms": 0.32138994336128235,
+              "write_input_pair_cosine": 0.587632521899917,
+              "key_pair_cosine": 0.8692424482869662,
+              "projected_value_rms": 0.43590155243873596,
+              "initial_memory_output_rms": 1.0042591094970703,
+              "initial_association_mse": 1.1080513000488281,
+              "relative_fast_weight_change": 0.007571931462734938,
+              "context_read_rms": 0.6772314310073853,
+              "context_read_relative_change": 0.008771735243499279,
+              "mean_gates": [
+                1.1578321164051886e-06,
+                0.5439199209213257,
+                3.272165122325532e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9570297598838806,
+              "write_input_rms": 0.3139990270137787,
+              "write_input_pair_cosine": 0.645840541069195,
+              "key_pair_cosine": 0.884869980734678,
+              "projected_value_rms": 0.4323976933956146,
+              "initial_memory_output_rms": 1.0042513608932495,
+              "initial_association_mse": 1.107081413269043,
+              "relative_fast_weight_change": 0.007691267877817154,
+              "context_read_rms": 0.6756662726402283,
+              "context_read_relative_change": 0.008670571260154247,
+              "mean_gates": [
+                9.243647127732402e-07,
+                0.5388779640197754,
+                3.017000199179165e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9736325740814209,
+              "write_input_rms": 0.3162427842617035,
+              "write_input_pair_cosine": 0.5714205708068048,
+              "key_pair_cosine": 0.8744272868374111,
+              "projected_value_rms": 0.41821202635765076,
+              "initial_memory_output_rms": 1.004188060760498,
+              "initial_association_mse": 1.0932528972625732,
+              "relative_fast_weight_change": 0.008695736527442932,
+              "context_read_rms": 0.6756362915039062,
+              "context_read_relative_change": 0.010066185146570206,
+              "mean_gates": [
+                1.0853906360352994e-06,
+                0.5576987862586975,
+                3.274991468060762e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.9675684571266174,
+              "write_input_rms": 0.30463123321533203,
+              "write_input_pair_cosine": 0.5712539120345449,
+              "key_pair_cosine": 0.877565742200828,
+              "projected_value_rms": 0.405208945274353,
+              "initial_memory_output_rms": 1.0039119720458984,
+              "initial_association_mse": 1.0770471096038818,
+              "relative_fast_weight_change": 0.00941550638526678,
+              "context_read_rms": 0.6765804290771484,
+              "context_read_relative_change": 0.01110292598605156,
+              "mean_gates": [
+                1.249897422894719e-06,
+                0.5793782472610474,
+                3.536828444339335e-05
+              ]
+            }
+          ]
+        },
+        "gradients": [
+          {
+            "14": {
+              "total_norm": 1.3078585573999406,
+              "query_norm": 1.2500635834450202,
+              "source_state_norm": 0.38621533143691694,
+              "write_only_norm": 0.02645418350259249
+            }
+          },
+          {
+            "14": {
+              "total_norm": 1.2740064387482013,
+              "query_norm": 1.2192750440684452,
+              "source_state_norm": 0.37935245784330474,
+              "write_only_norm": 0.04048049586673884
+            }
+          },
+          {
+            "14": {
+              "total_norm": 1.6039910499585626,
+              "query_norm": 1.5339711298873635,
+              "source_state_norm": 0.4694103773468706,
+              "write_only_norm": 0.02190773035191007
+            }
+          }
+        ]
+      }
+    },
+    "21": {
+      "fresh": {
+        "geometry": {
+          "21": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.9943342804908752,
+              "write_input_rms": 0.38800328969955444,
+              "write_input_pair_cosine": 0.6959996177379161,
+              "key_pair_cosine": 0.9639809835281387,
+              "projected_value_rms": 0.19011366367340088,
+              "initial_memory_output_rms": 1.0076631307601929,
+              "initial_association_mse": 1.1049636602401733,
+              "relative_fast_weight_change": 0.08792894333600998,
+              "context_read_rms": 0.28465238213539124,
+              "context_read_relative_change": 0.2114131897687912,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9960972666740417,
+              "write_input_rms": 0.3735716640949249,
+              "write_input_pair_cosine": 0.7067950486227947,
+              "key_pair_cosine": 0.9640195243089668,
+              "projected_value_rms": 0.18747515976428986,
+              "initial_memory_output_rms": 1.0062601566314697,
+              "initial_association_mse": 1.1020994186401367,
+              "relative_fast_weight_change": 0.05047737807035446,
+              "context_read_rms": 0.28465595841407776,
+              "context_read_relative_change": 0.12302294373512268,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9866124987602234,
+              "write_input_rms": 0.39542675018310547,
+              "write_input_pair_cosine": 0.680272614964151,
+              "key_pair_cosine": 0.9621643457028412,
+              "projected_value_rms": 0.19051885604858398,
+              "initial_memory_output_rms": 1.0075410604476929,
+              "initial_association_mse": 1.1044503450393677,
+              "relative_fast_weight_change": 0.09717246145009995,
+              "context_read_rms": 0.28461068868637085,
+              "context_read_relative_change": 0.23318849503993988,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 1.027396321296692,
+              "write_input_rms": 0.4212004542350769,
+              "write_input_pair_cosine": 0.6405251529581278,
+              "key_pair_cosine": 0.9552823920023955,
+              "projected_value_rms": 0.18960240483283997,
+              "initial_memory_output_rms": 1.0073883533477783,
+              "initial_association_mse": 1.0974485874176025,
+              "relative_fast_weight_change": 0.0979912132024765,
+              "context_read_rms": 0.2846173346042633,
+              "context_read_relative_change": 0.24455341696739197,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 1.0177587270736694,
+              "write_input_rms": 0.4204259514808655,
+              "write_input_pair_cosine": 0.6063228760291167,
+              "key_pair_cosine": 0.94540346591185,
+              "projected_value_rms": 0.19226576387882233,
+              "initial_memory_output_rms": 1.006603479385376,
+              "initial_association_mse": 1.1021559238433838,
+              "relative_fast_weight_change": 0.09696345031261444,
+              "context_read_rms": 0.284618616104126,
+              "context_read_relative_change": 0.25531283020973206,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.9909045696258545,
+              "write_input_rms": 0.4179709851741791,
+              "write_input_pair_cosine": 0.713916369317932,
+              "key_pair_cosine": 0.9577005860877303,
+              "projected_value_rms": 0.19191721081733704,
+              "initial_memory_output_rms": 1.0071511268615723,
+              "initial_association_mse": 1.1040959358215332,
+              "relative_fast_weight_change": 0.09922793507575989,
+              "context_read_rms": 0.28452619910240173,
+              "context_read_relative_change": 0.25577646493911743,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 1.0240399837493896,
+              "write_input_rms": 0.4180232584476471,
+              "write_input_pair_cosine": 0.619717991824357,
+              "key_pair_cosine": 0.9504919109893897,
+              "projected_value_rms": 0.1890723705291748,
+              "initial_memory_output_rms": 1.0078988075256348,
+              "initial_association_mse": 1.0991791486740112,
+              "relative_fast_weight_change": 0.1002591922879219,
+              "context_read_rms": 0.2844356298446655,
+              "context_read_relative_change": 0.2547534704208374,
+              "mean_gates": [
+                1.0576532076811418e-05,
+                0.8807970881462097,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 1.001111388206482,
+              "write_input_rms": 0.41608497500419617,
+              "write_input_pair_cosine": 0.6615187407704604,
+              "key_pair_cosine": 0.9567113616250936,
+              "projected_value_rms": 0.19015151262283325,
+              "initial_memory_output_rms": 1.0061558485031128,
+              "initial_association_mse": 1.102203607559204,
+              "relative_fast_weight_change": 0.08631018549203873,
+              "context_read_rms": 0.28479528427124023,
+              "context_read_relative_change": 0.22090478241443634,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 1.0100555419921875,
+              "write_input_rms": 0.40642279386520386,
+              "write_input_pair_cosine": 0.6465766623627487,
+              "key_pair_cosine": 0.9436772790887272,
+              "projected_value_rms": 0.19108711183071136,
+              "initial_memory_output_rms": 1.006661295890808,
+              "initial_association_mse": 1.1031502485275269,
+              "relative_fast_weight_change": 0.05048177391290665,
+              "context_read_rms": 0.28464269638061523,
+              "context_read_relative_change": 0.12902182340621948,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9825868010520935,
+              "write_input_rms": 0.3790877163410187,
+              "write_input_pair_cosine": 0.7465985835780282,
+              "key_pair_cosine": 0.9643002376178164,
+              "projected_value_rms": 0.19145652651786804,
+              "initial_memory_output_rms": 1.0073745250701904,
+              "initial_association_mse": 1.109022855758667,
+              "relative_fast_weight_change": 0.051825568079948425,
+              "context_read_rms": 0.2848689556121826,
+              "context_read_relative_change": 0.13606974482536316,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9892776012420654,
+              "write_input_rms": 0.37594661116600037,
+              "write_input_pair_cosine": 0.7154167073083302,
+              "key_pair_cosine": 0.9617137249142024,
+              "projected_value_rms": 0.1880863904953003,
+              "initial_memory_output_rms": 1.0053741931915283,
+              "initial_association_mse": 1.103029727935791,
+              "relative_fast_weight_change": 0.050184741616249084,
+              "context_read_rms": 0.2849188446998596,
+              "context_read_relative_change": 0.1295349895954132,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 1.016419768333435,
+              "write_input_rms": 0.3970915377140045,
+              "write_input_pair_cosine": 0.6928906911345196,
+              "key_pair_cosine": 0.9532301525104842,
+              "projected_value_rms": 0.18612077832221985,
+              "initial_memory_output_rms": 1.0072927474975586,
+              "initial_association_mse": 1.0987573862075806,
+              "relative_fast_weight_change": 0.04969111457467079,
+              "context_read_rms": 0.28467708826065063,
+              "context_read_relative_change": 0.12164175510406494,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            }
+          ]
+        },
+        "gradients": [
+          {
+            "21": {
+              "total_norm": 5.840316529795991,
+              "query_norm": 4.699175478438932,
+              "source_state_norm": 3.4611859506545657,
+              "write_only_norm": 1.3986932367339193
+            }
+          },
+          {
+            "21": {
+              "total_norm": 5.378845265131681,
+              "query_norm": 4.466256600159986,
+              "source_state_norm": 2.9946080786401974,
+              "write_only_norm": 0.9474818632371316
+            }
+          },
+          {
+            "21": {
+              "total_norm": 5.579558509713598,
+              "query_norm": 4.600945248709598,
+              "source_state_norm": 3.1654714545349134,
+              "write_only_norm": 0.8087127581484419
+            }
+          }
+        ]
+      },
+      "trained": {
+        "geometry": {
+          "21": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.9943342804908752,
+              "write_input_rms": 0.968439519405365,
+              "write_input_pair_cosine": 0.887504301728857,
+              "key_pair_cosine": 0.9042008041382168,
+              "projected_value_rms": 1.2184710502624512,
+              "initial_memory_output_rms": 1.0158218145370483,
+              "initial_association_mse": 2.963399648666382,
+              "relative_fast_weight_change": 0.0009319687960669398,
+              "context_read_rms": 0.773703932762146,
+              "context_read_relative_change": 0.0009243975509889424,
+              "mean_gates": [
+                4.931561079501989e-07,
+                0.060241542756557465,
+                1.2155105650890619e-06
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9960972666740417,
+              "write_input_rms": 0.7995010018348694,
+              "write_input_pair_cosine": 0.8656844710378683,
+              "key_pair_cosine": 0.8584044953580513,
+              "projected_value_rms": 0.9838763475418091,
+              "initial_memory_output_rms": 1.0147526264190674,
+              "initial_association_mse": 2.3274219036102295,
+              "relative_fast_weight_change": 0.0006635591271333396,
+              "context_read_rms": 0.7730615735054016,
+              "context_read_relative_change": 0.0006059266161173582,
+              "mean_gates": [
+                7.248131623782683e-07,
+                0.09742824733257294,
+                1.929975496750558e-06
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9866124987602234,
+              "write_input_rms": 1.052748203277588,
+              "write_input_pair_cosine": 0.8828187303539089,
+              "key_pair_cosine": 0.9197544424708539,
+              "projected_value_rms": 1.3169702291488647,
+              "initial_memory_output_rms": 1.0160400867462158,
+              "initial_association_mse": 3.2699198722839355,
+              "relative_fast_weight_change": 0.0011279043974354863,
+              "context_read_rms": 0.7737385034561157,
+              "context_read_relative_change": 0.0011369953863322735,
+              "mean_gates": [
+                4.059394029809482e-07,
+                0.047613613307476044,
+                9.670445706433384e-07
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 1.027396321296692,
+              "write_input_rms": 1.0556056499481201,
+              "write_input_pair_cosine": 0.8768826010813754,
+              "key_pair_cosine": 0.9259516399980204,
+              "projected_value_rms": 1.303065299987793,
+              "initial_memory_output_rms": 1.0161248445510864,
+              "initial_association_mse": 3.232745885848999,
+              "relative_fast_weight_change": 0.0013024405343458056,
+              "context_read_rms": 0.7737840414047241,
+              "context_read_relative_change": 0.0012008179910480976,
+              "mean_gates": [
+                3.7884768744333996e-07,
+                0.04185529053211212,
+                8.201857326639583e-07
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 1.0177587270736694,
+              "write_input_rms": 0.95647794008255,
+              "write_input_pair_cosine": 0.8615591053109877,
+              "key_pair_cosine": 0.9225571435709956,
+              "projected_value_rms": 1.1700620651245117,
+              "initial_memory_output_rms": 1.0158971548080444,
+              "initial_association_mse": 2.8378007411956787,
+              "relative_fast_weight_change": 0.0013286895118653774,
+              "context_read_rms": 0.7737932801246643,
+              "context_read_relative_change": 0.0012338003143668175,
+              "mean_gates": [
+                4.859413138547097e-07,
+                0.05907316133379936,
+                1.1559625363588566e-06
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.9909045696258545,
+              "write_input_rms": 1.0711196660995483,
+              "write_input_pair_cosine": 0.8873775573395558,
+              "key_pair_cosine": 0.9254466004317942,
+              "projected_value_rms": 1.31557035446167,
+              "initial_memory_output_rms": 1.0160260200500488,
+              "initial_association_mse": 3.2792227268218994,
+              "relative_fast_weight_change": 0.000972647569142282,
+              "context_read_rms": 0.7745159864425659,
+              "context_read_relative_change": 0.0008586671319790184,
+              "mean_gates": [
+                3.188005450738274e-07,
+                0.03458867222070694,
+                6.190030035213567e-07
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 1.0240399837493896,
+              "write_input_rms": 1.0834773778915405,
+              "write_input_pair_cosine": 0.8821663733104342,
+              "key_pair_cosine": 0.940823214300858,
+              "projected_value_rms": 1.3416810035705566,
+              "initial_memory_output_rms": 1.0165610313415527,
+              "initial_association_mse": 3.3577263355255127,
+              "relative_fast_weight_change": 0.0014034088235348463,
+              "context_read_rms": 0.7745881676673889,
+              "context_read_relative_change": 0.0013369792141020298,
+              "mean_gates": [
+                3.435930864270631e-07,
+                0.03641493245959282,
+                6.963657028791204e-07
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 1.001111388206482,
+              "write_input_rms": 1.000554084777832,
+              "write_input_pair_cosine": 0.8668578309679923,
+              "key_pair_cosine": 0.8943842757683007,
+              "projected_value_rms": 1.229011058807373,
+              "initial_memory_output_rms": 1.015655517578125,
+              "initial_association_mse": 2.988755702972412,
+              "relative_fast_weight_change": 0.0011394161265343428,
+              "context_read_rms": 0.7737846970558167,
+              "context_read_relative_change": 0.0012261823285371065,
+              "mean_gates": [
+                5.08880816596502e-07,
+                0.06554630398750305,
+                1.3724970813200343e-06
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 1.0100555419921875,
+              "write_input_rms": 0.8307855129241943,
+              "write_input_pair_cosine": 0.8392467147184685,
+              "key_pair_cosine": 0.8488937468628837,
+              "projected_value_rms": 1.0230461359024048,
+              "initial_memory_output_rms": 1.0146915912628174,
+              "initial_association_mse": 2.4221086502075195,
+              "relative_fast_weight_change": 0.0008747673127800226,
+              "context_read_rms": 0.7737075090408325,
+              "context_read_relative_change": 0.0009503663168288767,
+              "mean_gates": [
+                7.144869300645951e-07,
+                0.10139602422714233,
+                2.2295369035418844e-06
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9825868010520935,
+              "write_input_rms": 0.9164475798606873,
+              "write_input_pair_cosine": 0.8839644623732763,
+              "key_pair_cosine": 0.8470896635308225,
+              "projected_value_rms": 1.1596661806106567,
+              "initial_memory_output_rms": 1.015034794807434,
+              "initial_association_mse": 2.7712039947509766,
+              "relative_fast_weight_change": 0.0006764553836546838,
+              "context_read_rms": 0.7744871973991394,
+              "context_read_relative_change": 0.0006482186145149171,
+              "mean_gates": [
+                6.025784955454583e-07,
+                0.0820387527346611,
+                1.7270054968321347e-06
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9892776012420654,
+              "write_input_rms": 0.8660212159156799,
+              "write_input_pair_cosine": 0.8661095270147958,
+              "key_pair_cosine": 0.825333941951447,
+              "projected_value_rms": 1.079018473625183,
+              "initial_memory_output_rms": 1.014339566230774,
+              "initial_association_mse": 2.5475032329559326,
+              "relative_fast_weight_change": 0.0008079235558398068,
+              "context_read_rms": 0.7737182974815369,
+              "context_read_relative_change": 0.00074372673407197,
+              "mean_gates": [
+                7.420624683618371e-07,
+                0.10648402571678162,
+                2.245340965600917e-06
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 1.016419768333435,
+              "write_input_rms": 0.7874532341957092,
+              "write_input_pair_cosine": 0.8345899327857161,
+              "key_pair_cosine": 0.8423682241169217,
+              "projected_value_rms": 0.9765999913215637,
+              "initial_memory_output_rms": 1.0144098997116089,
+              "initial_association_mse": 2.2955727577209473,
+              "relative_fast_weight_change": 0.0010619494132697582,
+              "context_read_rms": 0.7731480598449707,
+              "context_read_relative_change": 0.0011463561095297337,
+              "mean_gates": [
+                8.355487466360501e-07,
+                0.11922287940979004,
+                2.7671162570186425e-06
+              ]
+            }
+          ]
+        },
+        "gradients": [
+          {
+            "21": {
+              "total_norm": 1.3409362252568373,
+              "query_norm": 1.2925933409253125,
+              "source_state_norm": 0.35677511562555725,
+              "write_only_norm": 0.0015311313747789633
+            }
+          },
+          {
+            "21": {
+              "total_norm": 1.6589742401817862,
+              "query_norm": 1.6051249664872527,
+              "source_state_norm": 0.419387835416936,
+              "write_only_norm": 0.0021150246534664685
+            }
+          },
+          {
+            "21": {
+              "total_norm": 1.838562024319995,
+              "query_norm": 1.785338346511457,
+              "source_state_norm": 0.4392012546099551,
+              "write_only_norm": 0.0015151704239034182
+            }
+          }
+        ]
+      }
+    },
+    "14-21": {
+      "fresh": {
+        "geometry": {
+          "14": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.955080509185791,
+              "write_input_rms": 0.20862868428230286,
+              "write_input_pair_cosine": 0.37344630816662855,
+              "key_pair_cosine": 0.9621949013355969,
+              "projected_value_rms": 0.18109916150569916,
+              "initial_memory_output_rms": 1.0085469484329224,
+              "initial_association_mse": 1.0489227771759033,
+              "relative_fast_weight_change": 0.08188401907682419,
+              "context_read_rms": 0.29127007722854614,
+              "context_read_relative_change": 0.5807257294654846,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9695762395858765,
+              "write_input_rms": 0.2300647497177124,
+              "write_input_pair_cosine": 0.35022252279066274,
+              "key_pair_cosine": 0.9542485316626506,
+              "projected_value_rms": 0.18300871551036835,
+              "initial_memory_output_rms": 1.0087146759033203,
+              "initial_association_mse": 1.0505955219268799,
+              "relative_fast_weight_change": 0.04979017749428749,
+              "context_read_rms": 0.29227885603904724,
+              "context_read_relative_change": 0.3657448887825012,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9519858956336975,
+              "write_input_rms": 0.25108787417411804,
+              "write_input_pair_cosine": 0.27244381961076286,
+              "key_pair_cosine": 0.9439778924751129,
+              "projected_value_rms": 0.18226474523544312,
+              "initial_memory_output_rms": 1.0088942050933838,
+              "initial_association_mse": 1.0501073598861694,
+              "relative_fast_weight_change": 0.08935470134019852,
+              "context_read_rms": 0.29066234827041626,
+              "context_read_relative_change": 0.604616641998291,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 0.9646193385124207,
+              "write_input_rms": 0.25368353724479675,
+              "write_input_pair_cosine": 0.3019935592735287,
+              "key_pair_cosine": 0.9459402376002825,
+              "projected_value_rms": 0.18090924620628357,
+              "initial_memory_output_rms": 1.0089961290359497,
+              "initial_association_mse": 1.0515949726104736,
+              "relative_fast_weight_change": 0.09173420071601868,
+              "context_read_rms": 0.2908725440502167,
+              "context_read_relative_change": 0.6137276291847229,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.96592116355896,
+              "write_input_rms": 0.23566891252994537,
+              "write_input_pair_cosine": 0.29118434303230056,
+              "key_pair_cosine": 0.9508008698942263,
+              "projected_value_rms": 0.18166428804397583,
+              "initial_memory_output_rms": 1.008897066116333,
+              "initial_association_mse": 1.0496478080749512,
+              "relative_fast_weight_change": 0.08918916434049606,
+              "context_read_rms": 0.290987104177475,
+              "context_read_relative_change": 0.6096531748771667,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.9362270832061768,
+              "write_input_rms": 0.26932385563850403,
+              "write_input_pair_cosine": 0.27609039681737146,
+              "key_pair_cosine": 0.9376874555162698,
+              "projected_value_rms": 0.18231572210788727,
+              "initial_memory_output_rms": 1.0095783472061157,
+              "initial_association_mse": 1.0546846389770508,
+              "relative_fast_weight_change": 0.09118455648422241,
+              "context_read_rms": 0.2906934320926666,
+              "context_read_relative_change": 0.6163402795791626,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 0.9703977108001709,
+              "write_input_rms": 0.24050746858119965,
+              "write_input_pair_cosine": 0.29443029327636283,
+              "key_pair_cosine": 0.9506021457383842,
+              "projected_value_rms": 0.1801220327615738,
+              "initial_memory_output_rms": 1.0091044902801514,
+              "initial_association_mse": 1.0522102117538452,
+              "relative_fast_weight_change": 0.0924987718462944,
+              "context_read_rms": 0.29070448875427246,
+              "context_read_relative_change": 0.6169453263282776,
+              "mean_gates": [
+                1.0576532076811418e-05,
+                0.8807970881462097,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.9598681926727295,
+              "write_input_rms": 0.23029400408267975,
+              "write_input_pair_cosine": 0.2884705802684425,
+              "key_pair_cosine": 0.951473580723372,
+              "projected_value_rms": 0.18130812048912048,
+              "initial_memory_output_rms": 1.0084526538848877,
+              "initial_association_mse": 1.0514702796936035,
+              "relative_fast_weight_change": 0.08171158283948898,
+              "context_read_rms": 0.2917943298816681,
+              "context_read_relative_change": 0.560356080532074,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.9540608525276184,
+              "write_input_rms": 0.20887614786624908,
+              "write_input_pair_cosine": 0.39478772770566006,
+              "key_pair_cosine": 0.9638092939903237,
+              "projected_value_rms": 0.1815846562385559,
+              "initial_memory_output_rms": 1.007742166519165,
+              "initial_association_mse": 1.0469789505004883,
+              "relative_fast_weight_change": 0.0488164983689785,
+              "context_read_rms": 0.29218700528144836,
+              "context_read_relative_change": 0.3722310960292816,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9570297598838806,
+              "write_input_rms": 0.18635934591293335,
+              "write_input_pair_cosine": 0.3814743642326017,
+              "key_pair_cosine": 0.9727025800742469,
+              "projected_value_rms": 0.1811339408159256,
+              "initial_memory_output_rms": 1.008264183998108,
+              "initial_association_mse": 1.0505177974700928,
+              "relative_fast_weight_change": 0.049123432487249374,
+              "context_read_rms": 0.29264211654663086,
+              "context_read_relative_change": 0.38144728541374207,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9736325740814209,
+              "write_input_rms": 0.21098282933235168,
+              "write_input_pair_cosine": 0.35839310419895676,
+              "key_pair_cosine": 0.9620910255470505,
+              "projected_value_rms": 0.1827043741941452,
+              "initial_memory_output_rms": 1.0082464218139648,
+              "initial_association_mse": 1.048621654510498,
+              "relative_fast_weight_change": 0.049326274544000626,
+              "context_read_rms": 0.2925804555416107,
+              "context_read_relative_change": 0.37760716676712036,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.9675684571266174,
+              "write_input_rms": 0.21402831375598907,
+              "write_input_pair_cosine": 0.4134112096037533,
+              "key_pair_cosine": 0.9635042892064544,
+              "projected_value_rms": 0.1819772720336914,
+              "initial_memory_output_rms": 1.0081934928894043,
+              "initial_association_mse": 1.0480915307998657,
+              "relative_fast_weight_change": 0.048960812389850616,
+              "context_read_rms": 0.29251211881637573,
+              "context_read_relative_change": 0.37215137481689453,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            }
+          ],
+          "21": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.9940739274024963,
+              "write_input_rms": 0.3899448812007904,
+              "write_input_pair_cosine": 0.6945811042176322,
+              "key_pair_cosine": 0.9637077126876041,
+              "projected_value_rms": 0.19019626080989838,
+              "initial_memory_output_rms": 1.007771372795105,
+              "initial_association_mse": 1.1052684783935547,
+              "relative_fast_weight_change": 0.08800385147333145,
+              "context_read_rms": 0.28472211956977844,
+              "context_read_relative_change": 0.21184247732162476,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9967878460884094,
+              "write_input_rms": 0.37350571155548096,
+              "write_input_pair_cosine": 0.7076838955680101,
+              "key_pair_cosine": 0.9639789389823892,
+              "projected_value_rms": 0.18726412951946259,
+              "initial_memory_output_rms": 1.0060601234436035,
+              "initial_association_mse": 1.1018036603927612,
+              "relative_fast_weight_change": 0.050415970385074615,
+              "context_read_rms": 0.2847200334072113,
+              "context_read_relative_change": 0.12297101318836212,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9796905517578125,
+              "write_input_rms": 0.39897412061691284,
+              "write_input_pair_cosine": 0.6797559001846138,
+              "key_pair_cosine": 0.9619031855747143,
+              "projected_value_rms": 0.19063107669353485,
+              "initial_memory_output_rms": 1.0074938535690308,
+              "initial_association_mse": 1.1041196584701538,
+              "relative_fast_weight_change": 0.09719081223011017,
+              "context_read_rms": 0.2846626937389374,
+              "context_read_relative_change": 0.23384733498096466,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 1.021069884300232,
+              "write_input_rms": 0.4258272647857666,
+              "write_input_pair_cosine": 0.63836992888347,
+              "key_pair_cosine": 0.9534095771477457,
+              "projected_value_rms": 0.18960262835025787,
+              "initial_memory_output_rms": 1.0073084831237793,
+              "initial_association_mse": 1.0967445373535156,
+              "relative_fast_weight_change": 0.09793300181627274,
+              "context_read_rms": 0.28467342257499695,
+              "context_read_relative_change": 0.2444683313369751,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 1.0140581130981445,
+              "write_input_rms": 0.4221588969230652,
+              "write_input_pair_cosine": 0.6061239354099816,
+              "key_pair_cosine": 0.9452875741751073,
+              "projected_value_rms": 0.19243596494197845,
+              "initial_memory_output_rms": 1.0065772533416748,
+              "initial_association_mse": 1.102052092552185,
+              "relative_fast_weight_change": 0.09701939672231674,
+              "context_read_rms": 0.28467127680778503,
+              "context_read_relative_change": 0.2570864260196686,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.9847781658172607,
+              "write_input_rms": 0.42585980892181396,
+              "write_input_pair_cosine": 0.7099674976840484,
+              "key_pair_cosine": 0.9566429044080237,
+              "projected_value_rms": 0.1923307627439499,
+              "initial_memory_output_rms": 1.0069169998168945,
+              "initial_association_mse": 1.1035045385360718,
+              "relative_fast_weight_change": 0.09925942122936249,
+              "context_read_rms": 0.284553587436676,
+              "context_read_relative_change": 0.2578703463077545,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 1.0179996490478516,
+              "write_input_rms": 0.4252564311027527,
+              "write_input_pair_cosine": 0.6158815061064797,
+              "key_pair_cosine": 0.9486064575317592,
+              "projected_value_rms": 0.18957698345184326,
+              "initial_memory_output_rms": 1.0079090595245361,
+              "initial_association_mse": 1.0987093448638916,
+              "relative_fast_weight_change": 0.10041916370391846,
+              "context_read_rms": 0.28447023034095764,
+              "context_read_relative_change": 0.25834935903549194,
+              "mean_gates": [
+                1.0576532076811418e-05,
+                0.8807970881462097,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 1.001326084136963,
+              "write_input_rms": 0.41955164074897766,
+              "write_input_pair_cosine": 0.6599329553428376,
+              "key_pair_cosine": 0.956091100839996,
+              "projected_value_rms": 0.1904294192790985,
+              "initial_memory_output_rms": 1.0061463117599487,
+              "initial_association_mse": 1.1023964881896973,
+              "relative_fast_weight_change": 0.08647651225328445,
+              "context_read_rms": 0.2848578989505768,
+              "context_read_relative_change": 0.22105540335178375,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 1.0092073678970337,
+              "write_input_rms": 0.4055188000202179,
+              "write_input_pair_cosine": 0.6483909227538501,
+              "key_pair_cosine": 0.9438650513360367,
+              "projected_value_rms": 0.19149477779865265,
+              "initial_memory_output_rms": 1.0067168474197388,
+              "initial_association_mse": 1.1036696434020996,
+              "relative_fast_weight_change": 0.05058349668979645,
+              "context_read_rms": 0.28470972180366516,
+              "context_read_relative_change": 0.13042280077934265,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9834014773368835,
+              "write_input_rms": 0.377156525850296,
+              "write_input_pair_cosine": 0.7518376445178994,
+              "key_pair_cosine": 0.9653113222900621,
+              "projected_value_rms": 0.19138099253177643,
+              "initial_memory_output_rms": 1.0074807405471802,
+              "initial_association_mse": 1.109981894493103,
+              "relative_fast_weight_change": 0.05187438800930977,
+              "context_read_rms": 0.28492286801338196,
+              "context_read_relative_change": 0.1367771476507187,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.989603579044342,
+              "write_input_rms": 0.3755089044570923,
+              "write_input_pair_cosine": 0.7172392776321069,
+              "key_pair_cosine": 0.9621407106777269,
+              "projected_value_rms": 0.18843236565589905,
+              "initial_memory_output_rms": 1.0053622722625732,
+              "initial_association_mse": 1.1038098335266113,
+              "relative_fast_weight_change": 0.05026547238230705,
+              "context_read_rms": 0.28498202562332153,
+              "context_read_relative_change": 0.12989668548107147,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 1.015967607498169,
+              "write_input_rms": 0.39874133467674255,
+              "write_input_pair_cosine": 0.6900318129091941,
+              "key_pair_cosine": 0.9522706504324511,
+              "projected_value_rms": 0.18638987839221954,
+              "initial_memory_output_rms": 1.0073168277740479,
+              "initial_association_mse": 1.09895920753479,
+              "relative_fast_weight_change": 0.04973261430859566,
+              "context_read_rms": 0.284747451543808,
+              "context_read_relative_change": 0.12228938937187195,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            }
+          ]
+        },
+        "gradients": [
+          {
+            "14": {
+              "total_norm": 3.889265905468472,
+              "query_norm": 3.2694959856154555,
+              "source_state_norm": 2.1037261263107876,
+              "write_only_norm": 0.791913126766076
+            },
+            "21": {
+              "total_norm": 5.668900859869584,
+              "query_norm": 4.549146320420147,
+              "source_state_norm": 3.375826373200763,
+              "write_only_norm": 1.3420116184700543
+            }
+          },
+          {
+            "14": {
+              "total_norm": 3.805598330474577,
+              "query_norm": 3.1440532520571534,
+              "source_state_norm": 2.141136530793691,
+              "write_only_norm": 0.7115855310076952
+            },
+            "21": {
+              "total_norm": 5.13773508697528,
+              "query_norm": 4.245215848480908,
+              "source_state_norm": 2.891309539151531,
+              "write_only_norm": 0.9194491812928896
+            }
+          },
+          {
+            "14": {
+              "total_norm": 3.522484567547485,
+              "query_norm": 2.739595083329365,
+              "source_state_norm": 2.2105734128259966,
+              "write_only_norm": 0.7727608826299578
+            },
+            "21": {
+              "total_norm": 5.465002729928441,
+              "query_norm": 4.504561234855198,
+              "source_state_norm": 3.103492173354496,
+              "write_only_norm": 0.7794174862342387
+            }
+          }
+        ]
+      },
+      "trained": {
+        "geometry": {
+          "14": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.955080509185791,
+              "write_input_rms": 0.2832370400428772,
+              "write_input_pair_cosine": 0.5995412856168908,
+              "key_pair_cosine": 0.9261859996520914,
+              "projected_value_rms": 0.24969355762004852,
+              "initial_memory_output_rms": 1.0045580863952637,
+              "initial_association_mse": 1.0268553495407104,
+              "relative_fast_weight_change": 0.007306312210857868,
+              "context_read_rms": 0.6104847192764282,
+              "context_read_relative_change": 0.00935712456703186,
+              "mean_gates": [
+                4.06588787882356e-06,
+                0.5304450988769531,
+                2.047628913715016e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9695762395858765,
+              "write_input_rms": 0.27368494868278503,
+              "write_input_pair_cosine": 0.48326752530002903,
+              "key_pair_cosine": 0.9060489171827989,
+              "projected_value_rms": 0.24072177708148956,
+              "initial_memory_output_rms": 1.0022602081298828,
+              "initial_association_mse": 0.9874941110610962,
+              "relative_fast_weight_change": 0.0047939857468008995,
+              "context_read_rms": 0.6095964908599854,
+              "context_read_relative_change": 0.007192026358097792,
+              "mean_gates": [
+                4.652834377338877e-06,
+                0.6012489795684814,
+                2.760988354566507e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9519858956336975,
+              "write_input_rms": 0.32927924394607544,
+              "write_input_pair_cosine": 0.5529347533722809,
+              "key_pair_cosine": 0.9178826220166784,
+              "projected_value_rms": 0.264804482460022,
+              "initial_memory_output_rms": 1.007361888885498,
+              "initial_association_mse": 1.0733566284179688,
+              "relative_fast_weight_change": 0.008066734299063683,
+              "context_read_rms": 0.6102903485298157,
+              "context_read_relative_change": 0.008570379577577114,
+              "mean_gates": [
+                3.647606718004681e-06,
+                0.46959468722343445,
+                1.586040343681816e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 0.9646193385124207,
+              "write_input_rms": 0.31954729557037354,
+              "write_input_pair_cosine": 0.539054426165423,
+              "key_pair_cosine": 0.9241403635743597,
+              "projected_value_rms": 0.2590424716472626,
+              "initial_memory_output_rms": 1.0083032846450806,
+              "initial_association_mse": 1.087672472000122,
+              "relative_fast_weight_change": 0.0113684656098485,
+              "context_read_rms": 0.6091577410697937,
+              "context_read_relative_change": 0.010373230092227459,
+              "mean_gates": [
+                3.729436684807297e-06,
+                0.48450785875320435,
+                1.6315936591126956e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.96592116355896,
+              "write_input_rms": 0.3144555687904358,
+              "write_input_pair_cosine": 0.5734696378727069,
+              "key_pair_cosine": 0.9274008720338771,
+              "projected_value_rms": 0.2604939937591553,
+              "initial_memory_output_rms": 1.006301999092102,
+              "initial_association_mse": 1.0535550117492676,
+              "relative_fast_weight_change": 0.008753707632422447,
+              "context_read_rms": 0.6092572808265686,
+              "context_read_relative_change": 0.01025619637221098,
+              "mean_gates": [
+                3.750132918867166e-06,
+                0.4872134327888489,
+                1.681350295257289e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.9362270832061768,
+              "write_input_rms": 0.3496287763118744,
+              "write_input_pair_cosine": 0.5584052724877374,
+              "key_pair_cosine": 0.9184717802168895,
+              "projected_value_rms": 0.2688649892807007,
+              "initial_memory_output_rms": 1.010062575340271,
+              "initial_association_mse": 1.1235847473144531,
+              "relative_fast_weight_change": 0.008573375642299652,
+              "context_read_rms": 0.6087331771850586,
+              "context_read_relative_change": 0.006936321035027504,
+              "mean_gates": [
+                3.311473392386688e-06,
+                0.43259450793266296,
+                1.306925514654722e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 0.9703977108001709,
+              "write_input_rms": 0.3335685729980469,
+              "write_input_pair_cosine": 0.5901124171033524,
+              "key_pair_cosine": 0.9333035118857193,
+              "projected_value_rms": 0.26440152525901794,
+              "initial_memory_output_rms": 1.0079848766326904,
+              "initial_association_mse": 1.0906294584274292,
+              "relative_fast_weight_change": 0.011491067707538605,
+              "context_read_rms": 0.6092913150787354,
+              "context_read_relative_change": 0.010096436366438866,
+              "mean_gates": [
+                3.4673810205276823e-06,
+                0.4485204815864563,
+                1.3638188647746574e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.9598681926727295,
+              "write_input_rms": 0.3019462823867798,
+              "write_input_pair_cosine": 0.5473824355877731,
+              "key_pair_cosine": 0.9121707918922729,
+              "projected_value_rms": 0.25265607237815857,
+              "initial_memory_output_rms": 1.0053528547286987,
+              "initial_association_mse": 1.037081003189087,
+              "relative_fast_weight_change": 0.006996215786784887,
+              "context_read_rms": 0.6091650128364563,
+              "context_read_relative_change": 0.009384799748659134,
+              "mean_gates": [
+                4.024112513434375e-06,
+                0.5236896276473999,
+                2.0423678506631404e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.9540608525276184,
+              "write_input_rms": 0.26268333196640015,
+              "write_input_pair_cosine": 0.5407006816090455,
+              "key_pair_cosine": 0.9181589731544736,
+              "projected_value_rms": 0.23688198626041412,
+              "initial_memory_output_rms": 1.0022406578063965,
+              "initial_association_mse": 0.9799343943595886,
+              "relative_fast_weight_change": 0.004629269242286682,
+              "context_read_rms": 0.6101864576339722,
+              "context_read_relative_change": 0.007520455867052078,
+              "mean_gates": [
+                4.7727553464937955e-06,
+                0.6086022257804871,
+                2.840297202055808e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9570297598838806,
+              "write_input_rms": 0.25242531299591064,
+              "write_input_pair_cosine": 0.5727112828526538,
+              "key_pair_cosine": 0.9178900389895884,
+              "projected_value_rms": 0.23212449252605438,
+              "initial_memory_output_rms": 1.0020713806152344,
+              "initial_association_mse": 0.9686225652694702,
+              "relative_fast_weight_change": 0.005298078991472721,
+              "context_read_rms": 0.6093333959579468,
+              "context_read_relative_change": 0.00896186102181673,
+              "mean_gates": [
+                4.816848559130449e-06,
+                0.6346520781517029,
+                3.0317807613755576e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9736325740814209,
+              "write_input_rms": 0.2673552334308624,
+              "write_input_pair_cosine": 0.5318775916242791,
+              "key_pair_cosine": 0.9100352024430948,
+              "projected_value_rms": 0.2393961250782013,
+              "initial_memory_output_rms": 1.0020604133605957,
+              "initial_association_mse": 0.9747838973999023,
+              "relative_fast_weight_change": 0.004879311192780733,
+              "context_read_rms": 0.6089729070663452,
+              "context_read_relative_change": 0.007919174619019032,
+              "mean_gates": [
+                4.808350240637083e-06,
+                0.6107343435287476,
+                2.848009899025783e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.9675684571266174,
+              "write_input_rms": 0.253461092710495,
+              "write_input_pair_cosine": 0.5217097974372085,
+              "key_pair_cosine": 0.9229943289662784,
+              "projected_value_rms": 0.2344454526901245,
+              "initial_memory_output_rms": 1.001784086227417,
+              "initial_association_mse": 0.9719556570053101,
+              "relative_fast_weight_change": 0.005537418182939291,
+              "context_read_rms": 0.6098273396492004,
+              "context_read_relative_change": 0.008809649385511875,
+              "mean_gates": [
+                5.097209395898972e-06,
+                0.636390745639801,
+                3.126695810351521e-05
+              ]
+            }
+          ],
+          "21": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 1.0005515813827515,
+              "write_input_rms": 0.4585452377796173,
+              "write_input_pair_cosine": 0.7281950891896518,
+              "key_pair_cosine": 0.9337659569027069,
+              "projected_value_rms": 0.7283190488815308,
+              "initial_memory_output_rms": 1.0161210298538208,
+              "initial_association_mse": 1.791318416595459,
+              "relative_fast_weight_change": 0.052626971155405045,
+              "context_read_rms": 0.6480595469474792,
+              "context_read_relative_change": 0.11823992431163788,
+              "mean_gates": [
+                6.179101319503388e-07,
+                0.6441934704780579,
+                5.8560955949360505e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 1.003828763961792,
+              "write_input_rms": 0.4192657172679901,
+              "write_input_pair_cosine": 0.742369749138886,
+              "key_pair_cosine": 0.901565007251794,
+              "projected_value_rms": 0.6642407774925232,
+              "initial_memory_output_rms": 1.017988681793213,
+              "initial_association_mse": 1.7719732522964478,
+              "relative_fast_weight_change": 0.04181051626801491,
+              "context_read_rms": 0.6433416604995728,
+              "context_read_relative_change": 0.07272972166538239,
+              "mean_gates": [
+                7.263632824106026e-07,
+                0.7016329765319824,
+                6.0268284869380295e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9923370480537415,
+              "write_input_rms": 0.4825383722782135,
+              "write_input_pair_cosine": 0.7114345082485972,
+              "key_pair_cosine": 0.9484406136120279,
+              "projected_value_rms": 0.7637456655502319,
+              "initial_memory_output_rms": 1.0150493383407593,
+              "initial_association_mse": 1.8023561239242554,
+              "relative_fast_weight_change": 0.0511510856449604,
+              "context_read_rms": 0.6484699845314026,
+              "context_read_relative_change": 0.1328793168067932,
+              "mean_gates": [
+                5.396095730247907e-07,
+                0.5755905508995056,
+                5.253630661172792e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 1.0215184688568115,
+              "write_input_rms": 0.511469304561615,
+              "write_input_pair_cosine": 0.7007363634493995,
+              "key_pair_cosine": 0.9535766673489178,
+              "projected_value_rms": 0.7730277180671692,
+              "initial_memory_output_rms": 1.0152575969696045,
+              "initial_association_mse": 1.8289453983306885,
+              "relative_fast_weight_change": 0.054383475333452225,
+              "context_read_rms": 0.6476336717605591,
+              "context_read_relative_change": 0.14700837433338165,
+              "mean_gates": [
+                4.994824394088937e-07,
+                0.5447787046432495,
+                5.191005766391754e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 1.0199556350708008,
+              "write_input_rms": 0.4908871650695801,
+              "write_input_pair_cosine": 0.6713403939881573,
+              "key_pair_cosine": 0.9470855198464309,
+              "projected_value_rms": 0.7152872681617737,
+              "initial_memory_output_rms": 1.0175607204437256,
+              "initial_association_mse": 1.8384978771209717,
+              "relative_fast_weight_change": 0.057288121432065964,
+              "context_read_rms": 0.6475237011909485,
+              "context_read_relative_change": 0.13368114829063416,
+              "mean_gates": [
+                5.516593546417425e-07,
+                0.627114474773407,
+                5.757408507633954e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.9898282885551453,
+              "write_input_rms": 0.5337425470352173,
+              "write_input_pair_cosine": 0.7441266768392675,
+              "key_pair_cosine": 0.9575534608969011,
+              "projected_value_rms": 0.8012451529502869,
+              "initial_memory_output_rms": 1.0141950845718384,
+              "initial_association_mse": 1.8814812898635864,
+              "relative_fast_weight_change": 0.051076993346214294,
+              "context_read_rms": 0.6468337178230286,
+              "context_read_relative_change": 0.13465948402881622,
+              "mean_gates": [
+                3.653046860563336e-07,
+                0.5160827040672302,
+                4.8833760956767946e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 1.0271610021591187,
+              "write_input_rms": 0.5192175507545471,
+              "write_input_pair_cosine": 0.7143825746026159,
+              "key_pair_cosine": 0.9595835222733059,
+              "projected_value_rms": 0.7713316679000854,
+              "initial_memory_output_rms": 1.0152010917663574,
+              "initial_association_mse": 1.8512547016143799,
+              "relative_fast_weight_change": 0.05414152145385742,
+              "context_read_rms": 0.6479377150535583,
+              "context_read_relative_change": 0.15682117640972137,
+              "mean_gates": [
+                4.3696914531210496e-07,
+                0.537560760974884,
+                4.807393270311877e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 1.0072664022445679,
+              "write_input_rms": 0.48713839054107666,
+              "write_input_pair_cosine": 0.6979803352745978,
+              "key_pair_cosine": 0.9351754727829628,
+              "projected_value_rms": 0.7204190492630005,
+              "initial_memory_output_rms": 1.0174027681350708,
+              "initial_association_mse": 1.8264520168304443,
+              "relative_fast_weight_change": 0.056861236691474915,
+              "context_read_rms": 0.6456871628761292,
+              "context_read_relative_change": 0.11418410390615463,
+              "mean_gates": [
+                5.564140792557737e-07,
+                0.6477192044258118,
+                6.335836224025115e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 1.0111663341522217,
+              "write_input_rms": 0.45359155535697937,
+              "write_input_pair_cosine": 0.700484491858,
+              "key_pair_cosine": 0.8929985652149065,
+              "projected_value_rms": 0.6924273371696472,
+              "initial_memory_output_rms": 1.017398715019226,
+              "initial_association_mse": 1.7821998596191406,
+              "relative_fast_weight_change": 0.03615843877196312,
+              "context_read_rms": 0.6445646286010742,
+              "context_read_relative_change": 0.06749298423528671,
+              "mean_gates": [
+                6.824728870924446e-07,
+                0.6554967164993286,
+                5.564215825870633e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9854972958564758,
+              "write_input_rms": 0.4419479966163635,
+              "write_input_pair_cosine": 0.7583394678706243,
+              "key_pair_cosine": 0.8990983178183162,
+              "projected_value_rms": 0.7072869539260864,
+              "initial_memory_output_rms": 1.0185425281524658,
+              "initial_association_mse": 1.8544869422912598,
+              "relative_fast_weight_change": 0.03957076370716095,
+              "context_read_rms": 0.6431244611740112,
+              "context_read_relative_change": 0.06958609074354172,
+              "mean_gates": [
+                6.658457323283073e-07,
+                0.6701830625534058,
+                5.968423647573218e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9906833171844482,
+              "write_input_rms": 0.42788010835647583,
+              "write_input_pair_cosine": 0.7351577271600289,
+              "key_pair_cosine": 0.899544214346122,
+              "projected_value_rms": 0.685631513595581,
+              "initial_memory_output_rms": 1.0178914070129395,
+              "initial_association_mse": 1.7635527849197388,
+              "relative_fast_weight_change": 0.039102911949157715,
+              "context_read_rms": 0.6440929174423218,
+              "context_read_relative_change": 0.07240505516529083,
+              "mean_gates": [
+                7.514663593610749e-07,
+                0.6771343350410461,
+                5.899390816921368e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 1.022301435470581,
+              "write_input_rms": 0.4370231628417969,
+              "write_input_pair_cosine": 0.7108316289845169,
+              "key_pair_cosine": 0.8932881839041871,
+              "projected_value_rms": 0.6813400983810425,
+              "initial_memory_output_rms": 1.0185199975967407,
+              "initial_association_mse": 1.7882553339004517,
+              "relative_fast_weight_change": 0.03938108682632446,
+              "context_read_rms": 0.6434056758880615,
+              "context_read_relative_change": 0.07043884694576263,
+              "mean_gates": [
+                8.017310619834461e-07,
+                0.678257405757904,
+                5.9565427363850176e-05
+              ]
+            }
+          ]
+        },
+        "gradients": [
+          {
+            "14": {
+              "total_norm": 0.39297898226554606,
+              "query_norm": 0.37303659230736946,
+              "source_state_norm": 0.12516433863776194,
+              "write_only_norm": 0.005915540495301609
+            },
+            "21": {
+              "total_norm": 0.7260087645830109,
+              "query_norm": 0.6893908641650938,
+              "source_state_norm": 0.22585200260090377,
+              "write_only_norm": 0.12566339786112316
+            }
+          },
+          {
+            "14": {
+              "total_norm": 0.4613106513715295,
+              "query_norm": 0.4403358838903678,
+              "source_state_norm": 0.13799048098386557,
+              "write_only_norm": 0.00700435765004207
+            },
+            "21": {
+              "total_norm": 0.8507844456440563,
+              "query_norm": 0.817924913467754,
+              "source_state_norm": 0.23746509920703104,
+              "write_only_norm": 0.1477091538442298
+            }
+          },
+          {
+            "14": {
+              "total_norm": 0.48811847902882605,
+              "query_norm": 0.46500744976998537,
+              "source_state_norm": 0.14849487298252723,
+              "write_only_norm": 0.005493806089111775
+            },
+            "21": {
+              "total_norm": 1.0407336823332922,
+              "query_norm": 1.0061853969725327,
+              "source_state_norm": 0.26572999636794914,
+              "write_only_norm": 0.1146177209299817
+            }
+          }
+        ]
+      }
+    },
+    "7-14-21-27": {
+      "fresh": {
+        "geometry": {
+          "7": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.6610737442970276,
+              "write_input_rms": 0.19325488805770874,
+              "write_input_pair_cosine": 0.31699183759034527,
+              "key_pair_cosine": 0.976354478001868,
+              "projected_value_rms": 0.17603984475135803,
+              "initial_memory_output_rms": 1.0119640827178955,
+              "initial_association_mse": 1.0822861194610596,
+              "relative_fast_weight_change": 0.09204781800508499,
+              "context_read_rms": 0.2867240905761719,
+              "context_read_relative_change": 0.232551708817482,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.6532886028289795,
+              "write_input_rms": 0.17824989557266235,
+              "write_input_pair_cosine": 0.3438221885028117,
+              "key_pair_cosine": 0.9788316028560826,
+              "projected_value_rms": 0.17581500113010406,
+              "initial_memory_output_rms": 1.011256456375122,
+              "initial_association_mse": 1.076830506324768,
+              "relative_fast_weight_change": 0.05656193569302559,
+              "context_read_rms": 0.286526083946228,
+              "context_read_relative_change": 0.15239447355270386,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.6656172871589661,
+              "write_input_rms": 0.19522379338741302,
+              "write_input_pair_cosine": 0.37352077226622005,
+              "key_pair_cosine": 0.9774949454638479,
+              "projected_value_rms": 0.17533522844314575,
+              "initial_memory_output_rms": 1.0118831396102905,
+              "initial_association_mse": 1.0815027952194214,
+              "relative_fast_weight_change": 0.09990368038415909,
+              "context_read_rms": 0.286693811416626,
+              "context_read_relative_change": 0.2603646218776703,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 0.6691905856132507,
+              "write_input_rms": 0.19334334135055542,
+              "write_input_pair_cosine": 0.4133289386182771,
+              "key_pair_cosine": 0.9790322030933378,
+              "projected_value_rms": 0.17566588521003723,
+              "initial_memory_output_rms": 1.011650562286377,
+              "initial_association_mse": 1.0816227197647095,
+              "relative_fast_weight_change": 0.10095998644828796,
+              "context_read_rms": 0.28660857677459717,
+              "context_read_relative_change": 0.25486376881599426,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.6661783456802368,
+              "write_input_rms": 0.18851353228092194,
+              "write_input_pair_cosine": 0.3892568936651128,
+              "key_pair_cosine": 0.9784938453272461,
+              "projected_value_rms": 0.17531819641590118,
+              "initial_memory_output_rms": 1.0110925436019897,
+              "initial_association_mse": 1.0774459838867188,
+              "relative_fast_weight_change": 0.09803163260221481,
+              "context_read_rms": 0.286520779132843,
+              "context_read_relative_change": 0.2382325381040573,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.6645877361297607,
+              "write_input_rms": 0.2115408331155777,
+              "write_input_pair_cosine": 0.47711613217861043,
+              "key_pair_cosine": 0.978836618592394,
+              "projected_value_rms": 0.17543496191501617,
+              "initial_memory_output_rms": 1.0121726989746094,
+              "initial_association_mse": 1.079719066619873,
+              "relative_fast_weight_change": 0.10106022655963898,
+              "context_read_rms": 0.28687652945518494,
+              "context_read_relative_change": 0.26150986552238464,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 0.6667075753211975,
+              "write_input_rms": 0.1971408873796463,
+              "write_input_pair_cosine": 0.37536368935382214,
+              "key_pair_cosine": 0.976735025285577,
+              "projected_value_rms": 0.175090491771698,
+              "initial_memory_output_rms": 1.0117968320846558,
+              "initial_association_mse": 1.081005573272705,
+              "relative_fast_weight_change": 0.10137540102005005,
+              "context_read_rms": 0.2867351472377777,
+              "context_read_relative_change": 0.25307533144950867,
+              "mean_gates": [
+                1.0576532076811418e-05,
+                0.8807970881462097,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.6661166548728943,
+              "write_input_rms": 0.18195229768753052,
+              "write_input_pair_cosine": 0.4159142043661792,
+              "key_pair_cosine": 0.9802460605839178,
+              "projected_value_rms": 0.17552535235881805,
+              "initial_memory_output_rms": 1.0111666917800903,
+              "initial_association_mse": 1.078779697418213,
+              "relative_fast_weight_change": 0.09156273305416107,
+              "context_read_rms": 0.28668075799942017,
+              "context_read_relative_change": 0.2328108847141266,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.6551650762557983,
+              "write_input_rms": 0.17299510538578033,
+              "write_input_pair_cosine": 0.35250909027753946,
+              "key_pair_cosine": 0.9814098437908229,
+              "projected_value_rms": 0.17429128289222717,
+              "initial_memory_output_rms": 1.011528491973877,
+              "initial_association_mse": 1.0815950632095337,
+              "relative_fast_weight_change": 0.05529998987913132,
+              "context_read_rms": 0.2865482568740845,
+              "context_read_relative_change": 0.14942465722560883,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.6521261930465698,
+              "write_input_rms": 0.17779844999313354,
+              "write_input_pair_cosine": 0.338274091514705,
+              "key_pair_cosine": 0.9797070495326137,
+              "projected_value_rms": 0.1739833801984787,
+              "initial_memory_output_rms": 1.0118571519851685,
+              "initial_association_mse": 1.0781153440475464,
+              "relative_fast_weight_change": 0.055532630532979965,
+              "context_read_rms": 0.286792516708374,
+              "context_read_relative_change": 0.1556977778673172,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.6511542201042175,
+              "write_input_rms": 0.1715513914823532,
+              "write_input_pair_cosine": 0.328324527097509,
+              "key_pair_cosine": 0.9808199367357769,
+              "projected_value_rms": 0.17456328868865967,
+              "initial_memory_output_rms": 1.0115305185317993,
+              "initial_association_mse": 1.0798134803771973,
+              "relative_fast_weight_change": 0.05608832836151123,
+              "context_read_rms": 0.28654325008392334,
+              "context_read_relative_change": 0.1560879647731781,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.6626395583152771,
+              "write_input_rms": 0.17439715564250946,
+              "write_input_pair_cosine": 0.34203354239690487,
+              "key_pair_cosine": 0.9793315388968249,
+              "projected_value_rms": 0.17578497529029846,
+              "initial_memory_output_rms": 1.0116745233535767,
+              "initial_association_mse": 1.0817904472351074,
+              "relative_fast_weight_change": 0.0561283603310585,
+              "context_read_rms": 0.28655657172203064,
+              "context_read_relative_change": 0.1503511667251587,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            }
+          ],
+          "14": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.9461981058120728,
+              "write_input_rms": 0.20414665341377258,
+              "write_input_pair_cosine": 0.3797244409945768,
+              "key_pair_cosine": 0.9639469781200138,
+              "projected_value_rms": 0.18081745505332947,
+              "initial_memory_output_rms": 1.0083168745040894,
+              "initial_association_mse": 1.0477744340896606,
+              "relative_fast_weight_change": 0.08168448507785797,
+              "context_read_rms": 0.2912334203720093,
+              "context_read_relative_change": 0.5875738859176636,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9595254063606262,
+              "write_input_rms": 0.22743074595928192,
+              "write_input_pair_cosine": 0.36097922184517295,
+              "key_pair_cosine": 0.9560532884443042,
+              "projected_value_rms": 0.18328267335891724,
+              "initial_memory_output_rms": 1.0085200071334839,
+              "initial_association_mse": 1.048412799835205,
+              "relative_fast_weight_change": 0.04979346692562103,
+              "context_read_rms": 0.2922390401363373,
+              "context_read_relative_change": 0.3719616234302521,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9469530582427979,
+              "write_input_rms": 0.245183527469635,
+              "write_input_pair_cosine": 0.28098367262011126,
+              "key_pair_cosine": 0.9474843651805298,
+              "projected_value_rms": 0.18259862065315247,
+              "initial_memory_output_rms": 1.008743166923523,
+              "initial_association_mse": 1.049481749534607,
+              "relative_fast_weight_change": 0.08932916074991226,
+              "context_read_rms": 0.29055675864219666,
+              "context_read_relative_change": 0.6116005778312683,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 0.9612905383110046,
+              "write_input_rms": 0.25132954120635986,
+              "write_input_pair_cosine": 0.29996454581883486,
+              "key_pair_cosine": 0.9475453545108035,
+              "projected_value_rms": 0.1808631867170334,
+              "initial_memory_output_rms": 1.009042501449585,
+              "initial_association_mse": 1.051791787147522,
+              "relative_fast_weight_change": 0.09169664978981018,
+              "context_read_rms": 0.2907906472682953,
+              "context_read_relative_change": 0.6238776445388794,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.9592481851577759,
+              "write_input_rms": 0.2323974370956421,
+              "write_input_pair_cosine": 0.29376964350788615,
+              "key_pair_cosine": 0.9541117193522214,
+              "projected_value_rms": 0.1815311759710312,
+              "initial_memory_output_rms": 1.0088227987289429,
+              "initial_association_mse": 1.050276279449463,
+              "relative_fast_weight_change": 0.08920209109783173,
+              "context_read_rms": 0.290964812040329,
+              "context_read_relative_change": 0.6184644103050232,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.9322829246520996,
+              "write_input_rms": 0.26824620366096497,
+              "write_input_pair_cosine": 0.2783106018273294,
+              "key_pair_cosine": 0.939023298204863,
+              "projected_value_rms": 0.18248727917671204,
+              "initial_memory_output_rms": 1.0094074010849,
+              "initial_association_mse": 1.0549530982971191,
+              "relative_fast_weight_change": 0.09117745608091354,
+              "context_read_rms": 0.290691614151001,
+              "context_read_relative_change": 0.6272176504135132,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 0.9701305031776428,
+              "write_input_rms": 0.2425861954689026,
+              "write_input_pair_cosine": 0.28531034309432945,
+              "key_pair_cosine": 0.9486819158346819,
+              "projected_value_rms": 0.18035580217838287,
+              "initial_memory_output_rms": 1.0091503858566284,
+              "initial_association_mse": 1.0539343357086182,
+              "relative_fast_weight_change": 0.09269391000270844,
+              "context_read_rms": 0.29070064425468445,
+              "context_read_relative_change": 0.6267003417015076,
+              "mean_gates": [
+                1.0576532076811418e-05,
+                0.8807970881462097,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.9489641785621643,
+              "write_input_rms": 0.22432437539100647,
+              "write_input_pair_cosine": 0.30367571972647917,
+              "key_pair_cosine": 0.9541860725454343,
+              "projected_value_rms": 0.18108516931533813,
+              "initial_memory_output_rms": 1.008506417274475,
+              "initial_association_mse": 1.050256371498108,
+              "relative_fast_weight_change": 0.08153467625379562,
+              "context_read_rms": 0.29176196455955505,
+              "context_read_relative_change": 0.5692373514175415,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.9497423768043518,
+              "write_input_rms": 0.2050592601299286,
+              "write_input_pair_cosine": 0.4012477464963614,
+              "key_pair_cosine": 0.9646525237220537,
+              "projected_value_rms": 0.181489497423172,
+              "initial_memory_output_rms": 1.007847785949707,
+              "initial_association_mse": 1.0467185974121094,
+              "relative_fast_weight_change": 0.04878083989024162,
+              "context_read_rms": 0.2921501696109772,
+              "context_read_relative_change": 0.3767643868923187,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9461228251457214,
+              "write_input_rms": 0.18513530492782593,
+              "write_input_pair_cosine": 0.3848068032678872,
+              "key_pair_cosine": 0.9728617017732482,
+              "projected_value_rms": 0.1813657581806183,
+              "initial_memory_output_rms": 1.0084565877914429,
+              "initial_association_mse": 1.050075650215149,
+              "relative_fast_weight_change": 0.0491228848695755,
+              "context_read_rms": 0.2926551401615143,
+              "context_read_relative_change": 0.3883841931819916,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9648590683937073,
+              "write_input_rms": 0.20839175581932068,
+              "write_input_pair_cosine": 0.36757683273966596,
+              "key_pair_cosine": 0.9623688098794986,
+              "projected_value_rms": 0.1831255555152893,
+              "initial_memory_output_rms": 1.0083913803100586,
+              "initial_association_mse": 1.0479034185409546,
+              "relative_fast_weight_change": 0.04928651079535484,
+              "context_read_rms": 0.29256126284599304,
+              "context_read_relative_change": 0.3845089375972748,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.959571897983551,
+              "write_input_rms": 0.21041150391101837,
+              "write_input_pair_cosine": 0.41981805577964443,
+              "key_pair_cosine": 0.9640548154583154,
+              "projected_value_rms": 0.18176159262657166,
+              "initial_memory_output_rms": 1.0082756280899048,
+              "initial_association_mse": 1.0471696853637695,
+              "relative_fast_weight_change": 0.048897936940193176,
+              "context_read_rms": 0.29249468445777893,
+              "context_read_relative_change": 0.3767654001712799,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            }
+          ],
+          "21": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.993494987487793,
+              "write_input_rms": 0.3936450481414795,
+              "write_input_pair_cosine": 0.69223746764655,
+              "key_pair_cosine": 0.9626599979783598,
+              "projected_value_rms": 0.19133713841438293,
+              "initial_memory_output_rms": 1.0079259872436523,
+              "initial_association_mse": 1.1060841083526611,
+              "relative_fast_weight_change": 0.08825860172510147,
+              "context_read_rms": 0.2849128544330597,
+              "context_read_relative_change": 0.21678195893764496,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9938373565673828,
+              "write_input_rms": 0.37534287571907043,
+              "write_input_pair_cosine": 0.7054553519555192,
+              "key_pair_cosine": 0.9645371124816916,
+              "projected_value_rms": 0.18778592348098755,
+              "initial_memory_output_rms": 1.0062369108200073,
+              "initial_association_mse": 1.1022992134094238,
+              "relative_fast_weight_change": 0.05053388327360153,
+              "context_read_rms": 0.2849133312702179,
+              "context_read_relative_change": 0.12645851075649261,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.980815589427948,
+              "write_input_rms": 0.3997305929660797,
+              "write_input_pair_cosine": 0.6788629996243174,
+              "key_pair_cosine": 0.9624992279165268,
+              "projected_value_rms": 0.19132043421268463,
+              "initial_memory_output_rms": 1.007515549659729,
+              "initial_association_mse": 1.1056952476501465,
+              "relative_fast_weight_change": 0.09752033650875092,
+              "context_read_rms": 0.28483468294143677,
+              "context_read_relative_change": 0.23984013497829437,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 1.018808126449585,
+              "write_input_rms": 0.42771121859550476,
+              "write_input_pair_cosine": 0.6374610306759829,
+              "key_pair_cosine": 0.9520169910265031,
+              "projected_value_rms": 0.19062624871730804,
+              "initial_memory_output_rms": 1.007254719734192,
+              "initial_association_mse": 1.0967258214950562,
+              "relative_fast_weight_change": 0.09817282855510712,
+              "context_read_rms": 0.28479626774787903,
+              "context_read_relative_change": 0.24887751042842865,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 1.0092346668243408,
+              "write_input_rms": 0.42676636576652527,
+              "write_input_pair_cosine": 0.6035776660857157,
+              "key_pair_cosine": 0.940096444346243,
+              "projected_value_rms": 0.19367676973342896,
+              "initial_memory_output_rms": 1.00663161277771,
+              "initial_association_mse": 1.1010993719100952,
+              "relative_fast_weight_change": 0.09641163051128387,
+              "context_read_rms": 0.28480520844459534,
+              "context_read_relative_change": 0.2576580047607422,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.9825987815856934,
+              "write_input_rms": 0.4318543076515198,
+              "write_input_pair_cosine": 0.7077392980031462,
+              "key_pair_cosine": 0.9525278187929417,
+              "projected_value_rms": 0.19358055293560028,
+              "initial_memory_output_rms": 1.007046103477478,
+              "initial_association_mse": 1.1033869981765747,
+              "relative_fast_weight_change": 0.09910273551940918,
+              "context_read_rms": 0.2846769690513611,
+              "context_read_relative_change": 0.2631860077381134,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 1.022335410118103,
+              "write_input_rms": 0.43008068203926086,
+              "write_input_pair_cosine": 0.6121698811991396,
+              "key_pair_cosine": 0.9443731463387,
+              "projected_value_rms": 0.1909792423248291,
+              "initial_memory_output_rms": 1.0077035427093506,
+              "initial_association_mse": 1.0978912115097046,
+              "relative_fast_weight_change": 0.09987976402044296,
+              "context_read_rms": 0.2845744788646698,
+              "context_read_relative_change": 0.26320376992225647,
+              "mean_gates": [
+                1.0576532076811418e-05,
+                0.8807970881462097,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.9942623376846313,
+              "write_input_rms": 0.4163968563079834,
+              "write_input_pair_cosine": 0.6632697341507061,
+              "key_pair_cosine": 0.9576541034781643,
+              "projected_value_rms": 0.1910243183374405,
+              "initial_memory_output_rms": 1.0063555240631104,
+              "initial_association_mse": 1.1032493114471436,
+              "relative_fast_weight_change": 0.08666735142469406,
+              "context_read_rms": 0.28500810265541077,
+              "context_read_relative_change": 0.22528795897960663,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 1.012216567993164,
+              "write_input_rms": 0.42501330375671387,
+              "write_input_pair_cosine": 0.6512640529496058,
+              "key_pair_cosine": 0.9351166170746569,
+              "projected_value_rms": 0.19466036558151245,
+              "initial_memory_output_rms": 1.0070003271102905,
+              "initial_association_mse": 1.1030069589614868,
+              "relative_fast_weight_change": 0.0506051741540432,
+              "context_read_rms": 0.28486397862434387,
+              "context_read_relative_change": 0.13279296457767487,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9782972931861877,
+              "write_input_rms": 0.3819841742515564,
+              "write_input_pair_cosine": 0.747138085473838,
+              "key_pair_cosine": 0.963990704964138,
+              "projected_value_rms": 0.19213002920150757,
+              "initial_memory_output_rms": 1.0076322555541992,
+              "initial_association_mse": 1.1104450225830078,
+              "relative_fast_weight_change": 0.05196550115942955,
+              "context_read_rms": 0.28507179021835327,
+              "context_read_relative_change": 0.14076994359493256,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9864723086357117,
+              "write_input_rms": 0.37571394443511963,
+              "write_input_pair_cosine": 0.7167786567179898,
+              "key_pair_cosine": 0.9630943313502454,
+              "projected_value_rms": 0.1890375018119812,
+              "initial_memory_output_rms": 1.0053619146347046,
+              "initial_association_mse": 1.1044436693191528,
+              "relative_fast_weight_change": 0.050446026027202606,
+              "context_read_rms": 0.28512972593307495,
+              "context_read_relative_change": 0.13268837332725525,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 1.0115553140640259,
+              "write_input_rms": 0.40127816796302795,
+              "write_input_pair_cosine": 0.686828891363134,
+              "key_pair_cosine": 0.9524147145646046,
+              "projected_value_rms": 0.187406986951828,
+              "initial_memory_output_rms": 1.0074080228805542,
+              "initial_association_mse": 1.0996787548065186,
+              "relative_fast_weight_change": 0.04984942451119423,
+              "context_read_rms": 0.28493860363960266,
+              "context_read_relative_change": 0.12514443695545197,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            }
+          ],
+          "27": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.9920796155929565,
+              "write_input_rms": 1.2894080877304077,
+              "write_input_pair_cosine": 0.5652731069517124,
+              "key_pair_cosine": 0.6324592533709266,
+              "projected_value_rms": 0.29691264033317566,
+              "initial_memory_output_rms": 1.0005674362182617,
+              "initial_association_mse": 1.1084940433502197,
+              "relative_fast_weight_change": 0.10515362024307251,
+              "context_read_rms": 0.2915065586566925,
+              "context_read_relative_change": 0.5080062747001648,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9832897782325745,
+              "write_input_rms": 1.2188005447387695,
+              "write_input_pair_cosine": 0.5740164633902238,
+              "key_pair_cosine": 0.6794228614358468,
+              "projected_value_rms": 0.2766081988811493,
+              "initial_memory_output_rms": 0.9989250898361206,
+              "initial_association_mse": 1.069689393043518,
+              "relative_fast_weight_change": 0.06195341423153877,
+              "context_read_rms": 0.29232922196388245,
+              "context_read_relative_change": 0.34045445919036865,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9966270327568054,
+              "write_input_rms": 1.430197834968567,
+              "write_input_pair_cosine": 0.6021954744277369,
+              "key_pair_cosine": 0.647555809305655,
+              "projected_value_rms": 0.31911036372184753,
+              "initial_memory_output_rms": 0.9977161288261414,
+              "initial_association_mse": 1.1240296363830566,
+              "relative_fast_weight_change": 0.11824794113636017,
+              "context_read_rms": 0.29042911529541016,
+              "context_read_relative_change": 0.6618295907974243,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 1.0091930627822876,
+              "write_input_rms": 1.5440651178359985,
+              "write_input_pair_cosine": 0.6283234622270448,
+              "key_pair_cosine": 0.6286353385537047,
+              "projected_value_rms": 0.33535996079444885,
+              "initial_memory_output_rms": 0.9991965293884277,
+              "initial_association_mse": 1.1552398204803467,
+              "relative_fast_weight_change": 0.12585753202438354,
+              "context_read_rms": 0.2902584671974182,
+              "context_read_relative_change": 0.6717627048492432,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.9968429803848267,
+              "write_input_rms": 1.3625739812850952,
+              "write_input_pair_cosine": 0.6022403681705789,
+              "key_pair_cosine": 0.6333747141376707,
+              "projected_value_rms": 0.3146192133426666,
+              "initial_memory_output_rms": 0.9998571276664734,
+              "initial_association_mse": 1.1095192432403564,
+              "relative_fast_weight_change": 0.12203607708215714,
+              "context_read_rms": 0.29017677903175354,
+              "context_read_relative_change": 0.5060439109802246,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807970881462097,
+                0.00011920291581191123
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 1.0337203741073608,
+              "write_input_rms": 1.6117440462112427,
+              "write_input_pair_cosine": 0.6825799472702497,
+              "key_pair_cosine": 0.6525350602064729,
+              "projected_value_rms": 0.3548881411552429,
+              "initial_memory_output_rms": 0.9996867775917053,
+              "initial_association_mse": 1.1659153699874878,
+              "relative_fast_weight_change": 0.12528127431869507,
+              "context_read_rms": 0.2899792790412903,
+              "context_read_relative_change": 0.5269482135772705,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807971477508545,
+                0.00011920290853595361
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 1.0091242790222168,
+              "write_input_rms": 1.4852439165115356,
+              "write_input_pair_cosine": 0.6364328278907748,
+              "key_pair_cosine": 0.6382163329386054,
+              "projected_value_rms": 0.33180174231529236,
+              "initial_memory_output_rms": 1.0013377666473389,
+              "initial_association_mse": 1.1417211294174194,
+              "relative_fast_weight_change": 0.12956739962100983,
+              "context_read_rms": 0.2901616394519806,
+              "context_read_relative_change": 0.5430397987365723,
+              "mean_gates": [
+                1.0576532076811418e-05,
+                0.8807970881462097,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.9900271892547607,
+              "write_input_rms": 1.3944824934005737,
+              "write_input_pair_cosine": 0.589671821593856,
+              "key_pair_cosine": 0.6246797298397835,
+              "projected_value_rms": 0.31140926480293274,
+              "initial_memory_output_rms": 0.9983583092689514,
+              "initial_association_mse": 1.1121182441711426,
+              "relative_fast_weight_change": 0.10781734436750412,
+              "context_read_rms": 0.29131805896759033,
+              "context_read_relative_change": 0.5152600407600403,
+              "mean_gates": [
+                1.0576530257822014e-05,
+                0.8807969689369202,
+                0.00011920293036382645
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.9771995544433594,
+              "write_input_rms": 1.1945924758911133,
+              "write_input_pair_cosine": 0.5959410854792465,
+              "key_pair_cosine": 0.6893522406185398,
+              "projected_value_rms": 0.28238797187805176,
+              "initial_memory_output_rms": 1.000068187713623,
+              "initial_association_mse": 1.083103895187378,
+              "relative_fast_weight_change": 0.06533782184123993,
+              "context_read_rms": 0.29113149642944336,
+              "context_read_relative_change": 0.3400023281574249,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9538229703903198,
+              "write_input_rms": 1.208982229232788,
+              "write_input_pair_cosine": 0.574730208619489,
+              "key_pair_cosine": 0.6959218112221845,
+              "projected_value_rms": 0.2877362370491028,
+              "initial_memory_output_rms": 1.0000334978103638,
+              "initial_association_mse": 1.1011608839035034,
+              "relative_fast_weight_change": 0.0656651109457016,
+              "context_read_rms": 0.29089120030403137,
+              "context_read_relative_change": 0.3286261260509491,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9601933360099792,
+              "write_input_rms": 1.166502833366394,
+              "write_input_pair_cosine": 0.5686657859866961,
+              "key_pair_cosine": 0.6488972356389482,
+              "projected_value_rms": 0.2727046608924866,
+              "initial_memory_output_rms": 0.9976508021354675,
+              "initial_association_mse": 1.090330958366394,
+              "relative_fast_weight_change": 0.06107132136821747,
+              "context_read_rms": 0.2923361659049988,
+              "context_read_relative_change": 0.379618376493454,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.9785287976264954,
+              "write_input_rms": 1.192962884902954,
+              "write_input_pair_cosine": 0.5568510667310556,
+              "key_pair_cosine": 0.6588717289867584,
+              "projected_value_rms": 0.28213852643966675,
+              "initial_memory_output_rms": 0.9997940063476562,
+              "initial_association_mse": 1.0926541090011597,
+              "relative_fast_weight_change": 0.061551064252853394,
+              "context_read_rms": 0.2921600639820099,
+              "context_read_relative_change": 0.33762413263320923,
+              "mean_gates": [
+                1.0576531167316716e-05,
+                0.8807970285415649,
+                0.00011920292308786884
+              ]
+            }
+          ]
+        },
+        "gradients": [
+          {
+            "7": {
+              "total_norm": 8.319377805462086,
+              "query_norm": 6.841381542707732,
+              "source_state_norm": 4.711420542232791,
+              "write_only_norm": 0.47781050356947136
+            },
+            "14": {
+              "total_norm": 4.782600680561628,
+              "query_norm": 4.070033365194957,
+              "source_state_norm": 2.510757145057106,
+              "write_only_norm": 0.9315605830200755
+            },
+            "21": {
+              "total_norm": 5.769228109035696,
+              "query_norm": 4.611857689712589,
+              "source_state_norm": 3.4603192715344133,
+              "write_only_norm": 1.4171492629533935
+            },
+            "27": {
+              "total_norm": 7.231795192806827,
+              "query_norm": 6.523473958845819,
+              "source_state_norm": 3.1264037341664066,
+              "write_only_norm": 1.7168833581780465
+            }
+          },
+          {
+            "7": {
+              "total_norm": 7.0571028505817885,
+              "query_norm": 5.928888433685444,
+              "source_state_norm": 3.7651319518499844,
+              "write_only_norm": 0.4987381751520348
+            },
+            "14": {
+              "total_norm": 4.213576055221379,
+              "query_norm": 3.4603223151654543,
+              "source_state_norm": 2.402455492926059,
+              "write_only_norm": 0.8049408498063098
+            },
+            "21": {
+              "total_norm": 5.16612168761045,
+              "query_norm": 4.243475368403424,
+              "source_state_norm": 2.9448673590329566,
+              "write_only_norm": 0.9908529577410344
+            },
+            "27": {
+              "total_norm": 8.424702215553639,
+              "query_norm": 7.438103680800723,
+              "source_state_norm": 3.95447232910731,
+              "write_only_norm": 2.169123802515849
+            }
+          },
+          {
+            "7": {
+              "total_norm": 5.570564927627918,
+              "query_norm": 4.789025382011658,
+              "source_state_norm": 2.839423188586397,
+              "write_only_norm": 0.3052670478306082
+            },
+            "14": {
+              "total_norm": 4.006687813951244,
+              "query_norm": 3.1214208278595104,
+              "source_state_norm": 2.507016349600103,
+              "write_only_norm": 0.8399378057835564
+            },
+            "21": {
+              "total_norm": 5.724450269776153,
+              "query_norm": 4.695497415033527,
+              "source_state_norm": 3.282096045837729,
+              "write_only_norm": 0.8348314535185807
+            },
+            "27": {
+              "total_norm": 9.554793004012852,
+              "query_norm": 7.381532335712151,
+              "source_state_norm": 6.065932365135342,
+              "write_only_norm": 5.249734252839454
+            }
+          }
+        ]
+      },
+      "trained": {
+        "geometry": {
+          "7": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.6610737442970276,
+              "write_input_rms": 0.27645164728164673,
+              "write_input_pair_cosine": 0.6196174936631754,
+              "key_pair_cosine": 0.9386663302514282,
+              "projected_value_rms": 0.36274293065071106,
+              "initial_memory_output_rms": 1.0183031558990479,
+              "initial_association_mse": 1.249650239944458,
+              "relative_fast_weight_change": 0.07108046859502792,
+              "context_read_rms": 0.41586992144584656,
+              "context_read_relative_change": 0.4178444743156433,
+              "mean_gates": [
+                4.352181349531747e-06,
+                0.8163186311721802,
+                9.755712380865589e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.6532886028289795,
+              "write_input_rms": 0.24375401437282562,
+              "write_input_pair_cosine": 0.6053358565583308,
+              "key_pair_cosine": 0.9280437201112988,
+              "projected_value_rms": 0.31398865580558777,
+              "initial_memory_output_rms": 1.0181574821472168,
+              "initial_association_mse": 1.2004549503326416,
+              "relative_fast_weight_change": 0.045158952474594116,
+              "context_read_rms": 0.41689157485961914,
+              "context_read_relative_change": 0.28192412853240967,
+              "mean_gates": [
+                4.994483788323123e-06,
+                0.8304756879806519,
+                0.00010486003884579986
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.6656172871589661,
+              "write_input_rms": 0.2887268364429474,
+              "write_input_pair_cosine": 0.6787643244470867,
+              "key_pair_cosine": 0.9507863859202869,
+              "projected_value_rms": 0.38929566740989685,
+              "initial_memory_output_rms": 1.0175753831863403,
+              "initial_association_mse": 1.2774872779846191,
+              "relative_fast_weight_change": 0.0818922147154808,
+              "context_read_rms": 0.41298720240592957,
+              "context_read_relative_change": 0.4864717423915863,
+              "mean_gates": [
+                4.150231688981876e-06,
+                0.808346152305603,
+                9.591262642061338e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 0.6691905856132507,
+              "write_input_rms": 0.2996961176395416,
+              "write_input_pair_cosine": 0.7020534974136927,
+              "key_pair_cosine": 0.9558569559254704,
+              "projected_value_rms": 0.4053798019886017,
+              "initial_memory_output_rms": 1.0177414417266846,
+              "initial_association_mse": 1.2955267429351807,
+              "relative_fast_weight_change": 0.08398783951997757,
+              "context_read_rms": 0.4125562012195587,
+              "context_read_relative_change": 0.5080141425132751,
+              "mean_gates": [
+                3.903735887433868e-06,
+                0.8039848208427429,
+                9.1999550932087e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.6661783456802368,
+              "write_input_rms": 0.2855140268802643,
+              "write_input_pair_cosine": 0.6827423044581183,
+              "key_pair_cosine": 0.9495803846449367,
+              "projected_value_rms": 0.3861846625804901,
+              "initial_memory_output_rms": 1.0177011489868164,
+              "initial_association_mse": 1.2744848728179932,
+              "relative_fast_weight_change": 0.08166913688182831,
+              "context_read_rms": 0.41366836428642273,
+              "context_read_relative_change": 0.4867178499698639,
+              "mean_gates": [
+                4.087788511242252e-06,
+                0.8111751079559326,
+                9.57492011366412e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.6645877361297607,
+              "write_input_rms": 0.31622228026390076,
+              "write_input_pair_cosine": 0.7458735414474497,
+              "key_pair_cosine": 0.9634553534144826,
+              "projected_value_rms": 0.41573646664619446,
+              "initial_memory_output_rms": 1.017473816871643,
+              "initial_association_mse": 1.3014081716537476,
+              "relative_fast_weight_change": 0.0818002000451088,
+              "context_read_rms": 0.41303399205207825,
+              "context_read_relative_change": 0.5004639029502869,
+              "mean_gates": [
+                3.6575768262991915e-06,
+                0.7951527833938599,
+                9.023646998684853e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 0.6667075753211975,
+              "write_input_rms": 0.29864659905433655,
+              "write_input_pair_cosine": 0.6747338031332123,
+              "key_pair_cosine": 0.9529557331885167,
+              "projected_value_rms": 0.3969392776489258,
+              "initial_memory_output_rms": 1.0176669359207153,
+              "initial_association_mse": 1.2855714559555054,
+              "relative_fast_weight_change": 0.0851101353764534,
+              "context_read_rms": 0.4117129147052765,
+              "context_read_relative_change": 0.52051842212677,
+              "mean_gates": [
+                3.979539087595185e-06,
+                0.8022889494895935,
+                9.142764611169696e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.6661166548728943,
+              "write_input_rms": 0.2808181941509247,
+              "write_input_pair_cosine": 0.7025216311452452,
+              "key_pair_cosine": 0.948766457494728,
+              "projected_value_rms": 0.3781781494617462,
+              "initial_memory_output_rms": 1.0178345441818237,
+              "initial_association_mse": 1.2642412185668945,
+              "relative_fast_weight_change": 0.07275804877281189,
+              "context_read_rms": 0.41609901189804077,
+              "context_read_relative_change": 0.4236208498477936,
+              "mean_gates": [
+                4.124693077756092e-06,
+                0.81490159034729,
+                9.731331374496222e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.6551650762557983,
+              "write_input_rms": 0.2545042634010315,
+              "write_input_pair_cosine": 0.6359495949332341,
+              "key_pair_cosine": 0.923607308900961,
+              "projected_value_rms": 0.3301577568054199,
+              "initial_memory_output_rms": 1.0181312561035156,
+              "initial_association_mse": 1.2127079963684082,
+              "relative_fast_weight_change": 0.047248389571905136,
+              "context_read_rms": 0.4167470335960388,
+              "context_read_relative_change": 0.2887319028377533,
+              "mean_gates": [
+                4.78656238556141e-06,
+                0.8339419364929199,
+                0.00010630398901412264
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.6521261930465698,
+              "write_input_rms": 0.25941798090934753,
+              "write_input_pair_cosine": 0.6529312819671493,
+              "key_pair_cosine": 0.933697046605578,
+              "projected_value_rms": 0.33434876799583435,
+              "initial_memory_output_rms": 1.0182949304580688,
+              "initial_association_mse": 1.216538429260254,
+              "relative_fast_weight_change": 0.04628636687994003,
+              "context_read_rms": 0.41794896125793457,
+              "context_read_relative_change": 0.28495052456855774,
+              "mean_gates": [
+                4.608258223015582e-06,
+                0.8288323879241943,
+                0.00010391755495220423
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.6511542201042175,
+              "write_input_rms": 0.24598552286624908,
+              "write_input_pair_cosine": 0.6178269663035633,
+              "key_pair_cosine": 0.9259749727528641,
+              "projected_value_rms": 0.31850042939186096,
+              "initial_memory_output_rms": 1.0185052156448364,
+              "initial_association_mse": 1.2054609060287476,
+              "relative_fast_weight_change": 0.04634718596935272,
+              "context_read_rms": 0.41761112213134766,
+              "context_read_relative_change": 0.2863242030143738,
+              "mean_gates": [
+                4.9451646191300824e-06,
+                0.8322324156761169,
+                0.00010592045146040618
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.6626395583152771,
+              "write_input_rms": 0.24693948030471802,
+              "write_input_pair_cosine": 0.6182780926822913,
+              "key_pair_cosine": 0.9252849524386917,
+              "projected_value_rms": 0.3247756361961365,
+              "initial_memory_output_rms": 1.0187443494796753,
+              "initial_association_mse": 1.2117263078689575,
+              "relative_fast_weight_change": 0.04789048433303833,
+              "context_read_rms": 0.4166993200778961,
+              "context_read_relative_change": 0.2920169532299042,
+              "mean_gates": [
+                4.842387170356233e-06,
+                0.8350418210029602,
+                0.00010648881288943812
+              ]
+            }
+          ],
+          "14": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.9290322661399841,
+              "write_input_rms": 0.24403369426727295,
+              "write_input_pair_cosine": 0.42448225211365825,
+              "key_pair_cosine": 0.8785505921166693,
+              "projected_value_rms": 0.319202184677124,
+              "initial_memory_output_rms": 0.9907535910606384,
+              "initial_association_mse": 1.0860934257507324,
+              "relative_fast_weight_change": 0.0767344981431961,
+              "context_read_rms": 0.5174819231033325,
+              "context_read_relative_change": 0.15216346085071564,
+              "mean_gates": [
+                4.772721240442479e-06,
+                0.8173125982284546,
+                0.00011430546146584675
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9498385190963745,
+              "write_input_rms": 0.24523280560970306,
+              "write_input_pair_cosine": 0.4061694800579259,
+              "key_pair_cosine": 0.8691293135170267,
+              "projected_value_rms": 0.3010118305683136,
+              "initial_memory_output_rms": 0.9934244155883789,
+              "initial_association_mse": 1.058559536933899,
+              "relative_fast_weight_change": 0.04625169560313225,
+              "context_read_rms": 0.5178647041320801,
+              "context_read_relative_change": 0.08732884377241135,
+              "mean_gates": [
+                5.10638574269251e-06,
+                0.8262126445770264,
+                0.00010393264528829604
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9236533641815186,
+              "write_input_rms": 0.2748123109340668,
+              "write_input_pair_cosine": 0.40221394922728065,
+              "key_pair_cosine": 0.8835904682863838,
+              "projected_value_rms": 0.35566720366477966,
+              "initial_memory_output_rms": 0.9887815713882446,
+              "initial_association_mse": 1.144493818283081,
+              "relative_fast_weight_change": 0.07829880714416504,
+              "context_read_rms": 0.5200452208518982,
+              "context_read_relative_change": 0.16275784373283386,
+              "mean_gates": [
+                4.330887804826489e-06,
+                0.8078951835632324,
+                0.00010880175977945328
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 0.9377136826515198,
+              "write_input_rms": 0.28444427251815796,
+              "write_input_pair_cosine": 0.3711496497403292,
+              "key_pair_cosine": 0.8803773534511895,
+              "projected_value_rms": 0.36407092213630676,
+              "initial_memory_output_rms": 0.9893099069595337,
+              "initial_association_mse": 1.1719690561294556,
+              "relative_fast_weight_change": 0.08301708847284317,
+              "context_read_rms": 0.5168861746788025,
+              "context_read_relative_change": 0.19618579745292664,
+              "mean_gates": [
+                4.392747996462276e-06,
+                0.8054800629615784,
+                0.00011331650603096932
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.9354833364486694,
+              "write_input_rms": 0.2723293602466583,
+              "write_input_pair_cosine": 0.3912633244552954,
+              "key_pair_cosine": 0.8754604543825889,
+              "projected_value_rms": 0.34486836194992065,
+              "initial_memory_output_rms": 0.9892575144767761,
+              "initial_association_mse": 1.132704734802246,
+              "relative_fast_weight_change": 0.08101759105920792,
+              "context_read_rms": 0.5172322392463684,
+              "context_read_relative_change": 0.17528176307678223,
+              "mean_gates": [
+                4.434721176949097e-06,
+                0.8133765459060669,
+                0.00011579607235034928
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.902300238609314,
+              "write_input_rms": 0.3007381856441498,
+              "write_input_pair_cosine": 0.3987525661180027,
+              "key_pair_cosine": 0.9084942922592938,
+              "projected_value_rms": 0.38531461358070374,
+              "initial_memory_output_rms": 0.9860771298408508,
+              "initial_association_mse": 1.1932823657989502,
+              "relative_fast_weight_change": 0.08015645295381546,
+              "context_read_rms": 0.5199424624443054,
+              "context_read_relative_change": 0.1825597733259201,
+              "mean_gates": [
+                3.929382728529163e-06,
+                0.7967314720153809,
+                0.0001127116775023751
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 0.9443480968475342,
+              "write_input_rms": 0.29046887159347534,
+              "write_input_pair_cosine": 0.3761586114354539,
+              "key_pair_cosine": 0.8787602556532639,
+              "projected_value_rms": 0.367268830537796,
+              "initial_memory_output_rms": 0.9887241125106812,
+              "initial_association_mse": 1.1737126111984253,
+              "relative_fast_weight_change": 0.08538315445184708,
+              "context_read_rms": 0.5183178186416626,
+              "context_read_relative_change": 0.2050114870071411,
+              "mean_gates": [
+                4.2949891394528095e-06,
+                0.8069130182266235,
+                0.00011618408461799845
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.9288192391395569,
+              "write_input_rms": 0.261514812707901,
+              "write_input_pair_cosine": 0.3896299649042327,
+              "key_pair_cosine": 0.8730152058105228,
+              "projected_value_rms": 0.33196592330932617,
+              "initial_memory_output_rms": 0.9901162385940552,
+              "initial_association_mse": 1.1070380210876465,
+              "relative_fast_weight_change": 0.08397621661424637,
+              "context_read_rms": 0.5156811475753784,
+              "context_read_relative_change": 0.16430766880512238,
+              "mean_gates": [
+                4.66975416202331e-06,
+                0.8229724168777466,
+                0.00012444470485206693
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.9333247542381287,
+              "write_input_rms": 0.23530080914497375,
+              "write_input_pair_cosine": 0.452380792343304,
+              "key_pair_cosine": 0.8724866850916604,
+              "projected_value_rms": 0.2969568371772766,
+              "initial_memory_output_rms": 0.9915810823440552,
+              "initial_association_mse": 1.0451314449310303,
+              "relative_fast_weight_change": 0.04625331982970238,
+              "context_read_rms": 0.5191715955734253,
+              "context_read_relative_change": 0.09061641246080399,
+              "mean_gates": [
+                4.955521490046522e-06,
+                0.8259029388427734,
+                0.00010958095663227141
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9305227398872375,
+              "write_input_rms": 0.2277527004480362,
+              "write_input_pair_cosine": 0.4511897550239357,
+              "key_pair_cosine": 0.892278339834395,
+              "projected_value_rms": 0.286050945520401,
+              "initial_memory_output_rms": 0.9925433993339539,
+              "initial_association_mse": 1.0381110906600952,
+              "relative_fast_weight_change": 0.05322415754199028,
+              "context_read_rms": 0.517444372177124,
+              "context_read_relative_change": 0.10990658402442932,
+              "mean_gates": [
+                5.239566235104576e-06,
+                0.837998628616333,
+                0.00012602892820723355
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9470912218093872,
+              "write_input_rms": 0.22986900806427002,
+              "write_input_pair_cosine": 0.4374147233453163,
+              "key_pair_cosine": 0.8750717669185583,
+              "projected_value_rms": 0.28677767515182495,
+              "initial_memory_output_rms": 0.993583619594574,
+              "initial_association_mse": 1.0446062088012695,
+              "relative_fast_weight_change": 0.04653758183121681,
+              "context_read_rms": 0.517829954624176,
+              "context_read_relative_change": 0.09155858308076859,
+              "mean_gates": [
+                5.2778100325667765e-06,
+                0.8323801755905151,
+                0.00010760636359918863
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.947634220123291,
+              "write_input_rms": 0.2314029037952423,
+              "write_input_pair_cosine": 0.44122756521217493,
+              "key_pair_cosine": 0.8730950405179018,
+              "projected_value_rms": 0.28676319122314453,
+              "initial_memory_output_rms": 0.9941139221191406,
+              "initial_association_mse": 1.0476446151733398,
+              "relative_fast_weight_change": 0.046873558312654495,
+              "context_read_rms": 0.5183713436126709,
+              "context_read_relative_change": 0.09184710681438446,
+              "mean_gates": [
+                5.3723233577329665e-06,
+                0.8322380781173706,
+                0.00010880714398808777
+              ]
+            }
+          ],
+          "21": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 0.9796571135520935,
+              "write_input_rms": 0.41472405195236206,
+              "write_input_pair_cosine": 0.6769597793399802,
+              "key_pair_cosine": 0.9036192953812843,
+              "projected_value_rms": 0.6628569960594177,
+              "initial_memory_output_rms": 1.0163984298706055,
+              "initial_association_mse": 1.795801043510437,
+              "relative_fast_weight_change": 0.13267886638641357,
+              "context_read_rms": 0.5062499642372131,
+              "context_read_relative_change": 0.45074591040611267,
+              "mean_gates": [
+                1.9887665985152125e-06,
+                0.7490186095237732,
+                0.00014396851474884897
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9828498959541321,
+              "write_input_rms": 0.3917831480503082,
+              "write_input_pair_cosine": 0.6927512885004025,
+              "key_pair_cosine": 0.871155254321906,
+              "projected_value_rms": 0.5947867631912231,
+              "initial_memory_output_rms": 1.0168997049331665,
+              "initial_association_mse": 1.7119390964508057,
+              "relative_fast_weight_change": 0.08058549463748932,
+              "context_read_rms": 0.5073705315589905,
+              "context_read_relative_change": 0.3344012498855591,
+              "mean_gates": [
+                2.3232460080180317e-06,
+                0.76424241065979,
+                0.0001320079027209431
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 0.9663601517677307,
+              "write_input_rms": 0.43068745732307434,
+              "write_input_pair_cosine": 0.6654728421553051,
+              "key_pair_cosine": 0.9174230924398862,
+              "projected_value_rms": 0.6601974368095398,
+              "initial_memory_output_rms": 1.0164997577667236,
+              "initial_association_mse": 1.8141019344329834,
+              "relative_fast_weight_change": 0.08496410399675369,
+              "context_read_rms": 0.5198195576667786,
+              "context_read_relative_change": 0.4511992633342743,
+              "mean_gates": [
+                2.152658908016747e-06,
+                0.6597966551780701,
+                0.00011712082050507888
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 1.003070592880249,
+              "write_input_rms": 0.4516942501068115,
+              "write_input_pair_cosine": 0.6293061071786925,
+              "key_pair_cosine": 0.9178935213443221,
+              "projected_value_rms": 0.6555944085121155,
+              "initial_memory_output_rms": 1.0171775817871094,
+              "initial_association_mse": 1.8195362091064453,
+              "relative_fast_weight_change": 0.10240285098552704,
+              "context_read_rms": 0.515004575252533,
+              "context_read_relative_change": 0.4746442139148712,
+              "mean_gates": [
+                1.9556478036975022e-06,
+                0.6599200367927551,
+                0.00012005558528471738
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 0.9872661232948303,
+              "write_input_rms": 0.4337032437324524,
+              "write_input_pair_cosine": 0.6092520134271387,
+              "key_pair_cosine": 0.9035644960712108,
+              "projected_value_rms": 0.6179315447807312,
+              "initial_memory_output_rms": 1.0177373886108398,
+              "initial_association_mse": 1.7820160388946533,
+              "relative_fast_weight_change": 0.09971730411052704,
+              "context_read_rms": 0.5126788020133972,
+              "context_read_relative_change": 0.4674224257469177,
+              "mean_gates": [
+                1.9779220110649476e-06,
+                0.735214114189148,
+                0.00012791877088602632
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 0.9644100069999695,
+              "write_input_rms": 0.4493132531642914,
+              "write_input_pair_cosine": 0.7060631297487869,
+              "key_pair_cosine": 0.9426897917354151,
+              "projected_value_rms": 0.6611406803131104,
+              "initial_memory_output_rms": 1.0175025463104248,
+              "initial_association_mse": 1.86191725730896,
+              "relative_fast_weight_change": 0.08692818880081177,
+              "context_read_rms": 0.5158923268318176,
+              "context_read_relative_change": 0.45614561438560486,
+              "mean_gates": [
+                1.6513823766217683e-06,
+                0.6327006816864014,
+                0.00010953086894005537
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 1.0104330778121948,
+              "write_input_rms": 0.44789791107177734,
+              "write_input_pair_cosine": 0.6011308585679883,
+              "key_pair_cosine": 0.9078417670943342,
+              "projected_value_rms": 0.6476961970329285,
+              "initial_memory_output_rms": 1.0180754661560059,
+              "initial_association_mse": 1.8427152633666992,
+              "relative_fast_weight_change": 0.09781811386346817,
+              "context_read_rms": 0.5183989405632019,
+              "context_read_relative_change": 0.5172320008277893,
+              "mean_gates": [
+                2.0096556454518577e-06,
+                0.6686343550682068,
+                0.00011630530934780836
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 0.9769777655601501,
+              "write_input_rms": 0.44154906272888184,
+              "write_input_pair_cosine": 0.6641901793984958,
+              "key_pair_cosine": 0.9078464816195101,
+              "projected_value_rms": 0.6444568037986755,
+              "initial_memory_output_rms": 1.0167557001113892,
+              "initial_association_mse": 1.7862114906311035,
+              "relative_fast_weight_change": 0.12480390071868896,
+              "context_read_rms": 0.5030310750007629,
+              "context_read_relative_change": 0.4472452402114868,
+              "mean_gates": [
+                1.8606184539748938e-06,
+                0.7488465309143066,
+                0.0001491609145887196
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.992297887802124,
+              "write_input_rms": 0.41267046332359314,
+              "write_input_pair_cosine": 0.6457297854787996,
+              "key_pair_cosine": 0.8678553261714339,
+              "projected_value_rms": 0.6027024388313293,
+              "initial_memory_output_rms": 1.0185664892196655,
+              "initial_association_mse": 1.7755229473114014,
+              "relative_fast_weight_change": 0.0571591816842556,
+              "context_read_rms": 0.5072677135467529,
+              "context_read_relative_change": 0.2770414650440216,
+              "mean_gates": [
+                2.013631956288009e-06,
+                0.7171034216880798,
+                0.00011360313510522246
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9711074233055115,
+              "write_input_rms": 0.4108310043811798,
+              "write_input_pair_cosine": 0.7187180260547724,
+              "key_pair_cosine": 0.8769264401230069,
+              "projected_value_rms": 0.6589248776435852,
+              "initial_memory_output_rms": 1.0172590017318726,
+              "initial_association_mse": 1.841172456741333,
+              "relative_fast_weight_change": 0.09804315865039825,
+              "context_read_rms": 0.5017552971839905,
+              "context_read_relative_change": 0.3614342510700226,
+              "mean_gates": [
+                1.745054987623007e-06,
+                0.7616924047470093,
+                0.00014465047570411116
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9705333113670349,
+              "write_input_rms": 0.40196579694747925,
+              "write_input_pair_cosine": 0.6831135497893234,
+              "key_pair_cosine": 0.8731007022180578,
+              "projected_value_rms": 0.6183898448944092,
+              "initial_memory_output_rms": 1.0165239572525024,
+              "initial_association_mse": 1.754301905632019,
+              "relative_fast_weight_change": 0.07490649819374084,
+              "context_read_rms": 0.5086913704872131,
+              "context_read_relative_change": 0.3273044228553772,
+              "mean_gates": [
+                2.3181196411314886e-06,
+                0.7319186925888062,
+                0.00012955395504832268
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 1.001966118812561,
+              "write_input_rms": 0.416610985994339,
+              "write_input_pair_cosine": 0.6708298121791507,
+              "key_pair_cosine": 0.8641330704927603,
+              "projected_value_rms": 0.6443000435829163,
+              "initial_memory_output_rms": 1.0172356367111206,
+              "initial_association_mse": 1.7919303178787231,
+              "relative_fast_weight_change": 0.09623605757951736,
+              "context_read_rms": 0.5035081505775452,
+              "context_read_relative_change": 0.3638272285461426,
+              "mean_gates": [
+                2.0763400243595243e-06,
+                0.7651615738868713,
+                0.00014256394933909178
+              ]
+            }
+          ],
+          "27": [
+            {
+              "id": "train/qa1/0k/807",
+              "context_input_rms": 1.0002849102020264,
+              "write_input_rms": 1.3969084024429321,
+              "write_input_pair_cosine": 0.5442351223707983,
+              "key_pair_cosine": 0.8316270421259806,
+              "projected_value_rms": 1.4933936595916748,
+              "initial_memory_output_rms": 1.0003875494003296,
+              "initial_association_mse": 2.6029915809631348,
+              "relative_fast_weight_change": 0.21822044253349304,
+              "context_read_rms": 0.4971904754638672,
+              "context_read_relative_change": 1.320343017578125,
+              "mean_gates": [
+                1.7695037968223915e-07,
+                0.5926275253295898,
+                9.806582238525152e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2360",
+              "context_input_rms": 0.9772639870643616,
+              "write_input_rms": 1.2886838912963867,
+              "write_input_pair_cosine": 0.5567878268926905,
+              "key_pair_cosine": 0.8333258451147997,
+              "projected_value_rms": 1.399258017539978,
+              "initial_memory_output_rms": 1.0010432004928589,
+              "initial_association_mse": 2.3631668090820312,
+              "relative_fast_weight_change": 0.13448698818683624,
+              "context_read_rms": 0.6375533938407898,
+              "context_read_relative_change": 0.7528178691864014,
+              "mean_gates": [
+                2.0580324644470238e-07,
+                0.6852666139602661,
+                0.00020220904843881726
+              ]
+            },
+            {
+              "id": "train/qa1/0k/311",
+              "context_input_rms": 1.0147596597671509,
+              "write_input_rms": 1.5685044527053833,
+              "write_input_pair_cosine": 0.5647123312033072,
+              "key_pair_cosine": 0.8124525944029942,
+              "projected_value_rms": 1.7411516904830933,
+              "initial_memory_output_rms": 1.000686526298523,
+              "initial_association_mse": 3.281251907348633,
+              "relative_fast_weight_change": 0.17370624840259552,
+              "context_read_rms": 0.5138176083564758,
+              "context_read_relative_change": 1.3627201318740845,
+              "mean_gates": [
+                1.4126071334885637e-07,
+                0.4774913787841797,
+                0.0002084836596623063
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4162",
+              "context_input_rms": 1.0361732244491577,
+              "write_input_rms": 1.7129648923873901,
+              "write_input_pair_cosine": 0.5896081939816196,
+              "key_pair_cosine": 0.8044557917130614,
+              "projected_value_rms": 1.7920136451721191,
+              "initial_memory_output_rms": 0.999876856803894,
+              "initial_association_mse": 3.411283254623413,
+              "relative_fast_weight_change": 0.14948652684688568,
+              "context_read_rms": 0.5939728617668152,
+              "context_read_relative_change": 0.9096770286560059,
+              "mean_gates": [
+                1.6645964251438272e-07,
+                0.4212968051433563,
+                0.0001859963231254369
+              ]
+            },
+            {
+              "id": "train/qa1/0k/1224",
+              "context_input_rms": 1.0071520805358887,
+              "write_input_rms": 1.4466633796691895,
+              "write_input_pair_cosine": 0.565753327179281,
+              "key_pair_cosine": 0.8191238116539379,
+              "projected_value_rms": 1.591867446899414,
+              "initial_memory_output_rms": 1.0005247592926025,
+              "initial_association_mse": 2.8178622722625732,
+              "relative_fast_weight_change": 0.08911922574043274,
+              "context_read_rms": 0.6151166558265686,
+              "context_read_relative_change": 0.6759545207023621,
+              "mean_gates": [
+                1.9046454724502837e-07,
+                0.6082712411880493,
+                0.000129275256767869
+              ]
+            },
+            {
+              "id": "train/qa1/0k/471",
+              "context_input_rms": 1.0535887479782104,
+              "write_input_rms": 1.7557791471481323,
+              "write_input_pair_cosine": 0.6457742107844091,
+              "key_pair_cosine": 0.7799279356059561,
+              "projected_value_rms": 1.8638743162155151,
+              "initial_memory_output_rms": 1.000286340713501,
+              "initial_association_mse": 3.6115610599517822,
+              "relative_fast_weight_change": 0.12368252873420715,
+              "context_read_rms": 0.6164502501487732,
+              "context_read_relative_change": 0.7423544526100159,
+              "mean_gates": [
+                1.8147173364013724e-07,
+                0.42360857129096985,
+                0.0003196527250111103
+              ]
+            },
+            {
+              "id": "train/qa1/0k/4917",
+              "context_input_rms": 1.0400811433792114,
+              "write_input_rms": 1.6207367181777954,
+              "write_input_pair_cosine": 0.5875769044181814,
+              "key_pair_cosine": 0.8089700380207936,
+              "projected_value_rms": 1.7173765897750854,
+              "initial_memory_output_rms": 0.9996190071105957,
+              "initial_association_mse": 3.1523163318634033,
+              "relative_fast_weight_change": 0.3057922124862671,
+              "context_read_rms": 0.5343205332756042,
+              "context_read_relative_change": 1.347558617591858,
+              "mean_gates": [
+                1.7436484256450058e-07,
+                0.5192561149597168,
+                0.00019731526845134795
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3830",
+              "context_input_rms": 1.0029078722000122,
+              "write_input_rms": 1.5148766040802002,
+              "write_input_pair_cosine": 0.5595983546317215,
+              "key_pair_cosine": 0.8081962103801947,
+              "projected_value_rms": 1.5788086652755737,
+              "initial_memory_output_rms": 1.0007551908493042,
+              "initial_association_mse": 2.766913414001465,
+              "relative_fast_weight_change": 0.07027339935302734,
+              "context_read_rms": 0.6027947664260864,
+              "context_read_relative_change": 0.7357950806617737,
+              "mean_gates": [
+                2.0175309600745095e-07,
+                0.5316466093063354,
+                0.00010684106382541358
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2667",
+              "context_input_rms": 0.9638385772705078,
+              "write_input_rms": 1.2232977151870728,
+              "write_input_pair_cosine": 0.5736039938586343,
+              "key_pair_cosine": 0.7940070921863217,
+              "projected_value_rms": 1.4254791736602783,
+              "initial_memory_output_rms": 1.0012319087982178,
+              "initial_association_mse": 2.4608688354492188,
+              "relative_fast_weight_change": 0.14002208411693573,
+              "context_read_rms": 0.5463931560516357,
+              "context_read_relative_change": 1.2558298110961914,
+              "mean_gates": [
+                1.823567572500906e-07,
+                0.7145386338233948,
+                9.702314127935097e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3644",
+              "context_input_rms": 0.9542354941368103,
+              "write_input_rms": 1.3100529909133911,
+              "write_input_pair_cosine": 0.5573997730189132,
+              "key_pair_cosine": 0.824957369160564,
+              "projected_value_rms": 1.3813130855560303,
+              "initial_memory_output_rms": 1.0010446310043335,
+              "initial_association_mse": 2.2973430156707764,
+              "relative_fast_weight_change": 0.07274536043405533,
+              "context_read_rms": 0.7196152210235596,
+              "context_read_relative_change": 0.370754212141037,
+              "mean_gates": [
+                1.7364251903018157e-07,
+                0.6372525095939636,
+                0.00014384670066647232
+              ]
+            },
+            {
+              "id": "train/qa1/0k/2726",
+              "context_input_rms": 0.9505651593208313,
+              "write_input_rms": 1.2608875036239624,
+              "write_input_pair_cosine": 0.5520409994417592,
+              "key_pair_cosine": 0.8248491330898368,
+              "projected_value_rms": 1.3797863721847534,
+              "initial_memory_output_rms": 1.0009291172027588,
+              "initial_association_mse": 2.319007635116577,
+              "relative_fast_weight_change": 0.05006590858101845,
+              "context_read_rms": 0.7176612615585327,
+              "context_read_relative_change": 0.3287469446659088,
+              "mean_gates": [
+                2.0805140366064734e-07,
+                0.6991274356842041,
+                8.762659854255617e-05
+              ]
+            },
+            {
+              "id": "train/qa1/0k/3624",
+              "context_input_rms": 0.973051905632019,
+              "write_input_rms": 1.2535821199417114,
+              "write_input_pair_cosine": 0.5436230455433597,
+              "key_pair_cosine": 0.8282941408313836,
+              "projected_value_rms": 1.344678282737732,
+              "initial_memory_output_rms": 1.0011240243911743,
+              "initial_association_mse": 2.25748348236084,
+              "relative_fast_weight_change": 0.10791510343551636,
+              "context_read_rms": 0.6326772570610046,
+              "context_read_relative_change": 0.7617138624191284,
+              "mean_gates": [
+                2.0200008066240116e-07,
+                0.644575297832489,
+                7.031729182926938e-05
+              ]
+            }
+          ]
+        },
+        "gradients": [
+          {
+            "7": {
+              "total_norm": 0.1477588285244278,
+              "query_norm": 0.11052455866279241,
+              "source_state_norm": 0.09922425427655375,
+              "write_only_norm": 0.020660852115632383
+            },
+            "14": {
+              "total_norm": 0.3554274369212671,
+              "query_norm": 0.3123761218494017,
+              "source_state_norm": 0.16458690665321848,
+              "write_only_norm": 0.09844441364174236
+            },
+            "21": {
+              "total_norm": 0.6499750491715152,
+              "query_norm": 0.5096620218812934,
+              "source_state_norm": 0.40427493553633514,
+              "write_only_norm": 0.3668867342418436
+            },
+            "27": {
+              "total_norm": 2.1009896036380775,
+              "query_norm": 0.8613672589592484,
+              "source_state_norm": 1.9155754765900774,
+              "write_only_norm": 1.8774983474224343
+            }
+          },
+          {
+            "7": {
+              "total_norm": 0.1766271446415783,
+              "query_norm": 0.14327681027664405,
+              "source_state_norm": 0.11062489229876311,
+              "write_only_norm": 0.06298495195093282
+            },
+            "14": {
+              "total_norm": 0.3155542844412591,
+              "query_norm": 0.28782206603126576,
+              "source_state_norm": 0.12711323940530114,
+              "write_only_norm": 0.04324382889335359
+            },
+            "21": {
+              "total_norm": 0.5734800453004782,
+              "query_norm": 0.5354243830140964,
+              "source_state_norm": 0.2049346930322045,
+              "write_only_norm": 0.1670158102041937
+            },
+            "27": {
+              "total_norm": 1.2284123332544357,
+              "query_norm": 0.6766248388409704,
+              "source_state_norm": 1.0249286304791376,
+              "write_only_norm": 0.9941552193397207
+            }
+          },
+          {
+            "7": {
+              "total_norm": 0.21638719913247154,
+              "query_norm": 0.14908385319784304,
+              "source_state_norm": 0.15333814940108292,
+              "write_only_norm": 0.025702882343281445
+            },
+            "14": {
+              "total_norm": 0.39261371321565586,
+              "query_norm": 0.3696314333808613,
+              "source_state_norm": 0.15930348342399014,
+              "write_only_norm": 0.0315404183254079
+            },
+            "21": {
+              "total_norm": 0.5593163539689281,
+              "query_norm": 0.5263024923825682,
+              "source_state_norm": 0.1908704582204352,
+              "write_only_norm": 0.10667221717454099
+            },
+            "27": {
+              "total_norm": 5.082691595141713,
+              "query_norm": 0.8362603497355029,
+              "source_state_norm": 5.013201334856007,
+              "write_only_norm": 4.967580743716043
+            }
+          }
+        ]
+      }
+    }
+  }
+}

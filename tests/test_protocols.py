@@ -222,12 +222,19 @@ def test_update_rule_is_a_callable_protocol(linear_model: ContinualModel) -> Non
 
 
 def test_truncation_severs_old_write_credit(linear_model: ContinualModel, tmp_path: Path) -> None:
-    """A QA loss after detachment can train reading but cannot reach the old write gate."""
+    """A QA loss in the next block cannot reach a prior block's write gate.
+
+    Args:
+        linear_model: Independent recurrent-memory implementation.
+        tmp_path: Checkpoint root.
+    """
+    from titans import Observe, PostTrainingBlock, prepare_answer
+
     before = linear_model.memories["0"].rate.detach().clone()
-    episode = TrainingEpisode("one", (Document("a", "Alice lives in Paris " * 20),), (
-        TrainingQuestion(1, Question("q", "Where ?"), "Rome"),
-    ))
-    result = linear_model.fit([episode], TrainingConfig(
+    document = torch.tensor([linear_model._document_tokens(Document("a", "Alice lives in Paris " * 20))])
+    blocks = [PostTrainingBlock((Observe(document),)),
+              PostTrainingBlock((prepare_answer(linear_model.tokenizer, "Where ?", "Rome"),))]
+    result = linear_model.fit(blocks, TrainingConfig(
         tmp_path / "truncated", max_tokens=200, sequence_length=8, objective="document_qa",
     ), update=GradientUpdate("phi", learning_rate=0.1))
     assert result.optimizer_steps == 1

@@ -1,0 +1,16 @@
+{
+  "source": "frozen-mac-book-curriculum-27-20261129",
+  "forget_logit_offset": -4.605170185988092,
+  "gradient_steps": 0,
+  "changed_elements": "Only the forgetting-bias element (index 0) in each selected layer; the current model has layer 27 only.",
+  "math": "alpha_new = alpha/(100-99*alpha) for the same source activation. This leaves alpha positive and input-dependent.",
+  "rationale": "Predeclared forgetting ablation distinguishes learned decay from direct write interference. This candidate retains the nonzero gate.",
+  "requirements": [
+    "Exactly one H100, sequential after the forgetting diagnostic",
+    "Every original Qwen tensor unchanged",
+    "All other phi elements exactly unchanged",
+    "Measure short, association and staged retention before longer-development and native/held-out checks"
+  ],
+  "reserved_evaluation": false,
+  "status": "Prepared; not yet launched or accepted as final."
+}

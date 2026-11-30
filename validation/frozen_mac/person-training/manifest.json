@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "original_records_verified": 4450,
+    "duplicate_documents": 34,
+    "single_location_documents": 453,
+    "eligible_documents": 3963,
+    "questions": 12671
+  },
+  "training_only": true,
+  "tokenizer_sha256": "6206478bc2264ac9f0739015afba6ac04b4c2f87873be929647cb5446f5c6c28",
+  "source_sha256": {
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/train-qa1-expanded.pt": "b5139231bfd2e45ff649b5d3ce9d9416dc95c02c428f256e30033e07ee047514",
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/development-qa1-expanded.pt": "d7bec46983a331a944e5130577e440b372269cf9b2a2200337a04f41b823a4a6",
+    "/Users/eric/Desktop/titans/checks/frozen_mac/person_questions.py": "b4cde44d88f56ecc63a30e9e3b9f17ecbe63e9ca7701e9396210943efbb7ffbc"
+  },
+  "output_sha256": "d07170575aad5e538e8f14623336ad7060399ce9c4fabebe99bf06d99532a7fd"
+}

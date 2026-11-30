@@ -10,7 +10,7 @@ from torch import Tensor
 from transformers import LlamaForCausalLM, PreTrainedTokenizerFast
 
 from titans import TitansConfig, TitansModel
-from titans.runtime.backbones import scratch_config
+from titans.runtime.backbones import legacy_scratch_config as scratch_config
 from titans.training.pretraining import _block_loss, _prepare_next_block, fp32_execution
 
 
@@ -124,7 +124,7 @@ def run_stream_pretraining_checks() -> dict[str, object]:
     generator = torch.Generator().manual_seed(29)
     ids = torch.randint(3, 32000, (1, 4097), generator=generator).to("cuda")
     watched = ("backbone.lm_head.weight", "backbone.model.layers.0.self_attn.q_proj.weight",
-               "memories.0.qkv.weight", "memories.0.initial_weights.0")
+               "memories.0.qkv.weight", "memories.0.conv.weight")
     reference_gradients: dict[str, Tensor] = {}
     full_reference: dict[str, Tensor] = {}
     comparisons: dict[str, float] = {}

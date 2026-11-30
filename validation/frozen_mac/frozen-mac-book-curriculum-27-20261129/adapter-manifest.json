@@ -1,0 +1,12 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "connection": "PretrainedMACConnection",
+  "layers": [
+    27
+  ],
+  "decoder_sha256": "3d7471509fd774a655f15380125471758da7328025c4a2fae4767a6d5351cd49",
+  "adapter_sha256": "d24ec8cc0974857a35e83ef48617179754afcd0775e11089932e08ed70cb5e9f",
+  "source_report_sha256": "d4d0033c1798c72a1d854d177d1b6b9d81c61f96ff1c420eff09cfba8e31e49c",
+  "verification_status": "Experimental fixed final candidate: controlled 2048-write retention recovered; official 2K development improves to 56/60, but running scaled longer-context evaluation exposes failures. Investigation continues; not a completed fix."
+}

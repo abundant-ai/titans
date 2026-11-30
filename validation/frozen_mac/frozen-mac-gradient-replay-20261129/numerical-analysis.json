@@ -1,0 +1,15 @@
+{
+  "reproduced_step": 418,
+  "source_tokens": [
+    53,
+    53,
+    26371,
+    26371
+  ],
+  "forward_loss": 3.8973073959350586,
+  "original_global_gradient_norm": 2.6619122524327783e+40,
+  "largest_recovered_unscaled_parameter_gradient": 1.3798976737160353e+40,
+  "fp32_max": 3.4028234663852886e+38,
+  "direction_relative_l2": 0.0,
+  "cause_scope": "Observed backward intermediates become nonfinite; forward loss remains finite. The scalar norm exceeding FP32 range alone is not proof that every parameter-gradient component overflows."
+}

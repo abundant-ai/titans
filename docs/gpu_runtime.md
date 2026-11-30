@@ -14,8 +14,9 @@ answer = model.answer(Question("room", "Where is the archive?"), state)
 ```
 
 This loads the fixed Qwen2.5-1.5B-Instruct backbone with newly initialized Titans memory.
-Scratch Llama training uses the same runtime. Use the library's document and question
-wrappers during post-training so the input format matches inference. See [pretraining](pretraining.md).
+Scratch Llama training uses the same runtime with Qwen tokenization. Prepare QA
+with the library's offline chat formatter so training and inference match.
+See [post-training](posttraining.md).
 
 ## Attention and state
 
@@ -25,6 +26,16 @@ itself. MAC uses the interleaved retrieval and token positions of its current se
 An explicit mask uses the stored key positions so a short query block can attend to the
 correct part of a longer cache. Qwen retains its Q/K/V projection biases and grouped KV heads.
 
+Ordinary layers rotate by the absolute stream position, which never resets. Below
+262,144 tokens the host's rotary module is used unchanged. From there on the runtime
+forms `position * frequency` in float64, because the float32 product loses the
+fractional phase: the one-token rotation is wrong by about 0.05 rad at one million
+tokens and 0.33 rad at ten million, and neighbouring positions become identical past
+2^24. Results up to 262,144 tokens are bit-identical to earlier versions. A single
+training stream longer than that is not reproducible across this change. The
+persistent prefix keeps positions 0 to n-1, so its relative offset still grows with
+the stream.
+
 Each stream owns its KV cache, fast weights, momentum, convolution history and pending
 writes. `answer` generates on a copy. The next document continues from the original
 state. Historical checkpoints load into the local runtime and retain their saved
@@ -32,6 +43,10 @@ memory configuration, connection and segment behavior. Current checkpoints inclu
 rotary frequencies used by the backbone so a BF16 checkpoint round trip preserves them.
 
 ## Compilation and precision
+
+New models default to `compile_kernels=False`. The full-size Qwen-tokenized
+post-training check passed with native PyTorch and with selective Liger, but
+failed with compilation enabled. Existing checkpoints retain their saved setting.
 
 `compile_kernels=True` compiles tensor operations with PyTorch Inductor, including the
 memory projections, retrieval, write update and output gate. On CPU it also compiles
@@ -54,7 +69,8 @@ parameter tensors on the recorded real-text batch. The existing compiled path
 still failed gradient parity. Use `compile_kernels=False` for this validated
 FP32 setup; see the [H100 report](../validation/h100_liger_clipping.json).
 
-On supported CUDA devices, legacy `fit` training uses BF16 autocast and FP32 for
+The new QA `fit` path uses FP32, with autocast and TF32 disabled, just like `pretrain`.
+On supported CUDA devices, the retained legacy language-model `fit` path uses BF16 autocast and FP32 for
 the memory-update arithmetic. Activation checkpointing can recompute the host MLP
 during backward. See [PyTorch compilation](https://docs.pytorch.org/docs/2.9/generated/torch.compile.html).
 

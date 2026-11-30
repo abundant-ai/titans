@@ -1,0 +1,33 @@
+/workspace/checks/frozen_mac/gradient_replay.py:210: UserWarning: Anomaly Detection has been enabled. This mode will increase the runtime and should only be enabled for debugging.
+  with torch.autograd.detect_anomaly(check_nan=True):
+/usr/local/lib/python3.12/site-packages/torch/autograd/graph.py:841: UserWarning: Error detected in SubBackward0. Traceback of forward call that caused the error:
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/checks/frozen_mac/sandbox_worker.py", line 103, in <module>
+    main()
+  File "/workspace/checks/frozen_mac/sandbox_worker.py", line 87, in main
+    run_gradient_replay(args.name, args.source, args.reference)
+  File "/workspace/checks/frozen_mac/gradient_replay.py", line 211, in run_gradient_replay
+    anomaly_loss, _ = aligned_loss(model, rows, cache, protocol['alignment_weight'],
+  File "/workspace/checks/frozen_mac/alignment.py", line 300, in aligned_loss
+    answer, address, match = alignment_batch(model, documents, questions, labels,
+  File "/workspace/checks/frozen_mac/alignment.py", line 222, in alignment_batch
+    forward_tokens(model, documents, source, last_only=True)
+  File "/workspace/titans/training/posttraining.py", line 80, in forward_tokens
+    result = model._forward_embeddings(model.backbone.model.embed_tokens(ids), state,
+  File "/workspace/titans/runtime/model.py", line 431, in _forward_embeddings
+    output = self._forward_embeddings(
+  File "/workspace/titans/runtime/model.py", line 506, in _forward_embeddings
+    hidden = connection.finish(context, attended, plan, self.memories[str(index)],
+  File "/workspace/checks/frozen_mac/alignment.py", line 110, in finish
+    return original(context, attention, plan, memory, state, write=write)
+  File "/workspace/titans/methods/titans.py", line 651, in finish
+    retrieved = memory._read_and_update(attention, state, write=write, post_write=True)
+  File "/workspace/titans/methods/titans.py", line 375, in _read_and_update
+    return self._project_and_scan(hidden.to(self.qkv.weight.dtype), state,
+  File "/workspace/titans/methods/titans.py", line 428, in _project_and_scan
+    state.weights, state.momentum = update(
+  File "/workspace/titans/methods/titans.py", line 205, in chunk_update
+    centered = activations[-1] - activations[-1].mean(dim=-1, keepdim=True)
+ (Triggered internally at /pytorch/torch/csrc/autograd/python_anomaly_mode.cpp:122.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass

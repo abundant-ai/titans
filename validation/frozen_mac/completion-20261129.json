@@ -1,0 +1,89 @@
+{
+  "outcome": "Stored-memory use demonstrated and repaired in the tested frozen-Qwen MAC setup; accuracy remains imperfect.",
+  "training": "validation/frozen_mac/frozen-mac-long-resumed-27-20261129",
+  "development": "validation/frozen_mac/frozen-mac-long-robustness-27-20261129",
+  "native_and_reserved": "validation/frozen_mac/frozen-mac-long-verified-27-20261129",
+  "decoder_sha256": "3d7471509fd774a655f15380125471758da7328025c4a2fae4767a6d5351cd49",
+  "adapter_sha256": "a4f33c5f8eca9a579766ad281eb27c7223026cbe96296ec02a3cd05b4109713b",
+  "production_modules_unchanged_during_final_training_and_verification": [
+    "titans/__init__.py",
+    "titans/core/__init__.py",
+    "titans/core/protocols.py",
+    "titans/core/types.py",
+    "titans/data/__init__.py",
+    "titans/data/chat.py",
+    "titans/data/posttraining.py",
+    "titans/methods/__init__.py",
+    "titans/methods/titans.py",
+    "titans/optim/__init__.py",
+    "titans/optim/gpu_ops.py",
+    "titans/optim/kernels.py",
+    "titans/runtime/__init__.py",
+    "titans/runtime/backbones.py",
+    "titans/runtime/connections.py",
+    "titans/runtime/model.py",
+    "titans/runtime/state.py",
+    "titans/training/__init__.py",
+    "titans/training/learning.py",
+    "titans/training/posttraining.py",
+    "titans/training/precision.py",
+    "titans/training/pretraining.py",
+    "titans/training/trainer.py"
+  ],
+  "all_three_final_workers_exited_successfully": true,
+  "native_reload_exact": true,
+  "public_parity_cases": 12,
+  "reserved_stored_memory": {
+    "0k": {
+      "correct": 18,
+      "n": 18
+    },
+    "2k": {
+      "correct": 16,
+      "n": 18
+    },
+    "4k": {
+      "correct": 14,
+      "n": 18
+    },
+    "16k": {
+      "correct": 9,
+      "n": 10
+    },
+    "64k": {
+      "correct": 3,
+      "n": 5
+    }
+  },
+  "reserved_default_inference": {
+    "0k": {
+      "correct": 18,
+      "n": 18
+    },
+    "2k": {
+      "correct": 16,
+      "n": 18
+    },
+    "4k": {
+      "correct": 12,
+      "n": 18
+    },
+    "16k": {
+      "correct": 7,
+      "n": 10
+    },
+    "64k": {
+      "correct": 3,
+      "n": 5
+    }
+  },
+  "remaining_limits": [
+    "QA1 with the tested names/room vocabulary",
+    "69 reserved presentations reuse 18 story groups",
+    "Only five reserved 64K cases, of which three are correct",
+    "Ordinary inference can underperform isolated stored-memory recall",
+    "2K interleaved development score fell from 56/60 to 54/60 during the last length curriculum",
+    "Documented MAC adaptations prevent a claim of literal paper replication"
+  ],
+  "report": "docs/frozen_qwen_mac.md"
+}

@@ -1,0 +1,823 @@
+{
+  "source": "frozen-mac-exact-address-27-20261129",
+  "development_only": true,
+  "scores": {
+    "short": {
+      "canonical": {
+        "ordinary": {
+          "correct": 18,
+          "n": 60
+        },
+        "committed_ordinary": {
+          "correct": 22,
+          "n": 60
+        },
+        "matrices_only": {
+          "correct": 58,
+          "n": 60
+        },
+        "empty": {
+          "correct": 11,
+          "n": 60
+        }
+      },
+      "trailing_space": {
+        "ordinary": {
+          "correct": 19,
+          "n": 60
+        },
+        "committed_ordinary": {
+          "correct": 25,
+          "n": 60
+        },
+        "matrices_only": {
+          "correct": 32,
+          "n": 60
+        },
+        "empty": {
+          "correct": 10,
+          "n": 60
+        }
+      },
+      "leading_space": {
+        "ordinary": {
+          "correct": 18,
+          "n": 60
+        },
+        "committed_ordinary": {
+          "correct": 25,
+          "n": 60
+        },
+        "matrices_only": {
+          "correct": 58,
+          "n": 60
+        },
+        "empty": {
+          "correct": 11,
+          "n": 60
+        }
+      },
+      "paraphrase": {
+        "ordinary": {
+          "correct": 19,
+          "n": 60
+        },
+        "committed_ordinary": {
+          "correct": 23,
+          "n": 60
+        },
+        "matrices_only": {
+          "correct": 35,
+          "n": 60
+        },
+        "empty": {
+          "correct": 16,
+          "n": 60
+        }
+      }
+    },
+    "far": {
+      "canonical": {
+        "ordinary": {
+          "correct": 22,
+          "n": 30
+        },
+        "committed_ordinary": {
+          "correct": 22,
+          "n": 30
+        },
+        "matrices_only": {
+          "correct": 24,
+          "n": 30
+        },
+        "empty": {
+          "correct": 4,
+          "n": 30
+        },
+        "public_ordinary": {
+          "correct": 20,
+          "n": 30
+        },
+        "public_matrices_only": {
+          "correct": 22,
+          "n": 30
+        }
+      },
+      "trailing_space": {
+        "ordinary": {
+          "correct": 12,
+          "n": 30
+        },
+        "committed_ordinary": {
+          "correct": 12,
+          "n": 30
+        },
+        "matrices_only": {
+          "correct": 9,
+          "n": 30
+        },
+        "empty": {
+          "correct": 4,
+          "n": 30
+        },
+        "public_ordinary": {
+          "correct": 14,
+          "n": 30
+        },
+        "public_matrices_only": {
+          "correct": 9,
+          "n": 30
+        }
+      },
+      "leading_space": {
+        "ordinary": {
+          "correct": 22,
+          "n": 30
+        },
+        "committed_ordinary": {
+          "correct": 22,
+          "n": 30
+        },
+        "matrices_only": {
+          "correct": 23,
+          "n": 30
+        },
+        "empty": {
+          "correct": 4,
+          "n": 30
+        },
+        "public_ordinary": {
+          "correct": 19,
+          "n": 30
+        },
+        "public_matrices_only": {
+          "correct": 22,
+          "n": 30
+        }
+      },
+      "paraphrase": {
+        "ordinary": {
+          "correct": 14,
+          "n": 30
+        },
+        "committed_ordinary": {
+          "correct": 14,
+          "n": 30
+        },
+        "matrices_only": {
+          "correct": 16,
+          "n": 30
+        },
+        "empty": {
+          "correct": 9,
+          "n": 30
+        },
+        "public_ordinary": {
+          "correct": 14,
+          "n": 30
+        },
+        "public_matrices_only": {
+          "correct": 15,
+          "n": 30
+        }
+      }
+    }
+  },
+  "tokenization": [
+    {
+      "id": "train/qa1/0k/807",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 26,
+      "public_tokens": 26
+    },
+    {
+      "id": "train/qa1/0k/2360",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 13,
+      "public_tokens": 13
+    },
+    {
+      "id": "train/qa1/0k/311",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 41,
+      "public_tokens": 41
+    },
+    {
+      "id": "train/qa1/0k/4162",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 54,
+      "public_tokens": 54
+    },
+    {
+      "id": "train/qa1/0k/1224",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 40,
+      "public_tokens": 40
+    },
+    {
+      "id": "train/qa1/0k/471",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 62,
+      "public_tokens": 62
+    },
+    {
+      "id": "train/qa1/0k/4917",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 65,
+      "public_tokens": 65
+    },
+    {
+      "id": "train/qa1/0k/3830",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 28,
+      "public_tokens": 28
+    },
+    {
+      "id": "train/qa1/0k/2667",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 14,
+      "public_tokens": 14
+    },
+    {
+      "id": "train/qa1/0k/3644",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 14,
+      "public_tokens": 14
+    },
+    {
+      "id": "train/qa1/0k/2726",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 13,
+      "public_tokens": 13
+    },
+    {
+      "id": "train/qa1/0k/3624",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 13,
+      "public_tokens": 13
+    },
+    {
+      "id": "train/qa1/0k/4722",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 38,
+      "public_tokens": 38
+    },
+    {
+      "id": "train/qa1/0k/4702",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 15,
+      "public_tokens": 15
+    },
+    {
+      "id": "train/qa1/0k/861",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 14,
+      "public_tokens": 14
+    },
+    {
+      "id": "train/qa1/0k/1663",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 65,
+      "public_tokens": 65
+    },
+    {
+      "id": "train/qa1/0k/3981",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 27,
+      "public_tokens": 27
+    },
+    {
+      "id": "train/qa1/0k/3440",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 14,
+      "public_tokens": 14
+    },
+    {
+      "id": "train/qa1/0k/3215",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 50,
+      "public_tokens": 50
+    },
+    {
+      "id": "train/qa1/0k/4128",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 38,
+      "public_tokens": 38
+    },
+    {
+      "id": "train/qa1/0k/2453",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 40,
+      "public_tokens": 40
+    },
+    {
+      "id": "train/qa1/0k/4691",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 28,
+      "public_tokens": 28
+    },
+    {
+      "id": "train/qa1/0k/2045",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 14,
+      "public_tokens": 14
+    },
+    {
+      "id": "train/qa1/0k/131",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 52,
+      "public_tokens": 52
+    },
+    {
+      "id": "train/qa1/0k/2981",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 52,
+      "public_tokens": 52
+    },
+    {
+      "id": "train/qa1/0k/3329",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 39,
+      "public_tokens": 39
+    },
+    {
+      "id": "train/qa1/0k/3410",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 55,
+      "public_tokens": 55
+    },
+    {
+      "id": "train/qa1/0k/719",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 40,
+      "public_tokens": 40
+    },
+    {
+      "id": "train/qa1/0k/1045",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 51,
+      "public_tokens": 51
+    },
+    {
+      "id": "train/qa1/0k/2851",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 67,
+      "public_tokens": 67
+    },
+    {
+      "id": "train/qa1/0k/2957",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 40,
+      "public_tokens": 40
+    },
+    {
+      "id": "train/qa1/0k/3805",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 65,
+      "public_tokens": 65
+    },
+    {
+      "id": "train/qa1/0k/2270",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 52,
+      "public_tokens": 52
+    },
+    {
+      "id": "train/qa1/0k/2599",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 42,
+      "public_tokens": 42
+    },
+    {
+      "id": "train/qa1/0k/3061",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 40,
+      "public_tokens": 40
+    },
+    {
+      "id": "train/qa1/0k/2859",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 26,
+      "public_tokens": 26
+    },
+    {
+      "id": "train/qa1/0k/3705",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 41,
+      "public_tokens": 41
+    },
+    {
+      "id": "train/qa1/0k/895",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 39,
+      "public_tokens": 39
+    },
+    {
+      "id": "train/qa1/0k/411",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 27,
+      "public_tokens": 27
+    },
+    {
+      "id": "train/qa1/0k/1404",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 26,
+      "public_tokens": 26
+    },
+    {
+      "id": "train/qa1/0k/3078",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 28,
+      "public_tokens": 28
+    },
+    {
+      "id": "train/qa1/0k/4412",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 41,
+      "public_tokens": 41
+    },
+    {
+      "id": "train/qa1/0k/852",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 28,
+      "public_tokens": 28
+    },
+    {
+      "id": "train/qa1/0k/1270",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 52,
+      "public_tokens": 52
+    },
+    {
+      "id": "train/qa1/0k/1578",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 13,
+      "public_tokens": 13
+    },
+    {
+      "id": "train/qa1/0k/1365",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 15,
+      "public_tokens": 15
+    },
+    {
+      "id": "train/qa1/0k/4605",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 50,
+      "public_tokens": 50
+    },
+    {
+      "id": "train/qa1/0k/3148",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 28,
+      "public_tokens": 28
+    },
+    {
+      "id": "train/qa1/0k/921",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 64,
+      "public_tokens": 64
+    },
+    {
+      "id": "train/qa1/0k/3894",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 26,
+      "public_tokens": 26
+    },
+    {
+      "id": "train/qa1/0k/3021",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 14,
+      "public_tokens": 14
+    },
+    {
+      "id": "train/qa1/0k/60",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 63,
+      "public_tokens": 63
+    },
+    {
+      "id": "train/qa1/0k/660",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 41,
+      "public_tokens": 41
+    },
+    {
+      "id": "train/qa1/0k/893",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 66,
+      "public_tokens": 66
+    },
+    {
+      "id": "train/qa1/0k/245",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 13,
+      "public_tokens": 13
+    },
+    {
+      "id": "train/qa1/0k/4948",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 14,
+      "public_tokens": 14
+    },
+    {
+      "id": "train/qa1/0k/999",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 41,
+      "public_tokens": 41
+    },
+    {
+      "id": "train/qa1/0k/4530",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 41,
+      "public_tokens": 41
+    },
+    {
+      "id": "train/qa1/0k/3798",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 25,
+      "public_tokens": 25
+    },
+    {
+      "id": "train/qa1/0k/4807",
+      "split": "short",
+      "exact_round_trip": true,
+      "prepared_tokens": 67,
+      "public_tokens": 67
+    },
+    {
+      "id": "train/qa1/far/807",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2080,
+      "public_tokens": 2079
+    },
+    {
+      "id": "train/qa1/far/2360",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2064,
+      "public_tokens": 2063
+    },
+    {
+      "id": "train/qa1/far/311",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2096,
+      "public_tokens": 2095
+    },
+    {
+      "id": "train/qa1/far/4162",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2112,
+      "public_tokens": 2111
+    },
+    {
+      "id": "train/qa1/far/1224",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2096,
+      "public_tokens": 2095
+    },
+    {
+      "id": "train/qa1/far/471",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2112,
+      "public_tokens": 2111
+    },
+    {
+      "id": "train/qa1/far/4917",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2112,
+      "public_tokens": 2111
+    },
+    {
+      "id": "train/qa1/far/3830",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2080,
+      "public_tokens": 2079
+    },
+    {
+      "id": "train/qa1/far/2667",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2064,
+      "public_tokens": 2063
+    },
+    {
+      "id": "train/qa1/far/3644",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2064,
+      "public_tokens": 2063
+    },
+    {
+      "id": "train/qa1/far/2726",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2064,
+      "public_tokens": 2063
+    },
+    {
+      "id": "train/qa1/far/3624",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2064,
+      "public_tokens": 2063
+    },
+    {
+      "id": "train/qa1/far/4722",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2096,
+      "public_tokens": 2063
+    },
+    {
+      "id": "train/qa1/far/4702",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2064,
+      "public_tokens": 2063
+    },
+    {
+      "id": "train/qa1/far/861",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2064,
+      "public_tokens": 2063
+    },
+    {
+      "id": "train/qa1/far/1663",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2112,
+      "public_tokens": 2111
+    },
+    {
+      "id": "train/qa1/far/3981",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2080,
+      "public_tokens": 2079
+    },
+    {
+      "id": "train/qa1/far/3440",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2064,
+      "public_tokens": 2063
+    },
+    {
+      "id": "train/qa1/far/3215",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2112,
+      "public_tokens": 2111
+    },
+    {
+      "id": "train/qa1/far/4128",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2096,
+      "public_tokens": 2095
+    },
+    {
+      "id": "train/qa1/far/2453",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2096,
+      "public_tokens": 2095
+    },
+    {
+      "id": "train/qa1/far/4691",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2080,
+      "public_tokens": 2047
+    },
+    {
+      "id": "train/qa1/far/2045",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2064,
+      "public_tokens": 2063
+    },
+    {
+      "id": "train/qa1/far/131",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2112,
+      "public_tokens": 2111
+    },
+    {
+      "id": "train/qa1/far/2981",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2112,
+      "public_tokens": 2111
+    },
+    {
+      "id": "train/qa1/far/3329",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2096,
+      "public_tokens": 2087
+    },
+    {
+      "id": "train/qa1/far/3410",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2112,
+      "public_tokens": 2111
+    },
+    {
+      "id": "train/qa1/far/719",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2096,
+      "public_tokens": 2095
+    },
+    {
+      "id": "train/qa1/far/1045",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2112,
+      "public_tokens": 2103
+    },
+    {
+      "id": "train/qa1/far/2851",
+      "split": "far",
+      "exact_round_trip": false,
+      "prepared_tokens": 2128,
+      "public_tokens": 2126
+    }
+  ],
+  "source_adapter_sha256": "1e35e4063b53d0db8ef28d66001b2864dace93dc918ac1f9dbc39ee50c1f4d71",
+  "decoder_sha256": "3d7471509fd774a655f15380125471758da7328025c4a2fae4767a6d5351cd49",
+  "phi_sha256_before": "10a50c3813145ddbec076543cb4adacfffc0a10e492ff2f8177a503d097442da",
+  "phi_sha256_after": "10a50c3813145ddbec076543cb4adacfffc0a10e492ff2f8177a503d097442da",
+  "parameters_unchanged": true
+}

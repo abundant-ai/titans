@@ -17,11 +17,13 @@ from titans import (
     GradientUpdate,
     MemoryModule,
     MemoryState,
+    PretrainedMACConnection,
     Question,
     RuntimeConfig,
     TitansArchitecture,
     TitansMACConnection,
     TitansModel,
+    titans_mac_connection,
 )
 from titans.runtime.connections import ResidualConnection
 
@@ -244,3 +246,62 @@ def test_flat_package_checkpoint_names(
         expected = model._forward_tokens([10, 11, 12, 13], model.start_stream())
         actual = restored._forward_tokens([10, 11, 12, 13], restored.start_stream())
     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+
+
+def test_pretrained_mac_zero_read_preserves_attention_and_gradients(tiny_model: TitansModel) -> None:
+    """The pretrained gate must pass attention at zero and remain trainable there.
+
+    Args:
+        tiny_model: Offline fixture classified as a pretrained decoder by the runtime.
+    """
+    model = TitansModel(tiny_model.backbone, tiny_model.tokenizer, tiny_model.config)
+    connection = model.connections["0"]
+    assert type(connection) is PretrainedMACConnection
+    assert model.config.initial_forget_half_life == 65_536
+    assert connection.training == model.training
+    hidden = torch.randn(1, 3, 16)
+    context = ConnectionContext(0, hidden, hidden)
+    attention = torch.randn_like(hidden, requires_grad=True)
+    read = torch.zeros_like(hidden, requires_grad=True)
+    output = connection.combine(context, attention, ConnectionPlan(hidden, read))
+    torch.testing.assert_close(output, hidden + attention, rtol=0, atol=0)
+    grad_attention, grad_read = torch.autograd.grad(output.sum(), (attention, read))
+    torch.testing.assert_close(grad_attention, torch.ones_like(attention), rtol=0, atol=0)
+    torch.testing.assert_close(grad_read, attention, rtol=0, atol=0)
+
+
+def test_opt_in_gate_conversion(tiny_model: TitansModel, tmp_path: Path) -> None:
+    """Load legacy semantics by default and persist only an explicitly converted model.
+
+    Args:
+        tiny_model: Frozen offline decoder classified as Qwen by the fixture.
+        tmp_path: Independent archive and converted checkpoint destinations.
+    """
+    legacy = TitansModel(tiny_model.backbone, tiny_model.tokenizer, tiny_model.config,
+                         connection_factory=titans_mac_connection)
+    with torch.no_grad():
+        legacy.memories["0"].gates.bias[0].add_(.25)
+    archive = legacy.save_pretrained(tmp_path / "archive")
+    unchanged = TitansModel.load_pretrained(archive)
+    assert type(unchanged.connections["0"]) is TitansMACConnection
+    converted = TitansModel.load_pretrained(archive, upgrade_pretrained_mac=True)
+    assert type(converted.connections["0"]) is PretrainedMACConnection
+    assert converted.config.initial_forget_half_life == 65_536
+    for key, value in unchanged.state_dict().items():
+        expected = value.clone()
+        if key.startswith("memories.") and key.endswith(".gates.bias"):
+            expected[0] += converted.config.initial_forget_logit - unchanged.config.initial_forget_logit
+        torch.testing.assert_close(converted.state_dict()[key], expected, rtol=0, atol=0)
+    fixed = converted.save_pretrained(tmp_path / "fixed")
+    restored = TitansModel.load_pretrained(fixed, upgrade_pretrained_mac=True)
+    assert restored.config.initial_forget_half_life == 65_536
+    ids = [10, 11, 12, 13]
+    with torch.no_grad():
+        output = restored._forward_tokens(ids, restored.start_stream())
+        reference = converted._forward_tokens(ids, converted.start_stream())
+        old_output = unchanged._forward_tokens(ids, unchanged.start_stream())
+    torch.testing.assert_close(output, reference, rtol=0, atol=0)
+    assert not torch.equal(output, old_output)
+    residual = tiny_model.save_pretrained(tmp_path / "residual")
+    with pytest.raises(ValueError, match="built-in MAC"):
+        TitansModel.load_pretrained(residual, upgrade_pretrained_mac=True)

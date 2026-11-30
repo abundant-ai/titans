@@ -1,0 +1,10 @@
+{
+  "sandbox_id": "sb-EQZn1Nututpr1FEfXJbhqk",
+  "parent_app_id": "ap-7oDJGQJPkGhhT8cbSlWeiu",
+  "parent_app": "__harbor__",
+  "environment": "testing",
+  "name": "paper-fixes-r2-g1-scratch-check-20261130",
+  "gpu_count": 1,
+  "timeout_seconds": 2400,
+  "job": "scratch-check"
+}

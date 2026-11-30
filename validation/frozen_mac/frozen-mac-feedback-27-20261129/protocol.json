@@ -1,0 +1,17 @@
+{
+  "source": "frozen-mac-book-curriculum-27-20261129",
+  "reference": "frozen-mac-book-robustness-27-20261129",
+  "conditions": [
+    "original",
+    "source context reads initial matrices; original source writes and post-write gate remain enabled"
+  ],
+  "questions": "Both conditions answer with normal MAC reads from stored matrices, with no source attention.",
+  "selection": "All predeclared 20 scaled8 and 5 scaled32 development sources.",
+  "training": false,
+  "ablation_not_a_fix": true,
+  "guards": [
+    "same adapter as reference",
+    "original early/full strings must reproduce",
+    "original Qwen and phi hashes must remain unchanged"
+  ]
+}

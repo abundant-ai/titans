@@ -1,0 +1,14 @@
+{
+  "sandbox_id": "sb-mRI9FJHZ73YeDsCCMLT6TJ",
+  "parent_app_id": "ap-7oDJGQJPkGhhT8cbSlWeiu",
+  "parent_app": "__harbor__",
+  "environment": "testing",
+  "name": "frozen-mac-query-context-27-20261129",
+  "gpu_count": 1,
+  "timeout_seconds": 10800,
+  "job": "continuation",
+  "source": "frozen-mac-exact-address-27-20261129",
+  "paired_questions": true,
+  "alignment_weight": 0.25,
+  "positive_alignment_weight": 4.0
+}

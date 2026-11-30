@@ -1,0 +1,37 @@
+{
+  "steps": 600,
+  "seed": 29112029,
+  "factors": [
+    1,
+    4,
+    16
+  ],
+  "stage_counts": [
+    200,
+    200,
+    200
+  ],
+  "sampled_length_ranges": [
+    [
+      865,
+      2015
+    ],
+    [
+      3747,
+      7767
+    ],
+    [
+      17688,
+      33788
+    ]
+  ],
+  "all_verified_query_addresses": 5262,
+  "excluded_overlap": 0,
+  "preserves_fact_order_and_count": true,
+  "full_graph_no_source_truncation": true,
+  "input_sha256": {
+    "validation/frozen_mac/interleaved-person-training/train-qa1-interleaved-person-groups.pt": "f8fbfdcb6c076fe3fc19e92324b696b338e1284f9c13c431a24ba99cdb1529a6",
+    "validation/frozen_mac/interleaved-expanded4-training/train-qa1-interleaved-expanded4-person-groups.pt": "20d1770dc3d35c1e5d6d1291a8d874113984db581ed036a6361b62eb88100694",
+    "validation/frozen_mac/interleaved-expanded16-training/train-qa1-interleaved-expanded16-person-groups.pt": "8a9d35b9fcb35ff5a0be3f36103313af51ed16c5956fc5752e1157926b232e27"
+  }
+}

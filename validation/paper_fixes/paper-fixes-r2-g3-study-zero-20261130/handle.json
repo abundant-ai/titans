@@ -1,0 +1,10 @@
+{
+  "sandbox_id": "sb-QS1ICH5PwYiyAgAYoU6m6C",
+  "parent_app_id": "ap-7oDJGQJPkGhhT8cbSlWeiu",
+  "parent_app": "__harbor__",
+  "environment": "testing",
+  "name": "paper-fixes-r2-g3-study-zero-20261130",
+  "gpu_count": 1,
+  "timeout_seconds": 5400,
+  "job": "layer-study"
+}

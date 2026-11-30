@@ -1,0 +1,23 @@
+{
+  "interleaved": {
+    "n": 60,
+    "early_correct": 57,
+    "full_correct": 56,
+    "lost_after_early_success": 1,
+    "recovered_after_early_failure": 0
+  },
+  "scaled8": {
+    "n": 20,
+    "early_correct": 5,
+    "full_correct": 2,
+    "lost_after_early_success": 3,
+    "recovered_after_early_failure": 0
+  },
+  "scaled32": {
+    "n": 5,
+    "early_correct": 0,
+    "full_correct": 0,
+    "lost_after_early_success": 0,
+    "recovered_after_early_failure": 0
+  }
+}

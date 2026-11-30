@@ -1,0 +1,53 @@
+{
+  "source_indices": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79
+  ],
+  "prepared_presentations": 100,
+  "distinct_story_groups": 18,
+  "overlap_with_train_or_development_groups": 0,
+  "evaluation_counts": {
+    "0k": 20,
+    "2k": 20,
+    "4k": 20,
+    "16k": 10,
+    "64k": 5
+  },
+  "source_revision": "ee0d588794c7ac098062ee0d247c733d62e94fe2",
+  "reservation_status": "Prepared before remaining initialization/paired-training stages; no model evaluation.",
+  "prior_history_limit": "No matching IDs in inspected local prediction logs; remote history was not exhaustively audited.",
+  "tokenizer_sha256": "6206478bc2264ac9f0739015afba6ac04b4c2f87873be929647cb5446f5c6c28",
+  "input_sha256": {
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/train-qa1-expanded.pt": "b5139231bfd2e45ff649b5d3ce9d9416dc95c02c428f256e30033e07ee047514",
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/development-qa1-expanded.pt": "d7bec46983a331a944e5130577e440b372269cf9b2a2200337a04f41b823a4a6",
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/train-qa1-far.pt": "96310ab44b6a037bafceb0e4958659d6cab5823eb35016841b1ea1c52d468e7e",
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/development-qa1-far.pt": "d363d293603059a0048c22eaf64b20a474f8c7b7220c46c2d46407e6041ba735",
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-0k.json": "1101607845951d2b2a0e0f01ddc0fe2a3096ea8436f6bc7d7879dc5730993cd3",
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-2k.json": "18cadfd7e93eeda8173290e0fd4eb5728103bce32bad77d34c1f8851795bbf26",
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-4k.json": "95dc878018194d3ff9f3d576f36768d302a48e1e7e012bdc13c163bc31ee3a30",
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-16k.json": "2687478021246215c84060fa7d1f2be0b7058a09d774c169d9d75a56fd6994c0",
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-64k.json": "440ba503fce72b2f5773c7defd94b0b9da7bff7cd3c40dc39841b4875502119d",
+    "/Users/eric/Desktop/titans/checks/frozen_mac/reserve.py": "f9567b0ce7f99fda85ba1524f25f4fe11994fb6e858adac15c53c83a74bc9a87"
+  },
+  "output_sha256": "9ae8bef08f45cfefd4eedd80319b63e9028a0a33610c6fdec11262d78aff6ced",
+  "executed_source_snapshot": "validation/frozen_mac/reserved-60-79/executed-reserve.py",
+  "post_preparation_edit": "Import formatting only."
+}
