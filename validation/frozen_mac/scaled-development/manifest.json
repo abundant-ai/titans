@@ -1,0 +1,27 @@
+{
+  "development_only": true,
+  "official_longer_split": false,
+  "construction": "Repeat only non-fact book spans; keep all original movement facts once, in order.",
+  "tokenizer_sha256": "6206478bc2264ac9f0739015afba6ac04b4c2f87873be929647cb5446f5c6c28",
+  "outputs": {
+    "development-qa1-scaled8.pt": {
+      "n": 20,
+      "factor": 8,
+      "minimum_tokens": 8010,
+      "maximum_tokens": 13522,
+      "sha256": "1ed39ba0ac03a839d05e1b18fe440acb8c50b620e4a49fe6d85526893580b5c0"
+    },
+    "development-qa1-scaled32.pt": {
+      "n": 5,
+      "factor": 32,
+      "minimum_tokens": 32010,
+      "maximum_tokens": 53248,
+      "sha256": "b3e3092b6a7c47fa020745743c33450fdc68ebf1e8fb1f0cc1f80f0979fc2b1a"
+    }
+  },
+  "input_sha256": {
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/development-qa1-expanded.pt": "d7bec46983a331a944e5130577e440b372269cf9b2a2200337a04f41b823a4a6",
+    "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/train/qa1-2k.json": "cddf9b77fae83ce4dc2b220468f5be4e6f7d5904ffb76c4f25c43fca4c8fd70c",
+    "/Users/eric/Desktop/titans/checks/frozen_mac/scaled_development.py": "32a36559807fc5d1fcb55d2c3bb99bc0ac5288093d3bc5f59ec4005c1b9701cd"
+  }
+}

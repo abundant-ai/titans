@@ -1,0 +1,315 @@
+{
+  "source": "frozen-mac-long-curriculum-27-20261129",
+  "reference": "frozen-mac-calibrated-27-20261129",
+  "restored_step": 400,
+  "finite_replayed_updates": 17,
+  "failure": {
+    "step": 418,
+    "loss": 3.8973073959350586,
+    "metrics": {
+      "answer_loss": 3.89174747467041,
+      "address_loss": 0.02223927527666092,
+      "address_accuracy": 1.0,
+      "address_ce_loss": 0.007529086084105074,
+      "positive_cosine": 0.9963224530220032,
+      "highest_other_cosine": 0.3904159665107727
+    },
+    "ids": [
+      "train/qa1/0k/1087/all-people/Daniel/variant/please",
+      "train/qa1/0k/1087/all-people/John/variant/what_room",
+      "train/qa1/interleaved2k-expanded16/1991/all-people/Daniel/variant/trailing_newline",
+      "train/qa1/interleaved2k-expanded16/1991/all-people/John/variant/now"
+    ],
+    "source_tokens": [
+      53,
+      53,
+      26371,
+      26371
+    ],
+    "ordinary": false,
+    "nonfinite_parameters": {
+      "memories.27.qkv.weight": {
+        "shape": [
+          384,
+          1536
+        ],
+        "nonfinite": 589824,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      },
+      "memories.27.conv.weight": {
+        "shape": [
+          384,
+          1,
+          3
+        ],
+        "nonfinite": 1152,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      },
+      "memories.27.conv.bias": {
+        "shape": [
+          384
+        ],
+        "nonfinite": 384,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      },
+      "memories.27.gates.weight": {
+        "shape": [
+          3,
+          1536
+        ],
+        "nonfinite": 4608,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      },
+      "memories.27.gates.bias": {
+        "shape": [
+          3
+        ],
+        "nonfinite": 3,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      },
+      "memories.27.output.weight": {
+        "shape": [
+          1536,
+          128
+        ],
+        "nonfinite": 196608,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      },
+      "memories.27.mix_gate.weight": {
+        "shape": [
+          1536,
+          1536
+        ],
+        "nonfinite": 2359296,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      },
+      "memories.27.mix_gate.bias": {
+        "shape": [
+          1536
+        ],
+        "nonfinite": 1536,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      },
+      "memories.27.read_norm.weight": {
+        "shape": [
+          128
+        ],
+        "nonfinite": 128,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      },
+      "memories.27.read_norm.bias": {
+        "shape": [
+          128
+        ],
+        "nonfinite": 128,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      },
+      "memories.27.initial_weights.0": {
+        "shape": [
+          512,
+          128
+        ],
+        "nonfinite": 65536,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      },
+      "memories.27.initial_weights.1": {
+        "shape": [
+          128,
+          512
+        ],
+        "nonfinite": 65536,
+        "maximum_finite_absolute": 0.0,
+        "norm": null
+      }
+    }
+  },
+  "backward_records": 6608,
+  "first_nonfinite_backward_records": [
+    {
+      "chunk": 698,
+      "kind": "weight",
+      "matrix": 0,
+      "shape": [
+        2,
+        512,
+        128
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 6.657756040730409e+33,
+      "norm": null
+    },
+    {
+      "chunk": 698,
+      "kind": "weight",
+      "matrix": 1,
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 2.739751330734577e+33,
+      "norm": null
+    },
+    {
+      "chunk": 697,
+      "kind": "momentum",
+      "matrix": 0,
+      "shape": [
+        2,
+        512,
+        128
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 7.647804486706892e+31,
+      "norm": null
+    },
+    {
+      "chunk": 697,
+      "kind": "weight",
+      "matrix": 0,
+      "shape": [
+        2,
+        512,
+        128
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 7.165887717925702e+33,
+      "norm": null
+    },
+    {
+      "chunk": 697,
+      "kind": "momentum",
+      "matrix": 1,
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 3.147168780908913e+31,
+      "norm": null
+    },
+    {
+      "chunk": 697,
+      "kind": "weight",
+      "matrix": 1,
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 2.029781112516543e+33,
+      "norm": null
+    },
+    {
+      "chunk": 696,
+      "kind": "momentum",
+      "matrix": 0,
+      "shape": [
+        2,
+        512,
+        128
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 4.702625207805666e+31,
+      "norm": null
+    },
+    {
+      "chunk": 696,
+      "kind": "weight",
+      "matrix": 0,
+      "shape": [
+        2,
+        512,
+        128
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 6.416761920492587e+33,
+      "norm": null
+    },
+    {
+      "chunk": 696,
+      "kind": "momentum",
+      "matrix": 1,
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 1.3320470563245517e+31,
+      "norm": null
+    },
+    {
+      "chunk": 696,
+      "kind": "weight",
+      "matrix": 1,
+      "shape": [
+        2,
+        128,
+        512
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 3.1900284991638875e+33,
+      "norm": null
+    },
+    {
+      "chunk": 695,
+      "kind": "momentum",
+      "matrix": 0,
+      "shape": [
+        2,
+        512,
+        128
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 7.122969168504642e+31,
+      "norm": null
+    },
+    {
+      "chunk": 695,
+      "kind": "weight",
+      "matrix": 0,
+      "shape": [
+        2,
+        512,
+        128
+      ],
+      "nonfinite": 65536,
+      "maximum_finite_absolute": 7.253127828374222e+33,
+      "norm": null
+    }
+  ],
+  "anomaly": "Traceback (most recent call last):\n  File \"/workspace/checks/frozen_mac/gradient_replay.py\", line 213, in run_gradient_replay\n    anomaly_loss.backward()\n  File \"/usr/local/lib/python3.12/site-packages/torch/_tensor.py\", line 625, in backward\n    torch.autograd.backward(\n  File \"/usr/local/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 354, in backward\n    _engine_run_backward(\n  File \"/usr/local/lib/python3.12/site-packages/torch/autograd/graph.py\", line 841, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Function 'SubBackward0' returned nan values in its 1th output.\n",
+  "failed_update_applied": false,
+  "scaled_backward_attempts": [
+    {
+      "loss_scale": 1.52587890625e-05,
+      "finite": true,
+      "unscaled_global_norm": 2.6619122524327783e+40
+    }
+  ],
+  "scaled_direction_parity": {
+    "second_loss_scale": 7.62939453125e-06,
+    "direction_cosine": 0.999999999999989,
+    "direction_relative_l2": 0.0,
+    "unscaled_global_norm": 2.6619122524327783e+40
+  },
+  "trace_phi_unchanged": true,
+  "decoder_sha256": "3d7471509fd774a655f15380125471758da7328025c4a2fae4767a6d5351cd49",
+  "decoder_unchanged": true,
+  "decoder_trainable_parameters": 0
+}

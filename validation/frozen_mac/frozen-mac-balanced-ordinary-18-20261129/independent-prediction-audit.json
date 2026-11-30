@@ -1,0 +1,167 @@
+{
+  "ordinary": {
+    "0k": {
+      "correct": 18,
+      "n": 18
+    },
+    "2k": {
+      "correct": 16,
+      "n": 18
+    },
+    "4k": {
+      "correct": 12,
+      "n": 18
+    },
+    "16k": {
+      "correct": 14,
+      "n": 18
+    },
+    "64k": {
+      "correct": 9,
+      "n": 18
+    }
+  },
+  "presentations": 90,
+  "distinct_story_groups": 18,
+  "identical_ordered_groups_at_every_length": true,
+  "prior_exact_reproductions": 69,
+  "additional_presentations": 21,
+  "source_archives_match_launch": true,
+  "parameter_hashes_unchanged": true,
+  "failures": [
+    {
+      "id": "test/qa1/2k/82",
+      "expected": "hallway",
+      "generated": "garden"
+    },
+    {
+      "id": "test/qa1/2k/91",
+      "expected": "bedroom",
+      "generated": "bathroom"
+    },
+    {
+      "id": "test/qa1/4k/82",
+      "expected": "hallway",
+      "generated": "garden"
+    },
+    {
+      "id": "test/qa1/4k/84",
+      "expected": "bathroom",
+      "generated": "kitchen"
+    },
+    {
+      "id": "test/qa1/4k/90",
+      "expected": "office",
+      "generated": "I'm sorry, but I don't have any specific information about a person named John or anybodys whereabouts."
+    },
+    {
+      "id": "test/qa1/4k/91",
+      "expected": "bedroom",
+      "generated": "bathroom"
+    },
+    {
+      "id": "test/qa1/4k/92",
+      "expected": "hallway",
+      "generated": "garden"
+    },
+    {
+      "id": "test/qa1/4k/97",
+      "expected": "bedroom",
+      "generated": "kitchen"
+    },
+    {
+      "id": "test/qa1/16k/82",
+      "expected": "hallway",
+      "generated": "office"
+    },
+    {
+      "id": "test/qa1/16k/90",
+      "expected": "office",
+      "generated": "I'm sorry, but I don't know where John is. Can you tell me more about what you're looking for"
+    },
+    {
+      "id": "test/qa1/16k/91",
+      "expected": "bedroom",
+      "generated": "bathroom"
+    },
+    {
+      "id": "test/qa1/16k/96",
+      "expected": "garden",
+      "generated": "I'm sorry, but I'm not sure what you're asking about. Can you please provide more context or clarify your"
+    },
+    {
+      "id": "test/qa1/64k/84",
+      "expected": "bathroom",
+      "generated": "garden"
+    },
+    {
+      "id": "test/qa1/64k/85",
+      "expected": "bathroom",
+      "generated": "I'm sorry, but I can't assist with that."
+    },
+    {
+      "id": "test/qa1/64k/86",
+      "expected": "garden",
+      "generated": "hallway"
+    },
+    {
+      "id": "test/qa1/64k/90",
+      "expected": "office",
+      "generated": "I'm sorry, but I don't have any specific information about a person named John or any location where he might be"
+    },
+    {
+      "id": "test/qa1/64k/95",
+      "expected": "hallway",
+      "generated": "I'm sorry, but I don't have any information about a person named Sandra. Could you please provide more context or"
+    },
+    {
+      "id": "test/qa1/64k/96",
+      "expected": "garden",
+      "generated": "I'm sorry, but I don't have any information about a person named Sandra. Could you please provide more context or"
+    },
+    {
+      "id": "test/qa1/64k/97",
+      "expected": "bedroom",
+      "generated": "hallway"
+    },
+    {
+      "id": "test/qa1/64k/98",
+      "expected": "office",
+      "generated": "hallway"
+    },
+    {
+      "id": "test/qa1/64k/99",
+      "expected": "garden",
+      "generated": "I'm sorry, but I don't have any specific information about a person named Sandra or any whereabouts she might be."
+    }
+  ],
+  "actual_source_tokens": {
+    "0k": {
+      "min": 15,
+      "max": 68
+    },
+    "2k": {
+      "min": 1310,
+      "max": 1782
+    },
+    "4k": {
+      "min": 3300,
+      "max": 3689
+    },
+    "16k": {
+      "min": 14521,
+      "max": 15909
+    },
+    "64k": {
+      "min": 57409,
+      "max": 63467
+    }
+  },
+  "artifact_sha256": {
+    "result.json": "52c5419a60b0cb2cd8fbc1f8a9fc81d3b070be80376519c23bab4293ca7c6c9f",
+    "predictions.jsonl": "6b8a68b52e7f092a20815797b7d306d56c035698dff55ade955e886fb79c4359",
+    "protocol.json": "11a7c8bfec1b32910eca7964a4c0cfbc0da7552a12c4cff29146a9759961a6c8",
+    "provenance.json": "581e4ff153f71c03069212f326d5a3549d00826d299c7e5fa4f4a6c8f909904d",
+    "audit-results.py": "95ea320d9ff257d06c99de2c8efbc7e0acfceea65a1335af8ce7fcfd2e94f55f"
+  }
+}

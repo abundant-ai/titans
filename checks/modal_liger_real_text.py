@@ -37,7 +37,8 @@ def verify(source_json: str) -> dict[str, object]:
     from transformers import AutoTokenizer, LlamaForCausalLM
 
     from titans import TitansConfig, TitansModel
-    from titans.runtime.backbones import LLAMA_TOKENIZER, scratch_config
+    from titans.runtime.backbones import LLAMA_TOKENIZER
+    from titans.runtime.backbones import legacy_scratch_config as scratch_config
     from titans.training.pretraining import _block_loss, fp32_execution
 
     report: dict[str, object] = {

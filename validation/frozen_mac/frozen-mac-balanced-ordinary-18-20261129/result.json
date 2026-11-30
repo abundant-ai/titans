@@ -1,0 +1,146 @@
+{
+  "source": "frozen-mac-long-verified-27-20261129",
+  "checkpoint": "/runs/frozen-mac-long-verified-27-20261129/checkpoint",
+  "source_report_sha256": "e3f11ca616d96adf3d031844aa1cf5f352578c94b309daa511077bfd960f7d2a",
+  "prior_predictions_sha256": "ae782fe37a88bb077d3134e07737ec9d35988f27b78971ccb94f3760e2252374",
+  "source_adapter_sha256": "a4f33c5f8eca9a579766ad281eb27c7223026cbe96296ec02a3cd05b4109713b",
+  "connection": "PretrainedMACConnection",
+  "config": {
+    "memory_layers": [
+      27
+    ],
+    "attention_window": 512,
+    "persistent_tokens": 4,
+    "compile_kernels": false,
+    "prefill_chunk_size": 256,
+    "inference_backend": "torch",
+    "attention_backend": "sdpa",
+    "use_liger": true,
+    "cuda_graphs": false,
+    "mac_segment_length": 512,
+    "memory_dim": 128,
+    "memory_hidden_dim": 512,
+    "memory_depth": 2,
+    "chunk_size": 16,
+    "conv_kernel": 3,
+    "max_inner_learning_rate": 0.001,
+    "gate_bias": 0.0,
+    "memory_variant": "paper",
+    "initial_forget_half_life": 65536
+  },
+  "decoder_trainable_parameters": 0,
+  "decoder_sha256_before": "3d7471509fd774a655f15380125471758da7328025c4a2fae4767a6d5351cd49",
+  "decoder_sha256_after": "3d7471509fd774a655f15380125471758da7328025c4a2fae4767a6d5351cd49",
+  "phi_sha256_before": "af0a5ce77002de3693ab6c25433aa61c4e42436525de5ff819ee4f2ba154ec8a",
+  "phi_sha256_after": "af0a5ce77002de3693ab6c25433aa61c4e42436525de5ff819ee4f2ba154ec8a",
+  "persistent_unchanged": true,
+  "ordinary": {
+    "0k": {
+      "correct": 18,
+      "n": 18
+    },
+    "2k": {
+      "correct": 16,
+      "n": 18
+    },
+    "4k": {
+      "correct": 12,
+      "n": 18
+    },
+    "16k": {
+      "correct": 14,
+      "n": 18
+    },
+    "64k": {
+      "correct": 9,
+      "n": 18
+    }
+  },
+  "groups": [
+    "ba4a2e1d74e2f9ed221d62bb71302daff6671e9b458cd96479631600316a8a36",
+    "5a13e4f96838e891899da1778900a2de0bcd21a1b4b41d2561dc031a3db177c6",
+    "9b526383951853692d66e727912c4ba288e83f4fd5518aedc0ac4cbbcd40dd4d",
+    "9d9a5f81d3369d1b56acec7a57aca0bd6805812910979e05f2c48a1816e3ef3c",
+    "c850e3cd85ad59eaa9fa45bc5b33ab5fa3a4a762181dec83870a74e383b0ee99",
+    "0f4640aa361c4fdc9ba05ca6d57e5c51a3a7f69cb896c386374c016c032e75dc",
+    "66debd41fce2d603eb3bd48859dd2396aa1dfd746c8a2bb00b8b6f366d9ead02",
+    "547883fff4cf069c9894e2dd5fe0c384517656780633a59cf1b8a89fd794184a",
+    "758d7f5bd95274ca87f758f2845dbd0fd956763f2fedf795acc3a89105bbf33b",
+    "5fe48e27aa6a2b570f526c54d4ff1f3509b5ea2aa301f47f25900256501b509f",
+    "2efb2d9a8586dca8ac0afe307b40017c5a15a46ab8efa8c02151103d3260ad38",
+    "d8ce8ca380eab29f7635590d5d9507a9d67242716434a640f8974a6ae1a9701e",
+    "2083349c6de74f4a5be098aab2f5a3e3a23940b094046950894ed061ad8d540b",
+    "297fb1196321f9ed3156dc20fff73b2f31a09288a5a577b29480950bb3c16350",
+    "f5beeba2ab131a215bb5da25b305e33df096634cdb3fb13c3f8d2d76fd155b48",
+    "b739dac1e5691daac1ca4f360ecea0079e6d6d97047c35409c5970eb189b5209",
+    "aaf0c7806e6821098b2d8ab7508f81668d084ab86d1716fbd01b6fe733c273b0",
+    "6d0f9dbf694081be40dd12c2e57f9346dc97a70735211f4c5e0db2c8bd0061f3"
+  ],
+  "manifest": {
+    "source_indices": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+    ],
+    "distinct_story_groups": 18,
+    "prepared_presentations": 90,
+    "overlap_with_excluded_groups": 0,
+    "evaluation_counts": {
+      "0k": 18,
+      "2k": 18,
+      "4k": 18,
+      "16k": 18,
+      "64k": 18
+    },
+    "selection": "First 18 eligible distinct groups at indices >= 80",
+    "reservation_status": "Allocation expanded after the prior 69-presentation evaluation at user request. Fixed checkpoint, no retraining.",
+    "prior_history_limit": "Excluded known train/development and previous reservation; remote history not exhaustively audited.",
+    "source_revision": "ee0d588794c7ac098062ee0d247c733d62e94fe2",
+    "tokenizer_sha256": "6206478bc2264ac9f0739015afba6ac04b4c2f87873be929647cb5446f5c6c28",
+    "input_sha256": {
+      "validation/frozen_mac/reserved-60-79/cases.pt": "9ae8bef08f45cfefd4eedd80319b63e9028a0a33610c6fdec11262d78aff6ced",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/train-qa1-expanded.pt": "b5139231bfd2e45ff649b5d3ce9d9416dc95c02c428f256e30033e07ee047514",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/development-qa1-expanded.pt": "d7bec46983a331a944e5130577e440b372269cf9b2a2200337a04f41b823a4a6",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/train-qa1-far.pt": "96310ab44b6a037bafceb0e4958659d6cab5823eb35016841b1ea1c52d468e7e",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/development-qa1-far.pt": "d363d293603059a0048c22eaf64b20a474f8c7b7220c46c2d46407e6041ba735",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-0k.json": "1101607845951d2b2a0e0f01ddc0fe2a3096ea8436f6bc7d7879dc5730993cd3",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-2k.json": "18cadfd7e93eeda8173290e0fd4eb5728103bce32bad77d34c1f8851795bbf26",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-4k.json": "95dc878018194d3ff9f3d576f36768d302a48e1e7e012bdc13c163bc31ee3a30",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-16k.json": "2687478021246215c84060fa7d1f2be0b7058a09d774c169d9d75a56fd6994c0",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-64k.json": "440ba503fce72b2f5773c7defd94b0b9da7bff7cd3c40dc39841b4875502119d",
+      "/Users/eric/Desktop/titans/checks/frozen_mac/reserve_next.py": "005c1a8dee4e2b00bf04b15add65cf57cdd1b923aa5d0caef540224ee1396f30"
+    },
+    "output_sha256": "b5e20542f88bba036d1fb8f122eeca04d16da33467a8d59592b610685eac1584",
+    "parent_manifest": "/Users/eric/Desktop/titans/validation/frozen_mac/reserved-next-20261129/manifest.json",
+    "parent_manifest_sha256": "18c9ad9a14f8c88db4a091b120234d7fe7ffe84f24bf6dacd059437f498f5135",
+    "allocation_change": "Evaluate all 18 prepared stories at every length; preserve original case bytes and order.",
+    "recorded_at": "2026-11-29T11:27:30.376562+00:00"
+  },
+  "previous_answers_reproduced": 69,
+  "previous_answers_total": 69,
+  "presentations": 90,
+  "distinct_story_groups": 18,
+  "memory_policy": "temporary",
+  "extra_prequestion_reset": false,
+  "max_new_tokens": 24,
+  "seed": 0,
+  "outer_training_updates": 0,
+  "seconds": 361.60445858599996,
+  "gpu_count": 1,
+  "gpu_name": "NVIDIA H100 80GB HBM3"
+}

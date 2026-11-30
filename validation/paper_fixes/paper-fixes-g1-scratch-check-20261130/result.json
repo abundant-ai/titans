@@ -1,0 +1,57 @@
+{
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.9.1+cu128",
+  "liger": "0.6.4",
+  "optimizer_steps": 0,
+  "dtype": "float32",
+  "tf32": false,
+  "forwarded_tokens": 4096,
+  "parameter_counts": {
+    "decoder": 679552512,
+    "input_embeddings": 233373696,
+    "output_head": 233373696,
+    "neural_memory": 78833736,
+    "connections": 0,
+    "persistent_memory": 6144,
+    "total": 1225139784
+  },
+  "supervised_tokens": 9,
+  "input_sha256": "d7dea5e5f90c13ad6929d4aa890dd02659c3105358e3d839983d3babdf2c0c96",
+  "runs": [
+    {
+      "mode": "native",
+      "loss": 12.225088119506836,
+      "gradient_norm": 3.601748539649032e+20,
+      "forward_seconds": 29.77545353,
+      "forward_backward_seconds": 59.712669516,
+      "tokens_per_second": 68.59515799913245,
+      "peak_vram_bytes": 36828003840,
+      "timing_includes_compile": false,
+      "raw_parity": {},
+      "clipped_parity": {}
+    },
+    {
+      "mode": "liger",
+      "loss": 12.226103782653809,
+      "gradient_norm": 2.77582248809967e+24,
+      "forward_seconds": 24.226414268,
+      "forward_backward_seconds": 55.42865525600001,
+      "tokens_per_second": 73.89679545863812,
+      "peak_vram_bytes": 36912002048,
+      "timing_includes_compile": false,
+      "raw_parity": {
+        "relative_l2": 7706.862638463061,
+        "cosine": 0.012588329190470069
+      },
+      "clipped_parity": {
+        "relative_l2": 1.4052840786701408,
+        "cosine": 0.012588329197813332
+      },
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "job": "scratch-check",
+  "name": "paper-fixes-g1-scratch-check-20261130",
+  "job_seconds": 136.02637937799997
+}

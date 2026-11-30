@@ -1,0 +1,78 @@
+[
+  {
+    "step": 450,
+    "mean_loss": 0.8873271150796702,
+    "gradient_norm": 3491.502187542428,
+    "peak_gpu_memory_gib": 16.32724380493164,
+    "answer_loss": 0.874703671740876,
+    "address_loss": 0.05049379299761671,
+    "address_accuracy": 1.0,
+    "address_ce_loss": 0.0019360698693851714,
+    "positive_cosine": 0.9878605689966318,
+    "highest_other_cosine": 0.23250124583754575,
+    "expanded_stage": 2.0,
+    "expanded_source_tokens": 25886.151515151516
+  },
+  {
+    "step": 500,
+    "mean_loss": 0.39972110187634824,
+    "gradient_norm": 15.900402072776842,
+    "peak_gpu_memory_gib": 16.609480381011963,
+    "answer_loss": 0.3838614007155411,
+    "address_loss": 0.06343881622888148,
+    "address_accuracy": 1.0,
+    "address_ce_loss": 0.002881063122094929,
+    "positive_cosine": 0.9848605619370937,
+    "highest_other_cosine": 0.22723802451975644,
+    "expanded_stage": 2.0,
+    "expanded_source_tokens": 25465.0
+  },
+  {
+    "step": 550,
+    "mean_loss": 0.17511700378265233,
+    "gradient_norm": 26.41060155587411,
+    "peak_gpu_memory_gib": 16.734834671020508,
+    "answer_loss": 0.16134671379579232,
+    "address_loss": 0.055081157125532625,
+    "address_accuracy": 1.0,
+    "address_ce_loss": 0.002255069875754998,
+    "positive_cosine": 0.9867934781312943,
+    "highest_other_cosine": 0.24017056036740542,
+    "expanded_stage": 2.0,
+    "expanded_source_tokens": 25754.12
+  },
+  {
+    "step": 600,
+    "mean_loss": 0.13566626616753638,
+    "gradient_norm": 5.3069238550588125,
+    "peak_gpu_memory_gib": 16.734834671020508,
+    "answer_loss": 0.12265531624550931,
+    "address_loss": 0.052043802104890347,
+    "address_accuracy": 1.0,
+    "address_ce_loss": 0.002614728029438993,
+    "positive_cosine": 0.9876427315175533,
+    "highest_other_cosine": 0.2380997299402952,
+    "expanded_stage": 2.0,
+    "expanded_source_tokens": 25216.3
+  },
+  {
+    "step": 600,
+    "development": {
+      "correct": 60,
+      "strict_correct": 60,
+      "n": 60,
+      "reset_memory": false
+    }
+  },
+  {
+    "step": 600,
+    "development_addresses": {
+      "address_loss": 0.0007650883743297998,
+      "address_accuracy": 1.0,
+      "positive_cosine": 0.9985587585855413,
+      "highest_other_cosine": 0.21414258213782753,
+      "n": 54,
+      "uniform_accuracy": 0.33641975308641975
+    }
+  }
+]

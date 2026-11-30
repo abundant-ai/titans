@@ -1,0 +1,33 @@
+{
+  "protocol_matches_launch": true,
+  "modules": [
+    {
+      "source": "/Users/eric/Desktop/titans/checks/frozen_mac/alignment.py",
+      "archive_matches_launch": true
+    },
+    {
+      "source": "/Users/eric/Desktop/titans/checks/frozen_mac/robustness.py",
+      "archive_matches_launch": true
+    },
+    {
+      "source": "/Users/eric/Desktop/titans/checks/frozen_mac/write_trace.py",
+      "archive_matches_launch": true
+    },
+    {
+      "source": "/Users/eric/Desktop/titans/checks/frozen_mac/checkpoint.py",
+      "archive_matches_launch": true
+    },
+    {
+      "source": "/Users/eric/Desktop/titans/checks/run_frozen_mac_sandbox.py",
+      "archive_matches_launch": true
+    },
+    {
+      "source": "/Users/eric/Desktop/titans/checks/frozen_mac/sandbox_worker.py",
+      "archive_matches_launch": true
+    },
+    {
+      "source": "/Users/eric/Desktop/titans/checks/frozen_mac/verification.py",
+      "archive_matches_launch": true
+    }
+  ]
+}

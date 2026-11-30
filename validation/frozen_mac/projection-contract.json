@@ -1,0 +1,73 @@
+{
+  "claim_id": "FROZEN_MAC_PROJECTION_001",
+  "mathematics": {
+    "assertion_tested": "Fresh CPU projection reproduces recorded GPU key cosines within 2e-6 and query/key-only bias removal leaves value projections bitwise unchanged. Key-cosine changes are reported for these fixed inputs.",
+    "coefficient_domain": "IEEE FP32 projections with FP64 cosine reduction",
+    "conventions": "Original Qwen attention outputs; freshly seeded phi; original causal convolution and SiLU; only Q/K bias rows zeroed.",
+    "inputs": [
+      "Twelve development documents at layers 7,14,21,27 from a frozen-Qwen diagnostic"
+    ],
+    "bounds": {
+      "cases": 48,
+      "layers": [
+        7,
+        14,
+        21,
+        27
+      ],
+      "memory_width": 128,
+      "hidden_width": 1536,
+      "replay_absolute_tolerance": 2e-06
+    },
+    "non_claims": [
+      "No QA improvement established",
+      "No trained-parameter intervention",
+      "No universal key-collapse statement"
+    ]
+  },
+  "execution_artifacts": [
+    "titans/__init__.py",
+    "titans/core/__init__.py",
+    "titans/core/protocols.py",
+    "titans/core/types.py",
+    "titans/data/__init__.py",
+    "titans/data/chat.py",
+    "titans/data/posttraining.py",
+    "titans/methods/__init__.py",
+    "titans/methods/titans.py",
+    "titans/optim/__init__.py",
+    "titans/optim/gpu_ops.py",
+    "titans/optim/kernels.py",
+    "titans/runtime/__init__.py",
+    "titans/runtime/backbones.py",
+    "titans/runtime/connections.py",
+    "titans/runtime/model.py",
+    "titans/runtime/state.py",
+    "titans/training/__init__.py",
+    "titans/training/learning.py",
+    "titans/training/posttraining.py",
+    "titans/training/precision.py",
+    "titans/training/pretraining.py",
+    "titans/training/trainer.py",
+    "checks/frozen_mac/projection_bias.py",
+    "checks/frozen_mac/diagnosis.py",
+    "checks/frozen_mac/episodes.py",
+    "validation/frozen_mac/frozen-mac-interface-20261129/fresh-four-layer-traces.pt",
+    "validation/frozen_mac/frozen-mac-interface-20261129/result.json"
+  ],
+  "software": [
+    {
+      "name": "python",
+      "version": "3.13.18"
+    },
+    {
+      "name": "torch",
+      "version": "2.9.1"
+    }
+  ],
+  "randomness": {
+    "used": true,
+    "generator": "torch.manual_seed(28112026+layer)",
+    "seed": 28112026
+  }
+}

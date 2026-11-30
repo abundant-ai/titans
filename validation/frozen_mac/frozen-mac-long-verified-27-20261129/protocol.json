@@ -1,0 +1,84 @@
+{
+  "source": "frozen-mac-long-resumed-27-20261129",
+  "candidate": "Fixed global optimizer update 600; source adapter SHA a4f33c5f8eca9a579766ad281eb27c7223026cbe96296ec02a3cd05b4109713b.",
+  "launch_condition": "The prior one-H100 development evaluation has completed, with its results reviewed before opening the reservation.",
+  "reload_checks": [
+    "Complete Qwen and phi tensor hashes",
+    "MAC connection class, configuration and persistent prefix",
+    "All 60 saved short development answer strings",
+    "Public/private decoding and ingestion parity on 12 fixed development cases"
+  ],
+  "causal_controls": [
+    "72 association cases: stored, empty, context-initial, gate-initial, both-initial, genuinely swapped matrices",
+    "60 existing official 2K development sources: stored, empty and genuinely swapped matrices; record actual swap count"
+  ],
+  "reservation": "reserved-next-20261129",
+  "reserved_counts": {
+    "0k": 18,
+    "2k": 18,
+    "4k": 18,
+    "16k": 10,
+    "64k": 5
+  },
+  "reserved_total_presentations": 69,
+  "reserved_distinct_story_groups": 18,
+  "reserved_modes": [
+    "ordinary read_only",
+    "ordinary temporary (default memory policy)",
+    "matrices_only read_only",
+    "matrices_only temporary",
+    "empty",
+    "source_writes_disabled"
+  ],
+  "generation_limit": 24,
+  "reserved_selection": "Use the previously fixed manifest allocation exactly once for this candidate. No training or checkpoint selection in this worker.",
+  "gpus": 1,
+  "development_review_before_launch": {
+    "report_sha256": "e5e09192857024f02f4127dd2b8def99c67e173e74ab2449896d2236cbce8f39",
+    "canonical_memory_only": {
+      "short": {
+        "correct": 60,
+        "n": 60
+      },
+      "far": {
+        "correct": 29,
+        "n": 30
+      },
+      "interleaved": {
+        "correct": 54,
+        "n": 60
+      },
+      "scaled8": {
+        "correct": 17,
+        "n": 20
+      },
+      "scaled32": {
+        "correct": 5,
+        "n": 5
+      }
+    },
+    "canonical_default_ordinary": {
+      "short": {
+        "correct": 57,
+        "n": 60
+      },
+      "far": {
+        "correct": 29,
+        "n": 30
+      },
+      "interleaved": {
+        "correct": 46,
+        "n": 60
+      },
+      "scaled8": {
+        "correct": 16,
+        "n": 20
+      },
+      "scaled32": {
+        "correct": 4,
+        "n": 5
+      }
+    },
+    "decision": "Proceed with the fixed final checkpoint: long-memory recall improves while short recall is preserved. Report the 2K interleaved regression and ordinary-inference gap explicitly."
+  }
+}

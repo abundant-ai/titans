@@ -1,0 +1,289 @@
+{
+  "interleaved": {
+    "n": 60,
+    "early_correct": 55,
+    "final_correct": 54,
+    "lost_after_fact": 1,
+    "gained_after_fact": 0,
+    "by_final_correctness": {
+      "True": {
+        "n": 54,
+        "median_value_fit": {
+          "query_key_cosine": 0.9980956614017487,
+          "key_mse_before_write": 0.9579397439956665,
+          "key_mse_after_write": 0.8988936543464661,
+          "key_mse_at_question": 0.8571460545063019,
+          "query_mse_at_question": 0.8657947480678558,
+          "query_key_read_mse": 0.0025627160212025046,
+          "target_norm": 7.736998796463013,
+          "key_mean_mse_floor": 0.02726840414106846,
+          "query_mean_mse_floor": 0.027488884516060352,
+          "key_mean_constraint_error": 9.546056389808655e-09,
+          "query_mean_constraint_error": 7.450580596923828e-09
+        }
+      },
+      "False": {
+        "n": 6,
+        "median_value_fit": {
+          "query_key_cosine": 0.996128112077713,
+          "key_mse_before_write": 0.7487570941448212,
+          "key_mse_after_write": 0.7544935643672943,
+          "key_mse_at_question": 0.7297822833061218,
+          "query_mse_at_question": 0.8242128789424896,
+          "query_key_read_mse": 0.0042236169101670384,
+          "target_norm": 8.36398696899414,
+          "key_mean_mse_floor": 0.042907437309622765,
+          "query_mean_mse_floor": 0.03970313165336847,
+          "key_mean_constraint_error": 1.548323780298233e-08,
+          "query_mean_constraint_error": 9.080395102500916e-09
+        }
+      }
+    },
+    "remaining_errors": [
+      {
+        "id": "train/qa1/interleaved2k/311",
+        "target": "garden",
+        "generated": "bathroom",
+        "early_generated": "bathroom",
+        "value_fit": {
+          "query_key_cosine": 0.7466551065444946,
+          "key_mse_before_write": 0.5838577151298523,
+          "key_mse_after_write": 0.6096926927566528,
+          "key_mse_at_question": 0.6196709871292114,
+          "query_mse_at_question": 1.0085411071777344,
+          "query_key_read_mse": 0.44394105672836304,
+          "target_norm": 7.9676408767700195,
+          "key_mean_mse_floor": 0.03614499047398567,
+          "query_mean_mse_floor": 0.029965361580252647,
+          "key_mean_constraint_error": 1.4901161193847656e-08,
+          "query_mean_constraint_error": 1.5832483768463135e-08
+        }
+      },
+      {
+        "id": "train/qa1/interleaved2k/1224",
+        "target": "garden",
+        "generated": "kitchen",
+        "early_generated": "kitchen",
+        "value_fit": {
+          "query_key_cosine": 0.9935863018035889,
+          "key_mse_before_write": 0.8458669185638428,
+          "key_mse_after_write": 0.9127864837646484,
+          "key_mse_at_question": 0.8797551989555359,
+          "query_mse_at_question": 0.9115800261497498,
+          "query_key_read_mse": 0.009573785588145256,
+          "target_norm": 9.620719909667969,
+          "key_mean_mse_floor": 0.06864449381828308,
+          "query_mean_mse_floor": 0.0689440667629242,
+          "key_mean_constraint_error": 6.28642737865448e-09,
+          "query_mean_constraint_error": 3.259629011154175e-09
+        }
+      },
+      {
+        "id": "train/qa1/interleaved2k/3644",
+        "target": "office",
+        "generated": "bedroom",
+        "early_generated": "bedroom",
+        "value_fit": {
+          "query_key_cosine": 0.9975516200065613,
+          "key_mse_before_write": 1.0899666547775269,
+          "key_mse_after_write": 0.9106225967407227,
+          "key_mse_at_question": 0.906248152256012,
+          "query_mse_at_question": 0.9253861904144287,
+          "query_key_read_mse": 0.002705118851736188,
+          "target_norm": 8.424072265625,
+          "key_mean_mse_floor": 0.017522552981972694,
+          "query_mean_mse_floor": 0.017218144610524178,
+          "key_mean_constraint_error": 2.514570951461792e-08,
+          "query_mean_constraint_error": 7.450580596923828e-09
+        }
+      },
+      {
+        "id": "train/qa1/interleaved2k/131",
+        "target": "bedroom",
+        "generated": "kitchen",
+        "early_generated": "bedroom",
+        "value_fit": {
+          "query_key_cosine": 0.9987890720367432,
+          "key_mse_before_write": 0.7549427151679993,
+          "key_mse_after_write": 0.7428957223892212,
+          "key_mse_at_question": 0.7265994548797607,
+          "query_mse_at_question": 0.7295496463775635,
+          "query_key_read_mse": 0.0012487891362980008,
+          "target_norm": 7.2606611251831055,
+          "key_mean_mse_floor": 0.020062878727912903,
+          "query_mean_mse_floor": 0.020087674260139465,
+          "key_mean_constraint_error": 1.862645149230957e-09,
+          "query_mean_constraint_error": 3.725290298461914e-09
+        }
+      },
+      {
+        "id": "train/qa1/interleaved2k/3061",
+        "target": "kitchen",
+        "generated": "hallway",
+        "early_generated": "hallway",
+        "value_fit": {
+          "query_key_cosine": 0.9947046041488647,
+          "key_mse_before_write": 0.6899642944335938,
+          "key_mse_after_write": 0.7171405553817749,
+          "key_mse_at_question": 0.7329651117324829,
+          "query_mse_at_question": 0.7368457317352295,
+          "query_key_read_mse": 0.005742114968597889,
+          "target_norm": 10.871434211730957,
+          "key_mean_mse_floor": 0.11331076174974442,
+          "query_mean_mse_floor": 0.11515885591506958,
+          "key_mean_constraint_error": 1.6065314412117004e-08,
+          "query_mean_constraint_error": 1.0710209608078003e-08
+        }
+      },
+      {
+        "id": "train/qa1/interleaved2k/2859",
+        "target": "kitchen",
+        "generated": "hallway",
+        "early_generated": "hallway",
+        "value_fit": {
+          "query_key_cosine": 0.9978102445602417,
+          "key_mse_before_write": 0.7425714731216431,
+          "key_mse_after_write": 0.7660914063453674,
+          "key_mse_at_question": 0.7032765746116638,
+          "query_mse_at_question": 0.7051082253456116,
+          "query_key_read_mse": 0.00241126399487257,
+          "target_norm": 8.303901672363281,
+          "key_mean_mse_floor": 0.04966988414525986,
+          "query_mean_mse_floor": 0.0494409017264843,
+          "key_mean_constraint_error": 2.7939677238464355e-08,
+          "query_mean_constraint_error": 1.1641532182693481e-08
+        }
+      }
+    ]
+  },
+  "scaled8": {
+    "n": 20,
+    "early_correct": 16,
+    "final_correct": 17,
+    "lost_after_fact": 0,
+    "gained_after_fact": 1,
+    "by_final_correctness": {
+      "True": {
+        "n": 17,
+        "median_value_fit": {
+          "query_key_cosine": 0.9984599351882935,
+          "key_mse_before_write": 0.919688880443573,
+          "key_mse_after_write": 0.7939578294754028,
+          "key_mse_at_question": 0.8025966286659241,
+          "query_mse_at_question": 0.8200684785842896,
+          "query_key_read_mse": 0.002248428761959076,
+          "target_norm": 6.747933864593506,
+          "key_mean_mse_floor": 0.010799415409564972,
+          "query_mean_mse_floor": 0.011040269397199154,
+          "key_mean_constraint_error": 7.450580596923828e-09,
+          "query_mean_constraint_error": 1.0244548320770264e-08
+        }
+      },
+      "False": {
+        "n": 3,
+        "median_value_fit": {
+          "query_key_cosine": 0.9979098439216614,
+          "key_mse_before_write": 0.8482086062431335,
+          "key_mse_after_write": 0.6908107995986938,
+          "key_mse_at_question": 0.7570223212242126,
+          "query_mse_at_question": 0.7564286589622498,
+          "query_key_read_mse": 0.0030285920947790146,
+          "target_norm": 7.804530620574951,
+          "key_mean_mse_floor": 0.029913857579231262,
+          "query_mean_mse_floor": 0.029117334634065628,
+          "key_mean_constraint_error": 4.6566128730773926e-09,
+          "query_mean_constraint_error": 3.725290298461914e-09
+        }
+      }
+    },
+    "remaining_errors": [
+      {
+        "id": "train/qa1/scaled8/1224",
+        "target": "garden",
+        "generated": "kitchen",
+        "early_generated": "kitchen",
+        "value_fit": {
+          "query_key_cosine": 0.9825580716133118,
+          "key_mse_before_write": 0.8482086062431335,
+          "key_mse_after_write": 0.9968366622924805,
+          "key_mse_at_question": 0.9501643180847168,
+          "query_mse_at_question": 1.0340436697006226,
+          "query_key_read_mse": 0.04405555501580238,
+          "target_norm": 9.922955513000488,
+          "key_mean_mse_floor": 0.0768742710351944,
+          "query_mean_mse_floor": 0.07748273760080338,
+          "key_mean_constraint_error": 2.444721758365631e-08,
+          "query_mean_constraint_error": 1.0710209608078003e-08
+        }
+      },
+      {
+        "id": "train/qa1/scaled8/3830",
+        "target": "office",
+        "generated": "garden",
+        "early_generated": "garden",
+        "value_fit": {
+          "query_key_cosine": 0.9979098439216614,
+          "key_mse_before_write": 0.5574469566345215,
+          "key_mse_after_write": 0.4807140827178955,
+          "key_mse_at_question": 0.4807140827178955,
+          "query_mse_at_question": 0.4797021746635437,
+          "query_key_read_mse": 0.0030285920947790146,
+          "target_norm": 7.804530620574951,
+          "key_mean_mse_floor": 0.029913857579231262,
+          "query_mean_mse_floor": 0.029117334634065628,
+          "key_mean_constraint_error": 4.6566128730773926e-09,
+          "query_mean_constraint_error": 3.259629011154175e-09
+        }
+      },
+      {
+        "id": "train/qa1/scaled8/3644",
+        "target": "office",
+        "generated": "bedroom",
+        "early_generated": "bedroom",
+        "value_fit": {
+          "query_key_cosine": 0.9990441799163818,
+          "key_mse_before_write": 0.8542145490646362,
+          "key_mse_after_write": 0.6908107995986938,
+          "key_mse_at_question": 0.7570223212242126,
+          "query_mse_at_question": 0.7564286589622498,
+          "query_key_read_mse": 0.0011438623769208789,
+          "target_norm": 6.788229942321777,
+          "key_mean_mse_floor": 0.007007095962762833,
+          "query_mean_mse_floor": 0.006943351123481989,
+          "key_mean_constraint_error": 0.0,
+          "query_mean_constraint_error": 3.725290298461914e-09
+        }
+      }
+    ]
+  },
+  "scaled32": {
+    "n": 5,
+    "early_correct": 4,
+    "final_correct": 5,
+    "lost_after_fact": 0,
+    "gained_after_fact": 1,
+    "by_final_correctness": {
+      "True": {
+        "n": 5,
+        "median_value_fit": {
+          "query_key_cosine": 0.9978976249694824,
+          "key_mse_before_write": 0.7331289052963257,
+          "key_mse_after_write": 0.8092295527458191,
+          "key_mse_at_question": 0.7957949638366699,
+          "query_mse_at_question": 0.955533504486084,
+          "query_key_read_mse": 0.009375389665365219,
+          "target_norm": 6.892883777618408,
+          "key_mean_mse_floor": 0.021681547164916992,
+          "query_mean_mse_floor": 0.021091284230351448,
+          "key_mean_constraint_error": 1.1175870895385742e-08,
+          "query_mean_constraint_error": 1.6763806343078613e-08
+        }
+      },
+      "False": {
+        "n": 0,
+        "median_value_fit": {}
+      }
+    },
+    "remaining_errors": []
+  }
+}

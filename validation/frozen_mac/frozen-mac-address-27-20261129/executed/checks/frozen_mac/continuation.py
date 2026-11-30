@@ -1,0 +1,209 @@
+"""Continue frozen-Qwen MAC learning with ordinary or paired-person supervision."""
+
+import hashlib
+import json
+import random
+import time
+from collections.abc import Callable, Sequence
+from pathlib import Path
+
+import torch
+
+from checks.frozen_mac.alignment import FactAddress, aligned_loss, evaluate_addresses
+from checks.frozen_mac.person_questions import PersonGroup, TrainingCase
+from checks.frozen_mac.retention import evaluate_retention
+from checks.frozen_mac.study import StudyConfig, make_model, tensor_digest
+from titans.training.precision import clip_gradients
+from titans.training.pretraining import fp32_execution
+
+
+def sample_training_rows(rows: Sequence[TrainingCase], groups: Sequence[PersonGroup] | None,
+                         rng: random.Random) -> list[TrainingCase]:
+    """Draw four ordinary questions or two pairs with different person-location answers.
+
+    Args:
+        rows: Original prepared training examples, used when groups is absent.
+        groups: Verified training-only sources containing all known-person questions.
+        rng: Owned sampler whose state is saved alongside optimizer checkpoints.
+
+    Returns:
+        Four examples. Each paired group contributes two questions about the same
+        unchanged source with different targets. An invalid single-answer group
+        raises before any model update instead of silently weakening the objective.
+    """
+    if groups is None:
+        return [rows[rng.randrange(len(rows))] for _ in range(4)]
+    selected = []
+    for _ in range(2):
+        queries = groups[rng.randrange(len(groups))]['queries']
+        pairs = [(left, right) for index, left in enumerate(queries)
+                 for right in queries[index+1:] if left['target'] != right['target']]
+        if not pairs:
+            raise ValueError('Paired supervision requires two distinct final locations')
+        selected.extend(pairs[rng.randrange(len(pairs))])
+    return selected
+
+
+def run_continuation(name: str, source: str, steps: int, learning_rate: float,
+                     seed: int, paired_questions: bool,
+                     checkpoint_callback: Callable[[], None] | None = None,
+                     alignment_weight: float = 0.) -> dict[str, object]:
+    """Restore a phi-only MAC adapter, train a fixed budget, then test selection and retention.
+
+    Original metadata reconstructs Qwen and its MAC placement. All phi tensors
+    are restored while Qwen and the persistent prefix stay frozen. AdamW restarts
+    because the first placement study saved adapters only. The fixed sampling seed
+    supplies four questions per step; paired mode draws two sources and asks two
+    people with different locations in each. Development is measured every 200
+    steps, without selecting or stopping on its score. The fixed final checkpoint
+    receives empty-memory, association and matrix-only retention controls.
+
+    Args:
+        name: New directory under /runs for predictions, reports and phi checkpoints.
+        source: Existing /runs-relative condition directory with adapter and report.
+        steps: Additional optimizer updates, fixed before execution.
+        learning_rate: AdamW learning rate applied only to trainable phi.
+        seed: New record-sampling seed, independent of model reconstruction.
+        paired_questions: Select same-source questions with different correct rooms.
+        checkpoint_callback: Optional durable commit after intermediate and final saves.
+            Sandbox mounts commit in the background and when their process exits.
+        alignment_weight: Optional training-only contrastive query/key objective,
+            using same-source person identities. Forward MAC and inference are unchanged.
+
+    Returns:
+        Original and final decoder hashes, sampling configuration, complete losses
+        and final retrieval controls. Optimizer/RNG state is saved for later reuse.
+    """
+    from titans_task.babilong_transfer import FILLER
+    from titans_task.memory_association_cases import association_cases
+    from titans_task.memory_batched_training import prepared_loss
+    from titans_task.memory_dependency_training import memory_score
+
+    if alignment_weight < 0 or (alignment_weight > 0 and not paired_questions):
+        raise ValueError('Addressing supervision requires a nonnegative weight and paired questions')
+    root = Path('/runs')/name
+    root.mkdir()
+    source_root = Path('/runs')/source
+    previous = json.loads((source_root/'result.json').read_text())
+    if (previous['connection'] != 'PretrainedMACConnection' or not previous['decoder_unchanged']
+            or previous['decoder_trainable_parameters'] != 0):
+        raise ValueError('Source must be a verified frozen-Qwen MAC condition')
+    model = make_model(tuple(previous['layers']), StudyConfig(**previous['settings']))
+    adapter = torch.load(source_root/'adapter.pt', weights_only=True)
+    if any(key.startswith('backbone.') for key in adapter):
+        raise ValueError('Phi adapter contains decoder tensors')
+    missing, unexpected = model.load_state_dict(adapter, strict=False)
+    if unexpected or any(not key.startswith('backbone.') for key in missing):
+        raise ValueError('Adapter did not restore all phi tensors')
+    before = tensor_digest(model.backbone)
+    if before != previous['decoder_sha256_before']:
+        raise ValueError('Pretrained decoder differs from the source condition')
+    parameters = tuple(parameter for parameter in model.shared_parameters() if parameter.requires_grad)
+    backbone_ids = {id(parameter) for parameter in model.backbone.parameters()}
+    if any(id(parameter) in backbone_ids for parameter in parameters):
+        raise AssertionError('Decoder parameter entered the phi optimizer')
+    optimizer = torch.optim.AdamW(parameters, lr=learning_rate)
+    rng = random.Random(seed)
+    train = torch.load('/data/train-qa1-expanded.pt', weights_only=True)
+    pair_path = Path('/data/train-qa1-person-groups.pt')
+    groups = torch.load(pair_path, weights_only=True) if paired_questions else None
+    dev = torch.load('/data/development-qa1-expanded.pt', weights_only=True)
+    history = []
+    recent = []
+    recent_address = []
+    address_cache: dict[str, FactAddress] = {}
+    started = time.monotonic()
+    with fp32_execution(model.backbone.device):
+        model.eval()
+        initial = memory_score(model, dev, root/'initial.jsonl')
+        print('reloaded', source, initial, flush=True)
+        initial_address = evaluate_addresses(model, dev, address_cache) if alignment_weight else None
+        if initial_address is not None:
+            print('initial addresses', initial_address, flush=True)
+        for step in range(1, steps+1):
+            model.train()
+            optimizer.zero_grad(set_to_none=True)
+            selected = sample_training_rows(train, groups, rng)
+            if alignment_weight:
+                loss, address_metrics = aligned_loss(model, selected, address_cache, alignment_weight)
+                recent_address.append(address_metrics)
+            else:
+                loss = prepared_loss(model, selected)
+            if not torch.isfinite(loss):
+                raise FloatingPointError('Nonfinite continuation loss')
+            loss.backward()
+            if any(parameter.grad is not None for parameter in model.backbone.parameters()):
+                raise AssertionError('Frozen decoder received gradients')
+            norm = clip_gradients(parameters, 1.)
+            optimizer.step()
+            recent.append(float(loss.detach()))
+            if step % 50 == 0:
+                item = {'step': step, 'mean_loss': sum(recent)/len(recent), 'gradient_norm': norm}
+                if recent_address:
+                    item.update({key: sum(row[key] for row in recent_address)/len(recent_address)
+                                 for key in recent_address[0]})
+                    recent_address.clear()
+                history.append(item)
+                print(item, flush=True)
+                recent.clear()
+            if step % 200 == 0:
+                model.eval()
+                score = memory_score(model, dev, root/f'dev-{step}.jsonl')
+                history.append({'step': step, 'development': score})
+                print('development', step, score, flush=True)
+                if alignment_weight:
+                    addresses = evaluate_addresses(model, dev, address_cache)
+                    history.append({'step': step, 'development_addresses': addresses})
+                    print('development addresses', step, addresses, flush=True)
+                saved = {key: value.detach().cpu() for key, value in model.state_dict().items()
+                         if not key.startswith('backbone.')}
+                torch.save({'adapter': saved, 'optimizer': optimizer.state_dict(),
+                            'rng_state': rng.getstate(), 'step': step}, root/'latest-training.pt')
+                (root/'progress.json').write_text(json.dumps(history, indent=2)+'\n')
+                if checkpoint_callback is not None:
+                    checkpoint_callback()
+        model.eval()
+        final_address = evaluate_addresses(model, dev, address_cache) if alignment_weight else None
+        final = memory_score(model, dev, root/'final.jsonl')
+        empty = memory_score(model, dev, root/'empty.jsonl', reset_memory=True)
+        cases = association_cases(model)
+        associations = memory_score(model, cases, root/'associations.jsonl')
+        distant = memory_score(model, association_cases(model, length=2048), root/'associations-2048.jsonl')
+        filler = model.tokenizer.encode(FILLER, add_special_tokens=False)
+        filler_ids = torch.tensor([(filler*(1+2048//len(filler)))[:2048]])
+        retention_out = root/'staged-retention'
+        retention_out.mkdir()
+        retention = evaluate_retention(model, cases, filler_ids, retention_out)
+        if retention['conditions']['facts']['correct'] != associations['strict_correct']:
+            raise AssertionError('Staged retention failed to reproduce the facts-only association score')
+    after = tensor_digest(model.backbone)
+    if before != after:
+        raise AssertionError('Decoder changed during continuation')
+    saved = {key: value.detach().cpu() for key, value in model.state_dict().items()
+             if not key.startswith('backbone.')}
+    torch.save(saved, root/'adapter.pt')
+    torch.save({'optimizer': optimizer.state_dict(), 'rng_state': rng.getstate(),
+                'step': steps}, root/'optimizer.pt')
+    training_ids = ([row['id'] for row in train] if groups is None else
+                    [row['id'] for group in groups for row in group['queries']])
+    result = {'source': source, 'layers': previous['layers'], 'settings': previous['settings'],
+              'titans_config': previous['titans_config'], 'initial': initial,
+              'continuation': {'steps': steps, 'learning_rate': learning_rate, 'seed': seed,
+                               'batch_size': 4, 'optimizer_restarted': True,
+                               'paired_questions': paired_questions,
+                               'alignment_weight': alignment_weight,
+                               'paired_data_sha256': hashlib.sha256(pair_path.read_bytes()).hexdigest()
+                               if paired_questions else None},
+              'development': final, 'empty_memory': empty, 'associations': associations,
+              'associations_2048': distant, 'staged_retention': retention, 'history': history,
+              'initial_addresses': initial_address, 'final_addresses': final_address,
+              'decoder_sha256_before': before, 'decoder_sha256_after': after,
+              'decoder_unchanged': before == after, 'decoder_trainable_parameters': 0,
+              'phi_trainable_parameters': sum(parameter.numel() for parameter in parameters),
+              'frozen_persistent_prefix': True, 'connection': 'PretrainedMACConnection',
+              'train_ids': training_ids, 'seconds': time.monotonic()-started,
+              'device': torch.cuda.get_device_name()}
+    (root/'result.json').write_text(json.dumps(result, indent=2)+'\n')
+    if checkpoint_callback is not None:
+        checkpoint_callback()
+    return result

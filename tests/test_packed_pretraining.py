@@ -19,6 +19,7 @@ from titans import (
     pretraining_batches,
 )
 from titans.runtime.state import StreamState
+from titans.training.precision import clip_gradients
 from titans.training.pretraining import _block_loss, _prepare_next_block, fp32_execution
 
 
@@ -87,7 +88,8 @@ def assert_memory(actual: StreamState, expected: StreamState) -> None:
     assert actual._position == expected._position
     assert actual.tokens_processed == expected.tokens_processed
     for current, reference in ((actual.memory, expected.memory),
-                                (actual._retrieval, expected._retrieval)):
+                                (actual._retrieval, expected._retrieval),
+                                (actual._retired, expected._retired)):
         assert current.keys() == reference.keys()
         for index, memory in current.items():
             for value, target in zip(memory.tensors(), reference[index].tensors(), strict=True):
@@ -190,7 +192,7 @@ def test_pretrain_matches_two_manual_steps(packed_model: ContinualModel, tmp_pat
         optimizer.step()
         state._tokens += inputs.numel()
         state._detach()
-    clip = torch.nn.utils.clip_grad_norm_
+    clip = clip_gradients
     observed = 0
     optimizer_steps = 0
     adam_step = torch.optim.AdamW.step
@@ -211,27 +213,25 @@ def test_pretrain_matches_two_manual_steps(packed_model: ContinualModel, tmp_pat
         adam_step(optimizer)
         optimizer_steps += 1
 
-    def checked_clip(parameters: Iterable[Tensor], max_norm: float, *,
-                     error_if_nonfinite: bool = False) -> Tensor:
+    def checked_clip(parameters: Iterable[Tensor], max_norm: float) -> float:
         """Compare gradients before clipping can obscure normalization errors.
 
         Args:
             parameters: Actual joint outer-optimizer parameters.
             max_norm: Configured clipping threshold.
-            error_if_nonfinite: Whether nonfinite norms must fail.
 
         Returns:
             Norm returned by native PyTorch clipping.
         """
         nonlocal observed
         parameters = tuple(parameters)
-        assert max_norm == 1.0 and error_if_nonfinite
+        assert max_norm == 1.0
         for parameter, expected in zip(parameters, gradients[observed], strict=True):
             torch.testing.assert_close(parameter.grad, expected, atol=3e-6, rtol=3e-5)
         observed += 1
-        return clip(parameters, max_norm, error_if_nonfinite=error_if_nonfinite)
+        return clip(parameters, max_norm)
 
-    monkeypatch.setattr(torch.nn.utils, "clip_grad_norm_", checked_clip)
+    monkeypatch.setattr("titans.training.pretraining.clip_gradients", checked_clip)
     monkeypatch.setattr(torch.optim.AdamW, "step", checked_step)
     previous = model.start_stream()
     with torch.autocast("cpu", dtype=torch.bfloat16):

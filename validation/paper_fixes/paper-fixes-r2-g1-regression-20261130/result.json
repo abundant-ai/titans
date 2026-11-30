@@ -1,0 +1,14 @@
+{
+  "returncode": 0,
+  "summary": "======================== 22 passed, 1 warning in 31.66s ========================",
+  "rotary": [
+    "checks/gpu_inference.py::test_cuda_rotary_is_exact_and_offset_independent[llama] rotary table error: host float32 1.886e+00, float64 path 2.976e-08",
+    "checks/gpu_inference.py::test_cuda_rotary_is_exact_and_offset_independent[qwen2] rotary table error: host float32 1.886e+00, float64 path 2.976e-08"
+  ],
+  "passed": true,
+  "stderr_tail": "",
+  "job": "gpu-regression",
+  "name": "paper-fixes-r2-g1-regression-20261130",
+  "device": "NVIDIA H100 80GB HBM3",
+  "job_seconds": 39.198958081
+}

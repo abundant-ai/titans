@@ -1,0 +1,13 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "decoder_sha256": "3d7471509fd774a655f15380125471758da7328025c4a2fae4767a6d5351cd49",
+  "connection": "PretrainedMACConnection",
+  "layers": [
+    27
+  ],
+  "adapter_sha256": "1e35e4063b53d0db8ef28d66001b2864dace93dc918ac1f9dbc39ee50c1f4d71",
+  "source_report_sha256": "31d0ef9111a3f9326ef56ce7a410fffcb83ca4fd8a7938df1833405b96425be6",
+  "verification_status": "Native reload and public decoder parity passed; reserved-test generation remains weak, particularly with book distractors. Investigation continues.",
+  "verification_report_sha256": "7f9dedb5efb0031310f9a0dd82c147973d7990931836cf16930abf334068c73b"
+}

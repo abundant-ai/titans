@@ -1,0 +1,267 @@
+{
+  "source": "frozen-mac-long-resumed-27-20261129",
+  "checkpoint": "/runs/frozen-mac-long-verified-27-20261129/checkpoint",
+  "connection": "PretrainedMACConnection",
+  "source_adapter_sha256": "a4f33c5f8eca9a579766ad281eb27c7223026cbe96296ec02a3cd05b4109713b",
+  "source_report_sha256": "18f4d63d5d5a140ff52cc83d6d9c42ff022065d1d81e161a98f16b0993abe4d2",
+  "layers": [
+    27
+  ],
+  "decoder_trainable_parameters": 0,
+  "decoder_sha256_before": "3d7471509fd774a655f15380125471758da7328025c4a2fae4767a6d5351cd49",
+  "decoder_sha256_after": "3d7471509fd774a655f15380125471758da7328025c4a2fae4767a6d5351cd49",
+  "phi_sha256_before": "af0a5ce77002de3693ab6c25433aa61c4e42436525de5ff819ee4f2ba154ec8a",
+  "phi_sha256_after": "af0a5ce77002de3693ab6c25433aa61c4e42436525de5ff819ee4f2ba154ec8a",
+  "native_reload_exact": true,
+  "development_generations_reproduced": 60,
+  "public_parity_cases": 12,
+  "development": {
+    "correct": 60,
+    "strict_correct": 60,
+    "n": 60,
+    "reset_memory": false
+  },
+  "controls": {
+    "stored": {
+      "correct": 72,
+      "n": 72,
+      "follows_donor": 72,
+      "swapped_sources": 0
+    },
+    "empty": {
+      "correct": 14,
+      "n": 72,
+      "follows_donor": 14,
+      "swapped_sources": 0
+    },
+    "initial-context": {
+      "correct": 69,
+      "n": 72,
+      "follows_donor": 69,
+      "swapped_sources": 0
+    },
+    "initial-gate": {
+      "correct": 72,
+      "n": 72,
+      "follows_donor": 72,
+      "swapped_sources": 0
+    },
+    "both-initial": {
+      "correct": 14,
+      "n": 72,
+      "follows_donor": 14,
+      "swapped_sources": 0
+    },
+    "swapped": {
+      "correct": 0,
+      "n": 72,
+      "follows_donor": 72,
+      "swapped_sources": 72
+    }
+  },
+  "interleaved_controls": {
+    "stored": {
+      "correct": 54,
+      "n": 60,
+      "follows_donor": 54,
+      "swapped_sources": 0
+    },
+    "empty": {
+      "correct": 10,
+      "n": 60,
+      "follows_donor": 10,
+      "swapped_sources": 0
+    },
+    "swapped": {
+      "correct": 0,
+      "n": 60,
+      "follows_donor": 57,
+      "swapped_sources": 60
+    }
+  },
+  "reserved": {
+    "0k": {
+      "ordinary": {
+        "correct": 12,
+        "n": 18
+      },
+      "ordinary_temporary": {
+        "correct": 18,
+        "n": 18
+      },
+      "matrices_only": {
+        "correct": 18,
+        "n": 18
+      },
+      "matrices_only_temporary": {
+        "correct": 18,
+        "n": 18
+      },
+      "empty": {
+        "correct": 0,
+        "n": 18
+      },
+      "source_writes_disabled": {
+        "correct": 8,
+        "n": 18
+      }
+    },
+    "2k": {
+      "ordinary": {
+        "correct": 16,
+        "n": 18
+      },
+      "ordinary_temporary": {
+        "correct": 16,
+        "n": 18
+      },
+      "matrices_only": {
+        "correct": 16,
+        "n": 18
+      },
+      "matrices_only_temporary": {
+        "correct": 17,
+        "n": 18
+      },
+      "empty": {
+        "correct": 0,
+        "n": 18
+      },
+      "source_writes_disabled": {
+        "correct": 2,
+        "n": 18
+      }
+    },
+    "4k": {
+      "ordinary": {
+        "correct": 12,
+        "n": 18
+      },
+      "ordinary_temporary": {
+        "correct": 12,
+        "n": 18
+      },
+      "matrices_only": {
+        "correct": 14,
+        "n": 18
+      },
+      "matrices_only_temporary": {
+        "correct": 14,
+        "n": 18
+      },
+      "empty": {
+        "correct": 0,
+        "n": 18
+      },
+      "source_writes_disabled": {
+        "correct": 1,
+        "n": 18
+      }
+    },
+    "16k": {
+      "ordinary": {
+        "correct": 7,
+        "n": 10
+      },
+      "ordinary_temporary": {
+        "correct": 7,
+        "n": 10
+      },
+      "matrices_only": {
+        "correct": 9,
+        "n": 10
+      },
+      "matrices_only_temporary": {
+        "correct": 9,
+        "n": 10
+      },
+      "empty": {
+        "correct": 0,
+        "n": 10
+      },
+      "source_writes_disabled": {
+        "correct": 0,
+        "n": 10
+      }
+    },
+    "64k": {
+      "ordinary": {
+        "correct": 3,
+        "n": 5
+      },
+      "ordinary_temporary": {
+        "correct": 3,
+        "n": 5
+      },
+      "matrices_only": {
+        "correct": 3,
+        "n": 5
+      },
+      "matrices_only_temporary": {
+        "correct": 3,
+        "n": 5
+      },
+      "empty": {
+        "correct": 0,
+        "n": 5
+      },
+      "source_writes_disabled": {
+        "correct": 1,
+        "n": 5
+      }
+    }
+  },
+  "reserved_manifest": {
+    "source_indices": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+    ],
+    "distinct_story_groups": 18,
+    "prepared_presentations": 90,
+    "overlap_with_excluded_groups": 0,
+    "evaluation_counts": {
+      "0k": 18,
+      "2k": 18,
+      "4k": 18,
+      "16k": 10,
+      "64k": 5
+    },
+    "selection": "First 18 eligible distinct groups at indices >= 80",
+    "reservation_status": "Prepared before query/context augmentation training; no model evaluated.",
+    "prior_history_limit": "Excluded known train/development and previous reservation; remote history not exhaustively audited.",
+    "source_revision": "ee0d588794c7ac098062ee0d247c733d62e94fe2",
+    "tokenizer_sha256": "6206478bc2264ac9f0739015afba6ac04b4c2f87873be929647cb5446f5c6c28",
+    "input_sha256": {
+      "validation/frozen_mac/reserved-60-79/cases.pt": "9ae8bef08f45cfefd4eedd80319b63e9028a0a33610c6fdec11262d78aff6ced",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/train-qa1-expanded.pt": "b5139231bfd2e45ff649b5d3ce9d9416dc95c02c428f256e30033e07ee047514",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/development-qa1-expanded.pt": "d7bec46983a331a944e5130577e440b372269cf9b2a2200337a04f41b823a4a6",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/train-qa1-far.pt": "96310ab44b6a037bafceb0e4958659d6cab5823eb35016841b1ea1c52d468e7e",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/prepared/development-qa1-far.pt": "d363d293603059a0048c22eaf64b20a474f8c7b7220c46c2d46407e6041ba735",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-0k.json": "1101607845951d2b2a0e0f01ddc0fe2a3096ea8436f6bc7d7879dc5730993cd3",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-2k.json": "18cadfd7e93eeda8173290e0fd4eb5728103bce32bad77d34c1f8851795bbf26",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-4k.json": "95dc878018194d3ff9f3d576f36768d302a48e1e7e012bdc13c163bc31ee3a30",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-16k.json": "2687478021246215c84060fa7d1f2be0b7058a09d774c169d9d75a56fd6994c0",
+      "/Users/eric/Desktop/swe-marathon-2/local/tasks/swe-m2-ai-research/titans-training/experiment/babilong/source/test/qa1-64k.json": "440ba503fce72b2f5773c7defd94b0b9da7bff7cd3c40dc39841b4875502119d",
+      "/Users/eric/Desktop/titans/checks/frozen_mac/reserve_next.py": "005c1a8dee4e2b00bf04b15add65cf57cdd1b923aa5d0caef540224ee1396f30"
+    },
+    "output_sha256": "b5e20542f88bba036d1fb8f122eeca04d16da33467a8d59592b610685eac1584"
+  },
+  "seconds": 355.940059844,
+  "gpu_count": 1
+}

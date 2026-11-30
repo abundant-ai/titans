@@ -1,0 +1,39 @@
+{
+  "n": 48,
+  "value_projection_unchanged": true,
+  "key_cosine_decreased_cases": 48,
+  "means": {
+    "7": {
+      "key_signal_rms": 0.06496689779063065,
+      "key_bias_rms": 0.34565821290016174,
+      "key_cosine_original": 0.9789410954685079,
+      "key_cosine_zero_bias": 0.4259274340181796,
+      "value_rms_original": 0.17523732284704843,
+      "value_rms_zero_bias": 0.17523732284704843
+    },
+    "14": {
+      "key_signal_rms": 0.07636331456402938,
+      "key_bias_rms": 0.31365445256233215,
+      "key_cosine_original": 0.9562475700238083,
+      "key_cosine_zero_bias": 0.251714693285071,
+      "value_rms_original": 0.1817303126056989,
+      "value_rms_zero_bias": 0.1817303126056989
+    },
+    "21": {
+      "key_signal_rms": 0.11026302104194959,
+      "key_bias_rms": 0.32670894265174866,
+      "key_cosine_original": 0.9542484365833661,
+      "key_cosine_zero_bias": 0.5925835574638957,
+      "value_rms_original": 0.19113046179215112,
+      "value_rms_zero_bias": 0.19113046179215112
+    },
+    "27": {
+      "key_signal_rms": 0.400417019923528,
+      "key_bias_rms": 0.3330610692501068,
+      "key_cosine_original": 0.6524935118694442,
+      "key_cosine_zero_bias": 0.4020170806244681,
+      "value_rms_original": 0.30547307183345157,
+      "value_rms_zero_bias": 0.30547307183345157
+    }
+  }
+}

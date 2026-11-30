@@ -1,0 +1,23 @@
+{
+  "training_groups": 3963,
+  "source_addresses_verified": 12671,
+  "distinct_question_answer_variant_combinations_verified": 192,
+  "variants": [
+    "canonical",
+    "trailing_space",
+    "leading_space",
+    "trailing_newline",
+    "now",
+    "which_room",
+    "what_room",
+    "please"
+  ],
+  "maximum_teacher_tokens": 29,
+  "source_sha256": "d07170575aad5e538e8f14623336ad7060399ce9c4fabebe99bf06d99532a7fd",
+  "implementation_sha256": "b0eda31fe455cd540584fc37012eb61064e98bfd8695bf3137370830bf1642b0",
+  "checks": [
+    "unchanged source/target/person addresses",
+    "pre-answer query boundary",
+    "target-free prompt exact prefix"
+  ]
+}

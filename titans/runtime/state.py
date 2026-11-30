@@ -53,6 +53,9 @@ class StreamState:
     _next_hidden: Tensor | None = None
 
     _retrieval: dict[int, MemoryState] = field(default_factory=dict)
+    # Retrieval cursors of finished MAC segments, kept until the next segment resumes
+    # their read-side history.
+    _retired: dict[int, MemoryState] = field(default_factory=dict)
     _boundary_prediction: bool = False
     _next_target_scored: bool = False
 
@@ -92,13 +95,15 @@ class StreamState:
             {index: cache.copy(detach=detach) for index, cache in self._attention.items()},
             self._position, self._tokens, self._documents, logits, self._valid, hidden,
             _retrieval={i: m.copy(detach=detach) for i, m in self._retrieval.items()},
+            _retired={i: m.copy(detach=detach) for i, m in self._retired.items()},
             _boundary_prediction=self._boundary_prediction,
             _next_target_scored=self._next_target_scored,
         )
 
     def _detach(self) -> None:
         """Cut training history at a truncated-backpropagation boundary."""
-        for memory in (*self._memory.values(), *self._retrieval.values()):
+        for memory in (*self._memory.values(), *self._retrieval.values(),
+                       *self._retired.values()):
             memory.detach()
         for cache in self._attention.values():
             cache.keys = cache.keys.detach()

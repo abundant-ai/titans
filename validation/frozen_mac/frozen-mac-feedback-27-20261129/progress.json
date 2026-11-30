@@ -1,0 +1,46 @@
+{
+  "scaled8": {
+    "original": {
+      "after_requested_fact": {
+        "correct": 5,
+        "n": 20
+      },
+      "matrices_only": {
+        "correct": 2,
+        "n": 20
+      }
+    },
+    "source_context_initial": {
+      "after_requested_fact": {
+        "correct": 4,
+        "n": 20
+      },
+      "matrices_only": {
+        "correct": 0,
+        "n": 20
+      }
+    }
+  },
+  "scaled32": {
+    "original": {
+      "after_requested_fact": {
+        "correct": 0,
+        "n": 3
+      },
+      "matrices_only": {
+        "correct": 0,
+        "n": 3
+      }
+    },
+    "source_context_initial": {
+      "after_requested_fact": {
+        "correct": 0,
+        "n": 3
+      },
+      "matrices_only": {
+        "correct": 0,
+        "n": 3
+      }
+    }
+  }
+}

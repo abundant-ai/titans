@@ -1,0 +1,7 @@
+{
+  "source_tokens": 33788,
+  "loss": 0.4801473021507263,
+  "optimizer_steps": 0,
+  "peak_gpu_memory_gib": 18.9481201171875,
+  "phi_unchanged": true
+}

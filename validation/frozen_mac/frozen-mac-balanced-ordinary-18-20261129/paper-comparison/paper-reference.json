@@ -1,0 +1,44 @@
+{
+  "paper": "Titans: Learning to Memorize at Test Time",
+  "version": "NeurIPS 2025 proceedings",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/a4ca07aa108036f80cbb5b82285fd4b1-Paper-Conference.pdf",
+  "page": 36,
+  "figure": "9b",
+  "series": "Titans (MAC)-FT",
+  "pdf_sha256": "9b0f0c4a0163abab6bc2f8acb105ae3c95f3fff25573aa71a252b0b9c040bf78",
+  "method": "Approximate whole-percentage values read from the published raster figure, checked against embedded Im12 pixel coordinates; not author-supplied raw results.",
+  "approximate_accuracy_percent": {
+    "2k": 99,
+    "4k": 99,
+    "16k": 99,
+    "64k": 97
+  },
+  "image_name": "Im12",
+  "image_size_pixels": [
+    2259,
+    1716
+  ],
+  "axis_calibration_pixels": {
+    "accuracy_100_y": 338,
+    "accuracy_40_y": 1372
+  },
+  "marker_centers_pixels": {
+    "2k": [
+      457,
+      355
+    ],
+    "4k": [
+      584,
+      355
+    ],
+    "16k": [
+      839,
+      355
+    ],
+    "64k": [
+      1093,
+      389
+    ]
+  },
+  "comparability": "Different model/training and evaluation sets. Titans Appendix G.1 says it follows the original BABILong setup, but Figure 9b does not provide a matching 18-story QA1 subset or its per-point denominator/task breakdown. No paper 0K point is inferred."
+}

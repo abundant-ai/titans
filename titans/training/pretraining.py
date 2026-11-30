@@ -14,7 +14,9 @@ from torch.nn.attention import SDPBackend, sdpa_kernel
 from transformers import PreTrainedTokenizerBase
 
 from titans.core.types import TrainingResult
+from titans.data.chat import document_separator
 from titans.runtime.state import StreamState
+from titans.training.precision import clip_gradients
 from titans.training.trainer import refresh_prefix
 
 if TYPE_CHECKING:
@@ -28,23 +30,21 @@ def pretraining_batches(documents: Iterable[str], tokenizer: PreTrainedTokenizer
                        ) -> Iterator[tuple[Tensor, Tensor]]:
     """Pack ordered documents into consecutive single-instance next-token batches.
 
-    Append EOS after each document. Retain one lookahead token between batches,
+    Append the document separator after each document. Retain one lookahead token between batches,
     so every emitted label is scored before entering instance memory. The final
-    EOS is a target only; an unfinished final block contains no padding.
+    separator is a target only; an unfinished final block contains no padding.
 
     Args:
         documents: Lazy document texts in stream order.
-        tokenizer: Backbone tokenizer with an EOS separator ID.
+        tokenizer: Backbone tokenizer with an end-of-text or legacy EOS separator ID.
 
     Yields:
         CPU int64 input/label pairs [1, 4096], with a possibly shorter final pair.
 
     Raises:
-        ValueError: The tokenizer has no EOS separator.
+        ValueError: The tokenizer has no document separator.
     """
-    separator = tokenizer.eos_token_id
-    if separator is None:
-        raise ValueError("Packing documents requires a tokenizer EOS separator")
+    separator = document_separator(tokenizer)
     pending: list[int] = []
     for document in documents:
         pending.extend(tokenizer.encode(document, add_special_tokens=False))
@@ -133,7 +133,8 @@ def _block_loss(model: "ContinualModel", inputs: Tensor, labels: Tensor,
     predictions = model._forward_embeddings(
         model.backbone.model.embed_tokens(inputs), state, return_hidden=fused,
     )
-    for memory in (*state.memory.values(), *state._retrieval.values()):
+    for memory in (*state.memory.values(), *state._retrieval.values(),
+                   *state._retired.values()):
         if any(t.is_floating_point() and t.dtype != torch.float32 for t in memory.tensors()):
             raise ValueError("Pretraining memory buffers must use FP32")
     if fused:
@@ -239,7 +240,7 @@ def pretrain_model(model: "ContinualModel", batches: Iterable[tuple[Tensor, Tens
                 if not torch.isfinite(loss).item():
                     raise FloatingPointError("Nonfinite pretraining loss")
                 loss.backward()
-                torch.nn.utils.clip_grad_norm_(parameters, 1.0, error_if_nonfinite=True)
+                clip_gradients(parameters, 1.0)
                 optimizer.step()
                 state._detach()
                 total_loss += summed_loss.detach().item()

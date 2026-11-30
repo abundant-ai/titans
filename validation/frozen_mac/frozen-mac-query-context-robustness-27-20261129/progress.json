@@ -1,0 +1,220 @@
+{
+  "short": {
+    "canonical": {
+      "ordinary": {
+        "correct": 33,
+        "n": 60
+      },
+      "committed_ordinary": {
+        "correct": 51,
+        "n": 60
+      },
+      "matrices_only": {
+        "correct": 60,
+        "n": 60
+      },
+      "empty": {
+        "correct": 11,
+        "n": 60
+      }
+    },
+    "trailing_space": {
+      "ordinary": {
+        "correct": 34,
+        "n": 60
+      },
+      "committed_ordinary": {
+        "correct": 46,
+        "n": 60
+      },
+      "matrices_only": {
+        "correct": 60,
+        "n": 60
+      },
+      "empty": {
+        "correct": 11,
+        "n": 60
+      }
+    },
+    "leading_space": {
+      "ordinary": {
+        "correct": 36,
+        "n": 60
+      },
+      "committed_ordinary": {
+        "correct": 50,
+        "n": 60
+      },
+      "matrices_only": {
+        "correct": 60,
+        "n": 60
+      },
+      "empty": {
+        "correct": 13,
+        "n": 60
+      }
+    },
+    "paraphrase": {
+      "ordinary": {
+        "correct": 37,
+        "n": 60
+      },
+      "committed_ordinary": {
+        "correct": 49,
+        "n": 60
+      },
+      "matrices_only": {
+        "correct": 60,
+        "n": 60
+      },
+      "empty": {
+        "correct": 11,
+        "n": 60
+      }
+    }
+  },
+  "far": {
+    "canonical": {
+      "ordinary": {
+        "correct": 22,
+        "n": 30
+      },
+      "committed_ordinary": {
+        "correct": 22,
+        "n": 30
+      },
+      "matrices_only": {
+        "correct": 22,
+        "n": 30
+      },
+      "empty": {
+        "correct": 5,
+        "n": 30
+      },
+      "public_ordinary": {
+        "correct": 23,
+        "n": 30
+      },
+      "public_matrices_only": {
+        "correct": 21,
+        "n": 30
+      }
+    },
+    "trailing_space": {
+      "ordinary": {
+        "correct": 23,
+        "n": 30
+      },
+      "committed_ordinary": {
+        "correct": 23,
+        "n": 30
+      },
+      "matrices_only": {
+        "correct": 23,
+        "n": 30
+      },
+      "empty": {
+        "correct": 5,
+        "n": 30
+      },
+      "public_ordinary": {
+        "correct": 23,
+        "n": 30
+      },
+      "public_matrices_only": {
+        "correct": 21,
+        "n": 30
+      }
+    },
+    "leading_space": {
+      "ordinary": {
+        "correct": 22,
+        "n": 30
+      },
+      "committed_ordinary": {
+        "correct": 22,
+        "n": 30
+      },
+      "matrices_only": {
+        "correct": 22,
+        "n": 30
+      },
+      "empty": {
+        "correct": 7,
+        "n": 30
+      },
+      "public_ordinary": {
+        "correct": 22,
+        "n": 30
+      },
+      "public_matrices_only": {
+        "correct": 22,
+        "n": 30
+      }
+    },
+    "paraphrase": {
+      "ordinary": {
+        "correct": 23,
+        "n": 30
+      },
+      "committed_ordinary": {
+        "correct": 23,
+        "n": 30
+      },
+      "matrices_only": {
+        "correct": 23,
+        "n": 30
+      },
+      "empty": {
+        "correct": 5,
+        "n": 30
+      },
+      "public_ordinary": {
+        "correct": 23,
+        "n": 30
+      },
+      "public_matrices_only": {
+        "correct": 23,
+        "n": 30
+      }
+    }
+  },
+  "interleaved": {
+    "canonical": {
+      "ordinary": {
+        "correct": 5,
+        "n": 20
+      },
+      "committed_ordinary": {
+        "correct": 6,
+        "n": 20
+      },
+      "matrices_only": {
+        "correct": 7,
+        "n": 20
+      },
+      "empty": {
+        "correct": 3,
+        "n": 20
+      }
+    },
+    "trailing_space": {
+      "ordinary": {
+        "correct": 6,
+        "n": 20
+      },
+      "committed_ordinary": {
+        "correct": 7,
+        "n": 20
+      },
+      "matrices_only": {
+        "correct": 6,
+        "n": 20
+      },
+      "empty": {
+        "correct": 2,
+        "n": 20
+      }
+    }
+  }
+}

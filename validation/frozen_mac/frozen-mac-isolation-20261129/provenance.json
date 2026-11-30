@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-11-29T00:23:41.960686+00:00",
+  "timing": "Immediately after launch, before any input edits.",
+  "inputs": {
+    "titans/__init__.py": "68b1a43d7ed2135f1a1ab593e60981ba1a70960b733ef2800a8b520b03ac1113",
+    "titans/core/__init__.py": "391591b728cb77d64e1f7e2ff204e68292bbf803b13d0b56978d139d8b5ac7a0",
+    "titans/core/protocols.py": "b7f2dad978b41857ccb3422744f392b35d6811e721b43f07f527ebaa7fbb4a84",
+    "titans/core/types.py": "1e51272cebfd780ee958feda5808d4b371261bb04118a648c32fcc3037181e6c",
+    "titans/data/__init__.py": "e191cd9de47e6ece9e6d0fa251f1b460f52c0039b0d569deced393cf645c7ac6",
+    "titans/data/chat.py": "21e05d50e59dbb0dab3e8285f268c218efc422bd4677b50c2b0bd03cc5083ada",
+    "titans/data/posttraining.py": "7f432930ff01ddc9d2a4724389b457f962d4120c925d776d9cf7125a7e863e49",
+    "titans/methods/__init__.py": "46b4cb3ecf334dabf23a141324c37811a05f0655e3b0ea99b2fc7c8c35cd7145",
+    "titans/methods/titans.py": "685c3337a36cee07a03498ea3dc94ae7d2827c7eb2d045c1dc610daf6fdd27f4",
+    "titans/optim/__init__.py": "97809859c569007d5f4c89f584935f7f383ad27adbcba3c962876547df61caa0",
+    "titans/optim/gpu_ops.py": "e60491943d775df71be0bbcce8e513093f03197ca60ea733ed66c3a7cb5317f7",
+    "titans/optim/kernels.py": "3081de45c7c600f4525083cee67854a41557b018038275536e54d71cf423c32a",
+    "titans/runtime/__init__.py": "64f71545f1f74236176a709924410fecd79db1aeafb390907b656d5770e15b13",
+    "titans/runtime/backbones.py": "bc024c7be8e65c2308a81d5f78d5a41a6283cd50f6947e2f3f053eac498a356c",
+    "titans/runtime/connections.py": "92fb13cf65e6c1827257cdb0c0def35da3ec13b6555083571dfca3bbf521e20b",
+    "titans/runtime/model.py": "acbe53b85c86a9aa1efe183e040c85e6fd7d3d7293ae905bfd4234038dccbf77",
+    "titans/runtime/state.py": "f74d35c8e2de8041f81cfb476e58b4fac044a505d038d2c6aa0c3dc947e986d4",
+    "titans/training/__init__.py": "3a35133a4081cdf9292e72e40e35dcc9bb139b26d1ac5555eb7d65644392f72e",
+    "titans/training/learning.py": "4bf00bf5a1e334a1af865ad1c74c9a7f3cb992efb42449208ef37d5bbd14540f",
+    "titans/training/posttraining.py": "d6e0a5d0349343f3b1604511129da1c72a060c430d79d37733deed44f6ed49f2",
+    "titans/training/precision.py": "ee584a66e04c617033e6a4f8248561d217a9b260641c09c61c3c95d66f84081b",
+    "titans/training/pretraining.py": "3ae04e202b7357668ea6095d98a335d2aaf781ce5ab0118eecc4863c525783fd",
+    "titans/training/trainer.py": "bdddcbf880b1d30efb8e3af1d1846347d555cd803bd22f4e7a0018c86b6c51d9",
+    "checks/frozen_mac/controls.py": "c74ac81d1b61408a89e28385bbfece539dd2a954ddb7e8e3b7e82239a1180d22",
+    "checks/frozen_mac/episodes.py": "5c3bd1f0439cdb4f758b2298aa54e18f75b587ba017dbea164092250e7678d82",
+    "checks/frozen_mac/study.py": "d4efc7ae621f8276dac1a32c850bd624757fcb8ad9540cb2c97663bf20f34c19",
+    "checks/modal_frozen_mac.py": "74bdc385f969611f1b1b4f2ca3bf83bc23f8f121b54e3a173822e6f52023dd03",
+    "checks/modal_frozen_mac_isolation.py": "36824740dc80470625901d2caf74b6a117c2beba13b5ead7c082457d7e35fd4b"
+  },
+  "executed_snapshots": {
+    "checks/modal_frozen_mac_isolation.py": "validation/frozen_mac/frozen-mac-isolation-20261129/executed-modal_frozen_mac_isolation.py"
+  },
+  "post_launch_workspace_edit": "Import ordering only; executed source is preserved at the snapshot path."
+}

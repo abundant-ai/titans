@@ -1,0 +1,14 @@
+{
+  "sandbox_id": "sb-NYbmvj2LRBiX74cvVbdOrA",
+  "parent_app_id": "ap-7oDJGQJPkGhhT8cbSlWeiu",
+  "parent_app": "__harbor__",
+  "environment": "testing",
+  "name": "frozen-mac-calibrated-27-20261129",
+  "gpu_count": 1,
+  "timeout_seconds": 7200,
+  "job": "calibration",
+  "source": "frozen-mac-book-curriculum-27-20261129",
+  "paired_questions": false,
+  "alignment_weight": 0.0,
+  "positive_alignment_weight": 0.0
+}

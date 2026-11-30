@@ -1,0 +1,329 @@
+{
+  "schema_version": 2,
+  "claim_id": "FROZEN_MAC_NUMERICAL_002",
+  "repository": {
+    "commit": "e277e2be434f4b940fa1f742b799ca829f609329",
+    "dirty": true
+  },
+  "command": [
+    "/Users/eric/Desktop/titans/.venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_memory.py",
+    "tests/test_segmented_mac.py",
+    "tests/test_frozen_mac.py",
+    "-q",
+    "--junitxml=validation/frozen_mac/numerical-002/junit.xml"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.13.18"
+      },
+      {
+        "name": "python",
+        "version": "3.13.18"
+      },
+      {
+        "name": "torch",
+        "version": "2.9.1"
+      },
+      {
+        "name": "transformers",
+        "version": "4.57.1"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      }
+    ],
+    "hardware": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "mathematics": {
+    "assertion_tested": "Optimized Titans writes and outer derivatives match independent autograd on finite test cases; frozen one/two-layer MAC has nonzero write-only value-projection gradients, an exactly zero query-only value gradient, causal splitting and a matching central difference restricted to value-projection parameters.",
+    "coefficient_domain": "Floating-point FP64 reference checks and explicitly documented FP32 runtime checks",
+    "conventions": "Squared-error sum; chunk-start gradient evaluation; residual GELU plus non-affine LayerNorm; RMSNorm promoted to FP64 only for end-to-end finite differences.",
+    "inputs": [
+      "Deterministic tiny Llama/Qwen fixtures",
+      "Random memory dimensions and gates from tests/support/memory.py"
+    ],
+    "bounds": {
+      "memory_depths": [
+        1,
+        2,
+        3
+      ],
+      "write_lengths": [
+        1,
+        2,
+        7,
+        32
+      ],
+      "decoder_memory_placements": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "directional_difference_epsilon": 1e-05
+    },
+    "non_claims": [
+      "No learned recall claim",
+      "No proof for all weights or arbitrary precision",
+      "No equality of interleaved causal MAC with every paper layout"
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "torch.Generator/manual_seed; deterministic fixture seeds recorded in inputs",
+    "seed": 12
+  },
+  "run": {
+    "started_at": "2026-11-29T00:11:25.206347+00:00",
+    "runtime_seconds": 4.14927,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 240.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "titans/__init__.py",
+    "titans/core/__init__.py",
+    "titans/core/protocols.py",
+    "titans/core/types.py",
+    "titans/data/__init__.py",
+    "titans/data/chat.py",
+    "titans/data/posttraining.py",
+    "titans/methods/__init__.py",
+    "titans/methods/titans.py",
+    "titans/optim/__init__.py",
+    "titans/optim/gpu_ops.py",
+    "titans/optim/kernels.py",
+    "titans/runtime/__init__.py",
+    "titans/runtime/backbones.py",
+    "titans/runtime/connections.py",
+    "titans/runtime/model.py",
+    "titans/runtime/state.py",
+    "titans/training/__init__.py",
+    "titans/training/learning.py",
+    "titans/training/posttraining.py",
+    "titans/training/precision.py",
+    "titans/training/pretraining.py",
+    "titans/training/trainer.py",
+    "tests/test_memory.py",
+    "tests/test_segmented_mac.py",
+    "tests/test_frozen_mac.py",
+    "tests/conftest.py",
+    "tests/support/models.py",
+    "tests/support/memory.py",
+    "tests/support/reference.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "titans/__init__.py",
+      "sha256": "68b1a43d7ed2135f1a1ab593e60981ba1a70960b733ef2800a8b520b03ac1113",
+      "sha256_after": "68b1a43d7ed2135f1a1ab593e60981ba1a70960b733ef2800a8b520b03ac1113"
+    },
+    {
+      "path": "titans/core/__init__.py",
+      "sha256": "391591b728cb77d64e1f7e2ff204e68292bbf803b13d0b56978d139d8b5ac7a0",
+      "sha256_after": "391591b728cb77d64e1f7e2ff204e68292bbf803b13d0b56978d139d8b5ac7a0"
+    },
+    {
+      "path": "titans/core/protocols.py",
+      "sha256": "b7f2dad978b41857ccb3422744f392b35d6811e721b43f07f527ebaa7fbb4a84",
+      "sha256_after": "b7f2dad978b41857ccb3422744f392b35d6811e721b43f07f527ebaa7fbb4a84"
+    },
+    {
+      "path": "titans/core/types.py",
+      "sha256": "1e51272cebfd780ee958feda5808d4b371261bb04118a648c32fcc3037181e6c",
+      "sha256_after": "1e51272cebfd780ee958feda5808d4b371261bb04118a648c32fcc3037181e6c"
+    },
+    {
+      "path": "titans/data/__init__.py",
+      "sha256": "e191cd9de47e6ece9e6d0fa251f1b460f52c0039b0d569deced393cf645c7ac6",
+      "sha256_after": "e191cd9de47e6ece9e6d0fa251f1b460f52c0039b0d569deced393cf645c7ac6"
+    },
+    {
+      "path": "titans/data/chat.py",
+      "sha256": "21e05d50e59dbb0dab3e8285f268c218efc422bd4677b50c2b0bd03cc5083ada",
+      "sha256_after": "21e05d50e59dbb0dab3e8285f268c218efc422bd4677b50c2b0bd03cc5083ada"
+    },
+    {
+      "path": "titans/data/posttraining.py",
+      "sha256": "7f432930ff01ddc9d2a4724389b457f962d4120c925d776d9cf7125a7e863e49",
+      "sha256_after": "7f432930ff01ddc9d2a4724389b457f962d4120c925d776d9cf7125a7e863e49"
+    },
+    {
+      "path": "titans/methods/__init__.py",
+      "sha256": "46b4cb3ecf334dabf23a141324c37811a05f0655e3b0ea99b2fc7c8c35cd7145",
+      "sha256_after": "46b4cb3ecf334dabf23a141324c37811a05f0655e3b0ea99b2fc7c8c35cd7145"
+    },
+    {
+      "path": "titans/methods/titans.py",
+      "sha256": "685c3337a36cee07a03498ea3dc94ae7d2827c7eb2d045c1dc610daf6fdd27f4",
+      "sha256_after": "685c3337a36cee07a03498ea3dc94ae7d2827c7eb2d045c1dc610daf6fdd27f4"
+    },
+    {
+      "path": "titans/optim/__init__.py",
+      "sha256": "97809859c569007d5f4c89f584935f7f383ad27adbcba3c962876547df61caa0",
+      "sha256_after": "97809859c569007d5f4c89f584935f7f383ad27adbcba3c962876547df61caa0"
+    },
+    {
+      "path": "titans/optim/gpu_ops.py",
+      "sha256": "e60491943d775df71be0bbcce8e513093f03197ca60ea733ed66c3a7cb5317f7",
+      "sha256_after": "e60491943d775df71be0bbcce8e513093f03197ca60ea733ed66c3a7cb5317f7"
+    },
+    {
+      "path": "titans/optim/kernels.py",
+      "sha256": "3081de45c7c600f4525083cee67854a41557b018038275536e54d71cf423c32a",
+      "sha256_after": "3081de45c7c600f4525083cee67854a41557b018038275536e54d71cf423c32a"
+    },
+    {
+      "path": "titans/runtime/__init__.py",
+      "sha256": "64f71545f1f74236176a709924410fecd79db1aeafb390907b656d5770e15b13",
+      "sha256_after": "64f71545f1f74236176a709924410fecd79db1aeafb390907b656d5770e15b13"
+    },
+    {
+      "path": "titans/runtime/backbones.py",
+      "sha256": "bc024c7be8e65c2308a81d5f78d5a41a6283cd50f6947e2f3f053eac498a356c",
+      "sha256_after": "bc024c7be8e65c2308a81d5f78d5a41a6283cd50f6947e2f3f053eac498a356c"
+    },
+    {
+      "path": "titans/runtime/connections.py",
+      "sha256": "92fb13cf65e6c1827257cdb0c0def35da3ec13b6555083571dfca3bbf521e20b",
+      "sha256_after": "92fb13cf65e6c1827257cdb0c0def35da3ec13b6555083571dfca3bbf521e20b"
+    },
+    {
+      "path": "titans/runtime/model.py",
+      "sha256": "acbe53b85c86a9aa1efe183e040c85e6fd7d3d7293ae905bfd4234038dccbf77",
+      "sha256_after": "acbe53b85c86a9aa1efe183e040c85e6fd7d3d7293ae905bfd4234038dccbf77"
+    },
+    {
+      "path": "titans/runtime/state.py",
+      "sha256": "f74d35c8e2de8041f81cfb476e58b4fac044a505d038d2c6aa0c3dc947e986d4",
+      "sha256_after": "f74d35c8e2de8041f81cfb476e58b4fac044a505d038d2c6aa0c3dc947e986d4"
+    },
+    {
+      "path": "titans/training/__init__.py",
+      "sha256": "3a35133a4081cdf9292e72e40e35dcc9bb139b26d1ac5555eb7d65644392f72e",
+      "sha256_after": "3a35133a4081cdf9292e72e40e35dcc9bb139b26d1ac5555eb7d65644392f72e"
+    },
+    {
+      "path": "titans/training/learning.py",
+      "sha256": "4bf00bf5a1e334a1af865ad1c74c9a7f3cb992efb42449208ef37d5bbd14540f",
+      "sha256_after": "4bf00bf5a1e334a1af865ad1c74c9a7f3cb992efb42449208ef37d5bbd14540f"
+    },
+    {
+      "path": "titans/training/posttraining.py",
+      "sha256": "d6e0a5d0349343f3b1604511129da1c72a060c430d79d37733deed44f6ed49f2",
+      "sha256_after": "d6e0a5d0349343f3b1604511129da1c72a060c430d79d37733deed44f6ed49f2"
+    },
+    {
+      "path": "titans/training/precision.py",
+      "sha256": "ee584a66e04c617033e6a4f8248561d217a9b260641c09c61c3c95d66f84081b",
+      "sha256_after": "ee584a66e04c617033e6a4f8248561d217a9b260641c09c61c3c95d66f84081b"
+    },
+    {
+      "path": "titans/training/pretraining.py",
+      "sha256": "3ae04e202b7357668ea6095d98a335d2aaf781ce5ab0118eecc4863c525783fd",
+      "sha256_after": "3ae04e202b7357668ea6095d98a335d2aaf781ce5ab0118eecc4863c525783fd"
+    },
+    {
+      "path": "titans/training/trainer.py",
+      "sha256": "bdddcbf880b1d30efb8e3af1d1846347d555cd803bd22f4e7a0018c86b6c51d9",
+      "sha256_after": "bdddcbf880b1d30efb8e3af1d1846347d555cd803bd22f4e7a0018c86b6c51d9"
+    },
+    {
+      "path": "tests/test_memory.py",
+      "sha256": "3a39df83d6a6bf3d089ef1303d8b3a881576c9029669d677d9b0d139d5c0a6ea",
+      "sha256_after": "3a39df83d6a6bf3d089ef1303d8b3a881576c9029669d677d9b0d139d5c0a6ea"
+    },
+    {
+      "path": "tests/test_segmented_mac.py",
+      "sha256": "4784a512b24117f6533b507cf5b59a06e2675167f08130d4ab9ff2b3f668db72",
+      "sha256_after": "4784a512b24117f6533b507cf5b59a06e2675167f08130d4ab9ff2b3f668db72"
+    },
+    {
+      "path": "tests/test_frozen_mac.py",
+      "sha256": "5cc320d012b2dad78316824ed90ababe70b5e30e2818542b24cd07436b856aaf",
+      "sha256_after": "5cc320d012b2dad78316824ed90ababe70b5e30e2818542b24cd07436b856aaf"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "648ea8c0f6c3ccbe27325ed775a1640bfd2be29533100515d0e8721636bd8e2e",
+      "sha256_after": "648ea8c0f6c3ccbe27325ed775a1640bfd2be29533100515d0e8721636bd8e2e"
+    },
+    {
+      "path": "tests/support/models.py",
+      "sha256": "fd5a7ca08cb4291bd77c94e481130a0aec04522db2b24580e9309b346431c9d2",
+      "sha256_after": "fd5a7ca08cb4291bd77c94e481130a0aec04522db2b24580e9309b346431c9d2"
+    },
+    {
+      "path": "tests/support/memory.py",
+      "sha256": "63d46822d7907cdbd7927e2b01819ffbea01a65ff5f9c0446edd9bfc2581a198",
+      "sha256_after": "63d46822d7907cdbd7927e2b01819ffbea01a65ff5f9c0446edd9bfc2581a198"
+    },
+    {
+      "path": "tests/support/reference.py",
+      "sha256": "14d541f32351b3afb2c526d33c83f90feeee883e32e06746dcabb8742947fc98",
+      "sha256_after": "14d541f32351b3afb2c526d33c83f90feeee883e32e06746dcabb8742947fc98"
+    }
+  ],
+  "output_directory": "validation/frozen_mac/numerical-002",
+  "declared_results": [
+    "validation/frozen_mac/numerical-002/junit.xml"
+  ],
+  "outputs": [
+    {
+      "path": "validation/frozen_mac/numerical-002/stdout.txt",
+      "sha256": "97a119214c6414174fa87178ced27486dcdc3f8c1bd6cb5631bc710ac6ad5ba1",
+      "kind": "log"
+    },
+    {
+      "path": "validation/frozen_mac/numerical-002/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "validation/frozen_mac/numerical-002/junit.xml",
+      "sha256": "c3e78f15bdd7ed565893ab12fe4436fbc855711b545da23351d7a91ad51e9fdd",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

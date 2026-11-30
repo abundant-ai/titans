@@ -1,0 +1,10 @@
+{
+  "sandbox_id": "sb-GwQNFQ4g8BIrkzgsSR49Bq",
+  "parent_app_id": "ap-7oDJGQJPkGhhT8cbSlWeiu",
+  "parent_app": "__harbor__",
+  "environment": "testing",
+  "name": "paper-fixes-r3-g2-rotary-shift-20261130",
+  "gpu_count": 1,
+  "timeout_seconds": 2400,
+  "job": "rotary-shift"
+}

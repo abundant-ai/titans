@@ -1,0 +1,10 @@
+{
+  "sandbox_id": "sb-fWG7sBPkLRG6zbk3laGvWb",
+  "parent_app_id": "ap-7oDJGQJPkGhhT8cbSlWeiu",
+  "parent_app": "__harbor__",
+  "environment": "testing",
+  "name": "paper-fixes-r2-g4-pretrain-identity-20261130",
+  "gpu_count": 1,
+  "timeout_seconds": 3600,
+  "job": "scratch-pretrain"
+}

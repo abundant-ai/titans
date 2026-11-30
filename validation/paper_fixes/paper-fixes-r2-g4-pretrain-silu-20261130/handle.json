@@ -1,0 +1,10 @@
+{
+  "sandbox_id": "sb-lfQcC5tQF3L518AVGSTNlA",
+  "parent_app_id": "ap-7oDJGQJPkGhhT8cbSlWeiu",
+  "parent_app": "__harbor__",
+  "environment": "testing",
+  "name": "paper-fixes-r2-g4-pretrain-silu-20261130",
+  "gpu_count": 1,
+  "timeout_seconds": 3600,
+  "job": "scratch-pretrain"
+}

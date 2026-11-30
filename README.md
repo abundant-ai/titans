@@ -46,6 +46,7 @@ these policies; it does not accept a replacement ingestion loop.
 ```text
 titans/
   core/       # Protocols, configuration and input/output records
+  data/       # Offline chat formatting, answer masks and block packing
   runtime/    # Fixed backbone choices, stream lifecycle and connections
   methods/
     titans.py # Titans architecture, transition, MAC/MAG and convenience model
@@ -78,7 +79,10 @@ result = model.pretrain(
 )
 ```
 
-The decoder has 24 blocks, hidden width 1,024 and 16 attention heads. Its remaining
+The decoder has 24 blocks, hidden width 1,536 and 16 attention heads. The default
+model has **1,225,139,784 parameters**, including untied Qwen-sized vocabulary
+matrices and Titans memory in every block. `model.parameter_counts()` reports the
+component breakdown. Its remaining
 architecture settings are also fixed. `pretrain` jointly trains the backbone and
 memory in FP32 with batch size 1 and one optimizer step per 4,096 input tokens.
 Instance memory continues across documents and batches. Ordinary decoder KV resets
@@ -142,7 +146,7 @@ of earlier documents. W-only updates do not affect other streams.
 ```python
 from collections.abc import Iterable
 from pathlib import Path
-from titans import TrainingConfig, TrainingEpisode, TrainingQuestion
+from titans import TrainingConfig, TrainingEpisode, TrainingQuestion, posttraining_blocks
 
 
 def generate(seed: int) -> Iterable[TrainingEpisode]:
@@ -161,24 +165,24 @@ def generate(seed: int) -> Iterable[TrainingEpisode]:
     )
 
 
-result = model.fit(
-    generate,
-    TrainingConfig(Path("checkpoints/run"), max_tokens=10_000,
-                   sequence_length=2048, objective="document_qa"),
-    update=GradientUpdate(targets="phi", learning_rate=1e-4),
-)
+blocks = list(posttraining_blocks(generate(0), model.tokenizer))
+result = model.fit(blocks, TrainingConfig(Path("checkpoints/run"), max_tokens=10_000,
+                                          objective="document_qa"))
 ```
 
-This tiny episode demonstrates the interface, not a useful training corpus.
-Each episode starts a new stream; all documents within it share state. The
-custom-update path takes one update per complete QA item and truncates document
-history at the configured unroll limit. Feedback must fit in one unroll. If the
-remaining token budget cannot fit it, training stops before that item.
+Prepare real corpora with the same offline adapter or supply `Observe` and
+`AnswerTokens` events. QA training uses one instance, FP32 and at most 4,096
+forwarded tokens per block. Only assistant content and its closing marker are
+directly supervised; their gradients still reach earlier document writes in
+the block. Document memory continues across blocks and episodes. QA branches
+are discarded. Each supervised block produces one clipped AdamW step; blocks
+without targets produce none.
 
-Without an explicit `update`, `fit` retains the accumulated AdamW path for phi,
-with `document_qa`, `language_modeling`, or `mixed` supervision routing. `loss=` can
-replace its cross-entropy as well. Explicit update rules currently use
-`document_qa` routing; `tokens_per_step` applies only to accumulated AdamW.
+The legacy prefill, accumulation, truncation and episode-reset settings do not
+control this path. `loss=` preserves the custom objective contract. Explicit
+`update=` rules own their optimizer and run once per complete QA. Historical
+language-modeling inputs retain the legacy trainer. See [post-training](docs/posttraining.md)
+for formatting, boundary behavior and checkpoint compatibility.
 
 ## Save and restore
 
@@ -233,11 +237,12 @@ and [earlier pilot notes](docs/pilot_notes.md). Historical H100 measurements in
 held-out QA quality must be measured for the new protocols.
 
 
-### Memory across training episodes
+### Memory across training blocks
 
-`TrainingConfig(…, episode_memory="reset")` starts each episode with fresh
-memory and is the default. Use `episode_memory="carry"` to continue document
-memory sequentially across episodes within one `fit` call. Question checkpoint
-counts stay local to each episode. This option does not enable parallel execution
-or share state between workers. See [episode memory policy](docs/pretraining.md#choose-whether-episodes-share-memory)
-for examples, gradient boundaries and checkpoint behavior.
+`pretrain` and standard QA `fit` carry document memory across blocks and documents.
+They detach gradients at block boundaries and refresh ordinary attention context.
+Memory weights are trained only by the inner write rule: every stream starts from a
+fixed random initialization that no outer optimizer updates.
+QA teacher tokens stay on disposable branches. See [post-training](docs/posttraining.md)
+for packing, masking and custom-update behavior. The `episode_memory` switch is
+retained only by [legacy language-model training](docs/pretraining.md#legacy-language-model-episode-continuation).

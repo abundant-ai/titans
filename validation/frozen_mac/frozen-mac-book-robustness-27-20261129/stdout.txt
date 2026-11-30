@@ -1,0 +1,20 @@
+device NVIDIA H100 80GB HBM3
+development robustness short 10 60
+development robustness short 20 60
+development robustness short 30 60
+development robustness short 40 60
+development robustness short 50 60
+development robustness short 60 60
+development robustness far 10 30
+development robustness far 20 30
+development robustness far 30 30
+development robustness interleaved 10 60
+development robustness interleaved 20 60
+development robustness interleaved 30 60
+development robustness interleaved 40 60
+development robustness interleaved 50 60
+development robustness interleaved 60 60
+development robustness scaled8 10 20
+development robustness scaled8 20 20
+development robustness scaled32 5 5
+experiment complete frozen-mac-book-robustness-27-20261129

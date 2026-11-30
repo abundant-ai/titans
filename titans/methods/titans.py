@@ -36,6 +36,9 @@ if TYPE_CHECKING:
     from transformers import LlamaForCausalLM, PreTrainedTokenizerBase, Qwen2ForCausalLM
 
 
+PRETRAINED_FORGET_HALF_LIFE = 65_536
+
+
 @dataclass(frozen=True)
 class TitansConfig(RuntimeConfig):
     """Memory and local-attention settings for the Titans method.
@@ -47,6 +50,8 @@ class TitansConfig(RuntimeConfig):
     Fresh models use a residual GELU network with non-affine LayerNorm (eps=1e-5).
     An omitted hidden dimension expands the memory width by four. Legacy checkpoints
     retain their original SiLU network through memory_variant="legacy".
+    forget_target="zero" is the paper's decay toward zero weights. "initial" decays
+    toward the fixed starting weights instead: M <- (1 - alpha) M + alpha M_init + S.
     """
 
     memory_dim: int = 128
@@ -59,6 +64,20 @@ class TitansConfig(RuntimeConfig):
     use_liger: bool = True
     memory_variant: Literal["paper", "legacy"] = field(default="paper", kw_only=True)
 
+    initial_forget_half_life: int | None = field(default=None, kw_only=True)
+    forget_target: Literal["zero", "initial"] = field(default="zero", kw_only=True)
+
+    @property
+    def initial_forget_logit(self) -> float:
+        """Return the zero-input forget logit for the configured half-life in tokens.
+
+        A retained fraction of one half after H steps requires
+        (1 - sigmoid(b))**H = 1/2. The historical scalar bias was -5.
+        """
+        if self.initial_forget_half_life is None:
+            return -5.0
+        return math.log(math.expm1(math.log(2) / self.initial_forget_half_life))
+
     def __post_init__(self) -> None:
         """Validate the fixed runtime and this method's dimensions and update rates."""
         super().__post_init__()
@@ -66,6 +85,8 @@ class TitansConfig(RuntimeConfig):
             object.__setattr__(self, "memory_hidden_dim", 4 * self.memory_dim)
         if self.memory_variant not in ("paper", "legacy"):
             raise ValueError("memory_variant must be paper or legacy")
+        if self.forget_target not in ("zero", "initial"):
+            raise ValueError("forget_target must be zero or initial")
         if self.memory_variant == "paper" and self.memory_dim < 2:
             raise ValueError("Paper memory requires memory_dim >= 2 for LayerNorm")
         if min(self.memory_dim, self.memory_hidden_dim, self.memory_depth,
@@ -73,6 +94,10 @@ class TitansConfig(RuntimeConfig):
             raise ValueError("Memory dimensions, chunk size and kernel must be positive")
         if not 0 < self.max_inner_learning_rate <= 1:
             raise ValueError("max_inner_learning_rate must be in (0, 1]")
+        if self.initial_forget_half_life is not None and (
+            type(self.initial_forget_half_life) is not int or self.initial_forget_half_life < 1
+        ):
+            raise ValueError("initial_forget_half_life must be a positive integer token count")
         if not math.isfinite(self.gate_bias):
             raise ValueError("gate_bias must be finite")
 
@@ -139,7 +164,7 @@ def chunk_update(
     alpha: Tensor,
     eta: Tensor,
     theta: Tensor,
-    *, paper: bool = False,
+    *, paper: bool = False, anchor: tuple[Tensor, ...] | None = None,
 ) -> tuple[tuple[Tensor, ...], tuple[Tensor, ...]]:
     """Apply equations 13--14 with gradients evaluated at chunk-start weights.
 
@@ -153,6 +178,9 @@ def chunk_update(
         theta: Nonnegative inner learning rates [batch, tokens].
         paper: Differentiate the GELU/residual/LayerNorm network when True.
             LayerNorm is non-affine with epsilon 1e-5.
+        anchor: Optional matrices broadcastable to weights. When given, forgetting
+            decays toward them: M_i = (1 - alpha_i) M_(i-1) + alpha_i anchor + S_i.
+            None keeps the paper's decay toward zero, unchanged bit for bit.
 
     Returns:
         Final weights and momentum. No input tensor is mutated. The loss is the
@@ -198,10 +226,13 @@ def chunk_update(
         inputs = activations[index]
         weight_gradient = delta.transpose(-1, -2) @ (weight_coeff[..., None] * inputs)
         momentum_gradient = delta.transpose(-1, -2) @ (momentum_coeff[..., None] * inputs)
-        new_weights.append(
-            old_weight_coeff * weights[index] + old_momentum_coeff * momentum[index]
-            - weight_gradient
-        )
+        if anchor is None:
+            retained = old_weight_coeff * weights[index]
+        else:
+            # sum_i alpha_i * prod_(j>i)(1 - alpha_j) telescopes to 1 - prod(1 - alpha).
+            # This form keeps weights equal to the anchor an exact fixed point.
+            retained = weights[index] + (1 - old_weight_coeff) * (anchor[index] - weights[index])
+        new_weights.append(retained + old_momentum_coeff * momentum[index] - weight_gradient)
         new_momentum.append(final_momentum_coeff * momentum[index] - momentum_gradient)
         if index:
             z = preactivations[index - 1]
@@ -246,6 +277,16 @@ class MemoryState:
         self.momentum = tuple(t.detach() for t in self.momentum)
         self.pending = self.pending.detach()
         self.conv_tail = self.conv_tail.detach()
+
+    def resume_reads(self, previous: "MemoryState") -> None:
+        """Continue the read-side convolution history of an earlier retrieval cursor.
+
+        Args:
+            previous: The cursor that served the preceding MAC segment. Its tail holds
+                projected layer inputs. A fresh copy of live memory would instead carry
+                projected attention outputs, which belong to the write path.
+        """
+        self.conv_tail = previous.conv_tail.clone()
 
     def tensors(self) -> tuple[Tensor, ...]:
         """Return weights, momentum, unfinished writes and convolution history."""
@@ -292,31 +333,48 @@ class NeuralMemory(MemoryModule):
         self.mix_gate = nn.Linear(hidden_size, hidden_size)
         self.read_norm = nn.LayerNorm(width)
         sizes = [width] + [config.memory_hidden_dim] * (config.memory_depth - 1) + [width]
+        # Fixed starting memory. Only the inner write rule trains memory weights, so
+        # these stay out of the outer optimizer; see inner_parameters.
         self.initial_weights = nn.ParameterList(
-            nn.Parameter(torch.empty(out_size, in_size))
+            nn.Parameter(torch.empty(out_size, in_size), requires_grad=False)
             for in_size, out_size in zip(sizes[:-1], sizes[1:], strict=True)
         )
         for parameter in self.initial_weights:
             nn.init.xavier_uniform_(parameter)
         nn.init.zeros_(self.gates.weight)
         with torch.no_grad():
-            self.gates.bias.copy_(torch.tensor([-5.0, 2.0, -2.0]))
+            self.gates.bias.copy_(self.gates.bias.new_tensor([config.initial_forget_logit, 2.0, -2.0]))
         nn.init.zeros_(self.mix_gate.weight)
         nn.init.constant_(self.mix_gate.bias, config.gate_bias)
 
+    def inner_parameters(self) -> tuple[nn.Parameter, ...]:
+        """Return parameters that only the inner write rule may shape.
+
+        Returns:
+            The fixed starting memory. The runtime excludes these from every outer
+            optimizer; they remain registered so checkpoints store the starting point.
+        """
+        return tuple(self.initial_weights)
+
+    def _starting_weights(self) -> tuple[Tensor, ...]:
+        """Return the starting memory in fast-weight precision, cut from any graph."""
+        parameter = self.initial_weights[0]
+        dtype = torch.float64 if parameter.dtype == torch.float64 else torch.float32
+        return tuple(p.detach().to(dtype).unsqueeze(0) for p in self.initial_weights)
+
     def initial_state(self, batch_size: int = 1) -> MemoryState:
-        """Create a fresh differentiable stream from learned initial weights.
+        """Create a fresh stream from the fixed starting weights.
 
         Args:
             batch_size: Number of independent streams processed by the memory core.
 
         Returns:
-            A state with zero momentum and empty pending updates.
+            A state with zero momentum and empty pending updates. Its weights carry no
+            graph to the starting parameters; writes are the only source of gradient.
         """
         parameter = self.initial_weights[0]
         dtype = torch.float64 if parameter.dtype == torch.float64 else torch.float32
-        weights = tuple(p.to(dtype).unsqueeze(0).expand(batch_size, -1, -1).clone()
-                        for p in self.initial_weights)
+        weights = tuple(w.expand(batch_size, -1, -1).clone() for w in self._starting_weights())
         pending = torch.empty(batch_size, 0, 2 * self.config.memory_dim + 3,
                               device=parameter.device, dtype=dtype)
         tail = torch.zeros(batch_size, 3 * self.config.memory_dim, self.config.conv_kernel - 1,
@@ -372,6 +430,7 @@ class NeuralMemory(MemoryModule):
             raise TypeError("Titans requires its own MemoryState")
         from titans.optim.kernels import (
             combine_read,
+            compiled_anchored_chunk_update,
             compiled_chunk_update,
             compiled_combine_read,
             compiled_project_tokens,
@@ -381,7 +440,15 @@ class NeuralMemory(MemoryModule):
 
         project = compiled_project_tokens if self.config.compile_kernels else project_tokens
         retrieve = compiled_read if self.config.compile_kernels else mlp
-        update = compiled_chunk_update if self.config.compile_kernels else chunk_update
+        # The anchored rule has its own compiled entry point, and the keyword is passed
+        # only when set, so the default path and its callers keep their exact signature.
+        if self.config.forget_target == "initial":
+            update = (compiled_anchored_chunk_update if self.config.compile_kernels
+                      else chunk_update)
+            forgetting = {"anchor": self._starting_weights()}
+        else:
+            update = compiled_chunk_update if self.config.compile_kernels else chunk_update
+            forgetting = {}
         combine = compiled_combine_read if self.config.compile_kernels else combine_read
         query, key, value, gates, state.conv_tail = project(
             hidden, state.conv_tail, self.qkv.weight, self.conv.weight, self.conv.bias,
@@ -407,7 +474,7 @@ class NeuralMemory(MemoryModule):
                     k, v, g = state.pending.split((width, width, 3), -1)
                     state.weights, state.momentum = update(
                         state.weights, state.momentum, k, v, g[..., 0], g[..., 1], g[..., 2],
-                        paper=self.config.memory_variant == "paper",
+                        paper=self.config.memory_variant == "paper", **forgetting,
                     )
                     state.pending = state.pending[:, :0].clone()
                     if post_write:
@@ -653,6 +720,38 @@ class TitansMACConnection(ResidualConnection):
         return context.hidden + attention * F.silu(plan.memory_output)
 
 
+class PretrainedMACConnection(TitansMACConnection):
+    """MAC for a pretrained attention branch, with its output gate centered at one."""
+
+    def combine(self, context: ConnectionContext, attention: Tensor,
+                plan: ConnectionPlan) -> Tensor:
+        """Modulate the host attention without suppressing it when a read is zero.
+
+        Args:
+            context: Host residual stream before attention.
+            attention: Host attention over real tokens and retrieved context.
+            plan: Projected post-write memory read in the host feature space.
+
+        Returns:
+            The residual plus attention scaled elementwise between zero and two.
+            A zero read preserves attention and has unit gate derivative.
+        """
+        return context.hidden + attention * (1 + torch.tanh(plan.memory_output))
+
+
+def pretrained_mac_connection(layer_index: int, hidden_size: int) -> BackboneConnection:
+    """Build identity-centered MAC for a pretrained layer.
+
+    Args:
+        layer_index: Layer selected by the runtime.
+        hidden_size: Decoder width; the parameter-free gate is elementwise.
+
+    Returns:
+        A fresh connection using the ordinary MAC read and write schedule.
+    """
+    return PretrainedMACConnection()
+
+
 def titans_mac_connection(layer_index: int, hidden_size: int) -> BackboneConnection:
     """Build the default memory-as-context connection.
 
@@ -722,8 +821,8 @@ class TitansModel(ContinualModel):
         if memory_factory is not None and memory_architecture is not None:
             raise ValueError("Supply one memory architecture factory")
         super().__init__(backbone, tokenizer, config,
-                         memory_architecture=memory_architecture or memory_factory or TitansArchitecture(config),
-                         connection_factory=connection_factory or titans_mac_connection)
+                         memory_architecture=memory_architecture or memory_factory,
+                         connection_factory=connection_factory)
 
     @classmethod
     def from_scratch(
@@ -734,7 +833,7 @@ class TitansModel(ContinualModel):
         device: str = "cpu", dtype: torch.dtype = torch.float32,
         seed: int = 0, local_files_only: bool = False,
     ) -> Self:
-        """Build the fixed 24-block, 1024-wide, 16-head scratch model with Titans.
+        """Build the fixed 24-block, 1536-wide, 16-head scratch model with Titans.
 
         Args:
             config: Memory and runtime settings; the decoder architecture is fixed.
@@ -788,7 +887,7 @@ class TitansModel(ContinualModel):
     def load_pretrained(
         cls, path: str | Path, *, device: str = "cpu", dtype: torch.dtype = torch.float32,
         connection_factory: ConnectionFactory | None = None,
-        memory_architecture: MemoryArchitecture | None = None,
+        memory_architecture: MemoryArchitecture | None = None, upgrade_pretrained_mac: bool = False,
     ) -> Self:
         """Restore a Titans checkpoint, including the previous version's format.
 
@@ -798,10 +897,11 @@ class TitansModel(ContinualModel):
             path: Directory written by save_pretrained.
             device: Single target device.
             dtype: Backbone and adapter parameter dtype.
+            upgrade_pretrained_mac: Use pretrained gate and forgetting defaults for an older Qwen MAC archive.
 
         Returns:
             Trained Titans parameters with fresh stream ownership.
         """
         return super().load_pretrained(path, memory_architecture=memory_architecture,
                                        connection_factory=connection_factory,
-                                       device=device, dtype=dtype)
+                                       device=device, dtype=dtype, upgrade_pretrained_mac=upgrade_pretrained_mac)

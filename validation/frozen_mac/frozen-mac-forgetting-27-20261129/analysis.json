@@ -1,0 +1,784 @@
+{
+  "scaled8": {
+    "original": {
+      "n": 20,
+      "early_correct": 5,
+      "full_correct": 2,
+      "lost_after_initial_success": 3,
+      "mean_final_weight_norms": [
+        3.3940696597099302,
+        2.624704623222351
+      ],
+      "median_sum_alpha": 1.944130270203459,
+      "failures": [
+        {
+          "id": "train/qa1/scaled8/807",
+          "target": "garden",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I'm not sure where you're asking this question. Could you please provide more context or information",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where Sandra is. I don't have any information about a person named Sandra",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 13236,
+            "capture_chunk": 828,
+            "tokens_after_fact": 80,
+            "source_tokens": 13317
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/311",
+          "target": "garden",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't have any information about a person named Sandra. Can you please provide me with more",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't have any information about a person named Sandra. Can you please provide me with more",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 12457,
+            "capture_chunk": 779,
+            "tokens_after_fact": 416,
+            "source_tokens": 12874
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/4162",
+          "target": "bedroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't know where John is. I don't have any information about John's current location",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where John is. Can you give me any additional information or context about where",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 10845,
+            "capture_chunk": 678,
+            "tokens_after_fact": 2233,
+            "source_tokens": 13079
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/1224",
+          "target": "garden",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't have any information about a person named John. Can you please provide me with more",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't have any information about where John is. Can you provide me with more context or",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 12481,
+            "capture_chunk": 781,
+            "tokens_after_fact": 854,
+            "source_tokens": 13336
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/471",
+          "target": "bathroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't know where you are referring to. Could you please provide more context or information so",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I'm not sure where you are asking this question from. Could you please provide me with more",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 11095,
+            "capture_chunk": 694,
+            "tokens_after_fact": 1863,
+            "source_tokens": 12959
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/4917",
+          "target": "bathroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't know where you are asking about. Could you please provide me with more information or",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where you are asking about. Could you please provide me with more information or",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 13134,
+            "capture_chunk": 821,
+            "tokens_after_fact": 1,
+            "source_tokens": 13136
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/3830",
+          "target": "office",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't have any information about a person named John. Could you please provide me with more",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't have any information about a person named John. Could you please provide me with more",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 13102,
+            "capture_chunk": 819,
+            "tokens_after_fact": 1,
+            "source_tokens": 13104
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/2667",
+          "target": "bedroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "bedroom",
+              "correct": true
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where Sandra is. I don't have any information about a person named Sandra",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 172,
+            "capture_chunk": 11,
+            "tokens_after_fact": 13349,
+            "source_tokens": 13522
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/3644",
+          "target": "office",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "office",
+              "correct": true
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't have any information about where Mary is. Can you provide me with more context or",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 2371,
+            "capture_chunk": 149,
+            "tokens_after_fact": 8896,
+            "source_tokens": 11268
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/2726",
+          "target": "kitchen",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't have any information about a person named John. Could you please provide more context or",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where John is. Can you provide me with more information or context about where",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 11633,
+            "capture_chunk": 728,
+            "tokens_after_fact": 528,
+            "source_tokens": 12162
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/3624",
+          "target": "kitchen",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "Sorry, I don't know where Daniel is. I can't help you with this.",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where Daniel is. I don't have any information about a person named Daniel",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 7156,
+            "capture_chunk": 448,
+            "tokens_after_fact": 6157,
+            "source_tokens": 13314
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/4722",
+          "target": "garden",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't know where Sandra is. Can you give me some more information about her?",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where Sandra is. I don't have any information about her location. Can",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 8942,
+            "capture_chunk": 559,
+            "tokens_after_fact": 3997,
+            "source_tokens": 12940
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/4702",
+          "target": "bathroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I'm not sure who Daniel is. Can you please provide more information or context so I can",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where Daniel is. I don't have any information about a person named Daniel",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 8570,
+            "capture_chunk": 536,
+            "tokens_after_fact": 4400,
+            "source_tokens": 12971
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/861",
+          "target": "bedroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't know where you are asking this question from. Could you please provide me with more",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where you are asking about. Could you please provide me with more context or",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 12073,
+            "capture_chunk": 755,
+            "tokens_after_fact": 312,
+            "source_tokens": 12386
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/3981",
+          "target": "hallway",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "hallway",
+              "correct": true
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where you are asking about. Could you please provide more context or information so",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 4179,
+            "capture_chunk": 262,
+            "tokens_after_fact": 9043,
+            "source_tokens": 13223
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/3440",
+          "target": "bedroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "Sorry, but I can't assist with that.",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't have any information about a person named Sandra. Could you please provide more context or",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 3164,
+            "capture_chunk": 198,
+            "tokens_after_fact": 10293,
+            "source_tokens": 13458
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/3215",
+          "target": "kitchen",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't know where you are asking about. Could you please provide more context or information so",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't have any information about a person named Mary. Can you please provide me with more",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 7856,
+            "capture_chunk": 492,
+            "tokens_after_fact": 5147,
+            "source_tokens": 13004
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/4128",
+          "target": "bedroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't know where you are referring to. Could you please give me more context or information",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where Mary is. I don't have any information about her location. Can",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 7574,
+            "capture_chunk": 474,
+            "tokens_after_fact": 5744,
+            "source_tokens": 13319
+          }
+        }
+      ]
+    },
+    "forget_odds_0.01": {
+      "n": 20,
+      "early_correct": 16,
+      "full_correct": 16,
+      "lost_after_initial_success": 0,
+      "mean_final_weight_norms": [
+        13.932184505462647,
+        13.879645299911498
+      ],
+      "median_sum_alpha": 0.04152587258522544,
+      "failures": [
+        {
+          "id": "train/qa1/scaled8/471",
+          "target": "bathroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "garden",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "garden",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 11095,
+            "capture_chunk": 694,
+            "tokens_after_fact": 1863,
+            "source_tokens": 12959
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/3830",
+          "target": "office",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "garden",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "garden",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 13102,
+            "capture_chunk": 819,
+            "tokens_after_fact": 1,
+            "source_tokens": 13104
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/3644",
+          "target": "office",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "bedroom",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "bedroom",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 2371,
+            "capture_chunk": 149,
+            "tokens_after_fact": 8896,
+            "source_tokens": 11268
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/1663",
+          "target": "hallway",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "bedroom",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "bedroom",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 10312,
+            "capture_chunk": 645,
+            "tokens_after_fact": 2686,
+            "source_tokens": 12999
+          }
+        }
+      ]
+    },
+    "no_forgetting": {
+      "n": 20,
+      "early_correct": 16,
+      "full_correct": 16,
+      "lost_after_initial_success": 0,
+      "mean_final_weight_norms": [
+        14.503033018112182,
+        14.44942331314087
+      ],
+      "median_sum_alpha": 0.0,
+      "failures": [
+        {
+          "id": "train/qa1/scaled8/471",
+          "target": "bathroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "garden",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "garden",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 11095,
+            "capture_chunk": 694,
+            "tokens_after_fact": 1863,
+            "source_tokens": 12959
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/3830",
+          "target": "office",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "garden",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "garden",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 13102,
+            "capture_chunk": 819,
+            "tokens_after_fact": 1,
+            "source_tokens": 13104
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/3644",
+          "target": "office",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "bedroom",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "bedroom",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 2371,
+            "capture_chunk": 149,
+            "tokens_after_fact": 8896,
+            "source_tokens": 11268
+          }
+        },
+        {
+          "id": "train/qa1/scaled8/1663",
+          "target": "hallway",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "bedroom",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "bedroom",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 10312,
+            "capture_chunk": 645,
+            "tokens_after_fact": 2686,
+            "source_tokens": 12999
+          }
+        }
+      ]
+    }
+  },
+  "scaled32": {
+    "original": {
+      "n": 5,
+      "early_correct": 0,
+      "full_correct": 0,
+      "lost_after_initial_success": 0,
+      "mean_final_weight_norms": [
+        3.1884865283966066,
+        1.6008904218673705
+      ],
+      "median_sum_alpha": 3.247841484611854,
+      "failures": [
+        {
+          "id": "train/qa1/scaled32/807",
+          "target": "garden",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't have any information about a person named Sandra. Could you please provide more context or",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where Sandra is. Could you please provide me with more information or context about",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 52884,
+            "capture_chunk": 3306,
+            "tokens_after_fact": 320,
+            "source_tokens": 53205
+          }
+        },
+        {
+          "id": "train/qa1/scaled32/2360",
+          "target": "bedroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't know where Daniel is. Can you give me some more information or context about where",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where Daniel is. I don't have any information about a person named Daniel",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 16169,
+            "capture_chunk": 1011,
+            "tokens_after_fact": 15840,
+            "source_tokens": 32010
+          }
+        },
+        {
+          "id": "train/qa1/scaled32/311",
+          "target": "garden",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't have any information about a person named Sandra. Could you please provide more context or",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't have any information about a person named Sandra. Could you please provide me with more",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 49729,
+            "capture_chunk": 3109,
+            "tokens_after_fact": 1664,
+            "source_tokens": 51394
+          }
+        },
+        {
+          "id": "train/qa1/scaled32/4162",
+          "target": "bedroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't know where John is. I don't have any information about your friend John.",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't have any information about a person named John. Could you please provide me with more",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 43245,
+            "capture_chunk": 2703,
+            "tokens_after_fact": 8929,
+            "source_tokens": 52175
+          }
+        },
+        {
+          "id": "train/qa1/scaled32/1224",
+          "target": "garden",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't have any information about a person named John. Could you please provide me with more",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "I'm sorry, but I don't know where John is. I don't have any information about a person named John",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 49849,
+            "capture_chunk": 3116,
+            "tokens_after_fact": 3398,
+            "source_tokens": 53248
+          }
+        }
+      ]
+    },
+    "forget_odds_0.01": {
+      "n": 5,
+      "early_correct": 4,
+      "full_correct": 3,
+      "lost_after_initial_success": 1,
+      "mean_final_weight_norms": [
+        12.817031097412109,
+        12.69561939239502
+      ],
+      "median_sum_alpha": 0.1378016769158421,
+      "failures": [
+        {
+          "id": "train/qa1/scaled32/2360",
+          "target": "bedroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "bedroom",
+              "correct": true
+            },
+            "matrices_only": {
+              "generated": "bathroom",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 16169,
+            "capture_chunk": 1011,
+            "tokens_after_fact": 15840,
+            "source_tokens": 32010
+          }
+        },
+        {
+          "id": "train/qa1/scaled32/1224",
+          "target": "garden",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "I'm sorry, but I don't know where you are referring to. Can you please provide more context or information so",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "bedroom",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 49849,
+            "capture_chunk": 3116,
+            "tokens_after_fact": 3398,
+            "source_tokens": 53248
+          }
+        }
+      ]
+    },
+    "no_forgetting": {
+      "n": 5,
+      "early_correct": 4,
+      "full_correct": 3,
+      "lost_after_initial_success": 1,
+      "mean_final_weight_norms": [
+        14.56311912536621,
+        14.459145736694335
+      ],
+      "median_sum_alpha": 0.0,
+      "failures": [
+        {
+          "id": "train/qa1/scaled32/2360",
+          "target": "bedroom",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "bedroom",
+              "correct": true
+            },
+            "matrices_only": {
+              "generated": "bathroom",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 16169,
+            "capture_chunk": 1011,
+            "tokens_after_fact": 15840,
+            "source_tokens": 32010
+          }
+        },
+        {
+          "id": "train/qa1/scaled32/1224",
+          "target": "garden",
+          "answers": {
+            "after_requested_fact": {
+              "generated": "bedroom",
+              "correct": false
+            },
+            "matrices_only": {
+              "generated": "bedroom",
+              "correct": false
+            }
+          },
+          "boundary": {
+            "fact_end_token": 49849,
+            "capture_chunk": 3116,
+            "tokens_after_fact": 3398,
+            "source_tokens": 53248
+          }
+        }
+      ]
+    }
+  }
+}

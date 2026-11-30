@@ -1,0 +1,98 @@
+{
+  "claim_id": "FROZEN_MAC_NUMERICAL_001",
+  "mathematics": {
+    "assertion_tested": "Optimized Titans writes and outer derivatives match independent autograd on finite test cases; frozen one/two-layer MAC has source-write gradients, causal splitting and a matching central difference.",
+    "coefficient_domain": "Floating-point FP64 reference checks and explicitly documented FP32 runtime checks",
+    "conventions": "Squared-error sum; chunk-start gradient evaluation; residual GELU plus non-affine LayerNorm; RMSNorm promoted to FP64 only for end-to-end finite differences.",
+    "inputs": [
+      "Deterministic tiny Llama/Qwen fixtures",
+      "Random memory dimensions and gates from tests/support/memory.py"
+    ],
+    "bounds": {
+      "memory_depths": [
+        1,
+        2,
+        3
+      ],
+      "write_lengths": [
+        1,
+        2,
+        7,
+        32
+      ],
+      "decoder_memory_placements": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "directional_difference_epsilon": 1e-05
+    },
+    "non_claims": [
+      "No learned recall claim",
+      "No proof for all weights or arbitrary precision",
+      "No equality of interleaved causal MAC with every paper layout"
+    ]
+  },
+  "execution_artifacts": [
+    "titans/__init__.py",
+    "titans/core/__init__.py",
+    "titans/core/protocols.py",
+    "titans/core/types.py",
+    "titans/data/__init__.py",
+    "titans/data/chat.py",
+    "titans/data/posttraining.py",
+    "titans/methods/__init__.py",
+    "titans/methods/titans.py",
+    "titans/optim/__init__.py",
+    "titans/optim/gpu_ops.py",
+    "titans/optim/kernels.py",
+    "titans/runtime/__init__.py",
+    "titans/runtime/backbones.py",
+    "titans/runtime/connections.py",
+    "titans/runtime/model.py",
+    "titans/runtime/state.py",
+    "titans/training/__init__.py",
+    "titans/training/learning.py",
+    "titans/training/posttraining.py",
+    "titans/training/precision.py",
+    "titans/training/pretraining.py",
+    "titans/training/trainer.py",
+    "tests/test_memory.py",
+    "tests/test_segmented_mac.py",
+    "tests/test_frozen_mac.py",
+    "tests/conftest.py",
+    "tests/support/models.py",
+    "tests/support/memory.py",
+    "tests/support/reference.py"
+  ],
+  "software": [
+    {
+      "name": "python",
+      "version": "3.13.18"
+    },
+    {
+      "name": "torch",
+      "version": "2.9.1"
+    },
+    {
+      "name": "transformers",
+      "version": "4.57.1"
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0"
+    }
+  ],
+  "randomness": {
+    "used": true,
+    "generator": "torch.Generator/manual_seed; deterministic fixture seeds recorded in inputs",
+    "seed": 12
+  }
+}

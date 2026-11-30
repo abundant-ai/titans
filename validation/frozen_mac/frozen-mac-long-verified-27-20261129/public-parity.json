@@ -1,0 +1,134 @@
+[
+  {
+    "id": "train/qa1/0k/807",
+    "answers": {
+      "ordinary": "garden",
+      "ordinary_temporary": "garden",
+      "matrices_only": "garden",
+      "matrices_only_temporary": "garden",
+      "empty": "kitchen",
+      "source_writes_disabled": "garden"
+    }
+  },
+  {
+    "id": "train/qa1/0k/2360",
+    "answers": {
+      "ordinary": "bedroom",
+      "ordinary_temporary": "bedroom",
+      "matrices_only": "bedroom",
+      "matrices_only_temporary": "bedroom",
+      "empty": "garden",
+      "source_writes_disabled": "bedroom"
+    }
+  },
+  {
+    "id": "train/qa1/0k/311",
+    "answers": {
+      "ordinary": "garden",
+      "ordinary_temporary": "garden",
+      "matrices_only": "garden",
+      "matrices_only_temporary": "garden",
+      "empty": "kitchen",
+      "source_writes_disabled": "kitchen"
+    }
+  },
+  {
+    "id": "train/qa1/0k/4162",
+    "answers": {
+      "ordinary": "office",
+      "ordinary_temporary": "bedroom",
+      "matrices_only": "bedroom",
+      "matrices_only_temporary": "bedroom",
+      "empty": "kitchen",
+      "source_writes_disabled": "office"
+    }
+  },
+  {
+    "id": "train/qa1/0k/1224",
+    "answers": {
+      "ordinary": "kitchen",
+      "ordinary_temporary": "garden",
+      "matrices_only": "garden",
+      "matrices_only_temporary": "garden",
+      "empty": "kitchen",
+      "source_writes_disabled": "kitchen"
+    }
+  },
+  {
+    "id": "train/qa1/0k/471",
+    "answers": {
+      "ordinary": "bathroom",
+      "ordinary_temporary": "bathroom",
+      "matrices_only": "bathroom",
+      "matrices_only_temporary": "bathroom",
+      "empty": "kitchen",
+      "source_writes_disabled": "kitchen"
+    }
+  },
+  {
+    "id": "train/qa1/0k/4917",
+    "answers": {
+      "ordinary": "bathroom",
+      "ordinary_temporary": "bathroom",
+      "matrices_only": "bathroom",
+      "matrices_only_temporary": "bathroom",
+      "empty": "kitchen",
+      "source_writes_disabled": "bathroom"
+    }
+  },
+  {
+    "id": "train/qa1/0k/3830",
+    "answers": {
+      "ordinary": "office",
+      "ordinary_temporary": "office",
+      "matrices_only": "office",
+      "matrices_only_temporary": "office",
+      "empty": "kitchen",
+      "source_writes_disabled": "kitchen"
+    }
+  },
+  {
+    "id": "train/qa1/0k/2667",
+    "answers": {
+      "ordinary": "bathroom",
+      "ordinary_temporary": "bedroom",
+      "matrices_only": "bedroom",
+      "matrices_only_temporary": "bedroom",
+      "empty": "kitchen",
+      "source_writes_disabled": "bathroom"
+    }
+  },
+  {
+    "id": "train/qa1/0k/3644",
+    "answers": {
+      "ordinary": "office",
+      "ordinary_temporary": "office",
+      "matrices_only": "office",
+      "matrices_only_temporary": "office",
+      "empty": "kitchen",
+      "source_writes_disabled": "office"
+    }
+  },
+  {
+    "id": "train/qa1/0k/2726",
+    "answers": {
+      "ordinary": "kitchen",
+      "ordinary_temporary": "kitchen",
+      "matrices_only": "kitchen",
+      "matrices_only_temporary": "kitchen",
+      "empty": "kitchen",
+      "source_writes_disabled": "kitchen"
+    }
+  },
+  {
+    "id": "train/qa1/0k/3624",
+    "answers": {
+      "ordinary": "bedroom",
+      "ordinary_temporary": "kitchen",
+      "matrices_only": "kitchen",
+      "matrices_only_temporary": "kitchen",
+      "empty": "garden",
+      "source_writes_disabled": "bedroom"
+    }
+  }
+]

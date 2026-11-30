@@ -1,0 +1,13 @@
+{
+  "sandbox_id": "sb-jOxMP6bgwMBQLPTL3jCF16",
+  "parent_app_id": "ap-7oDJGQJPkGhhT8cbSlWeiu",
+  "parent_app": "__harbor__",
+  "environment": "testing",
+  "name": "frozen-mac-features-27-20261129",
+  "gpu_count": 1,
+  "timeout_seconds": 7200,
+  "job": "features",
+  "source": "frozen-mac-address-27-20261129",
+  "paired_questions": false,
+  "alignment_weight": 0.0
+}

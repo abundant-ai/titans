@@ -60,7 +60,7 @@ def test_episode_state_policy(tiny_model: TitansModel, tmp_path: Path, mode: str
 @pytest.mark.parametrize("custom_update", [False, True])
 def test_fit_checkpoint_counts(tiny_model: TitansModel, tmp_path: Path,
                               mode: str, custom_update: bool) -> None:
-    """Keep checkpoint counts local while carry mode preserves prior documents.
+    """QA checkpoint counts stay local while the new path always carries documents.
 
     Args:
         tiny_model: Offline decoder.
@@ -94,11 +94,10 @@ def test_fit_checkpoint_counts(tiny_model: TitansModel, tmp_path: Path,
         iter(episodes), config, loss=objective,
         update=GradientUpdate("memory") if custom_update else None,
     )
-    assert seen and set(seen) == {int(mode == "carry")}
+    assert seen and set(seen) == {1}
     assert result.optimizer_steps > 0
-    if mode == "carry":
-        assert result.final_state is not None
-        assert result.final_state.documents_seen == 1
+    assert result.final_state is not None
+    assert result.final_state.documents_seen == 1
 
 
 @pytest.mark.parametrize("window", [1, 4])

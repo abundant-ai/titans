@@ -1,0 +1,12 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "connection": "PretrainedMACConnection",
+  "layers": [
+    27
+  ],
+  "decoder_sha256": "3d7471509fd774a655f15380125471758da7328025c4a2fae4767a6d5351cd49",
+  "adapter_sha256": "f9ef70719defc2adcf0420a7ea04bd90cc1462ae7415beec3e23fd9e69c44182",
+  "source_report_sha256": "aa8d84dcc2064a54d5a2e82e116514b56b89163b48a12be9684ab4ac94e0ad10",
+  "verification_status": "Experimental query/context continuation. Short canonical scores improved; staged retention regressed from 62/72 to 41/72. Formatting and interleaved development evaluation is running; not a completed fix."
+}

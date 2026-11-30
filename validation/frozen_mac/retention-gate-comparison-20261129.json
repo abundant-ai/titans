@@ -1,0 +1,51 @@
+{
+  "scope": "Counterfactual gate evaluation on 178 fixed room-token attention outputs from the earlier ranking checkpoint. These are not current model activations or filler tokens. Does not establish the cause of retention regression.",
+  "trace_sha256": "cb0e53433dcae31e37ac4db15bc1ad66b807feaf05dcd8f5536c85512171fb39",
+  "gate_order": [
+    "forget_alpha",
+    "momentum_eta",
+    "learning_rate_sigmoid_before_0.001_cap"
+  ],
+  "results": {
+    "frozen-mac-exact-address-27-20261129": {
+      "adapter_sha256": "1e35e4063b53d0db8ef28d66001b2864dace93dc918ac1f9dbc39ee50c1f4d71",
+      "bias_only_forget": 1.1138410627609119e-05,
+      "bias_only_survival_after_2048": 0.9774466251817953,
+      "fixed_room_attention_gate_means": [
+        3.2291177376464475e-06,
+        0.16098234057426453,
+        0.056802619248628616
+      ],
+      "fixed_room_attention_gate_min": [
+        5.99686870828009e-07,
+        0.032604068517684937,
+        0.0006765955477021635
+      ],
+      "fixed_room_attention_gate_max": [
+        1.575027999933809e-05,
+        0.4109468162059784,
+        0.3626754581928253
+      ]
+    },
+    "frozen-mac-query-context-27-20261129": {
+      "adapter_sha256": "f9ef70719defc2adcf0420a7ea04bd90cc1462ae7415beec3e23fd9e69c44182",
+      "bias_only_forget": 1.1346032806613948e-05,
+      "bias_only_survival_after_2048": 0.977031088564635,
+      "fixed_room_attention_gate_means": [
+        1.5879257261985913e-05,
+        0.058808960020542145,
+        0.0546029694378376
+      ],
+      "fixed_room_attention_gate_min": [
+        1.793182377696212e-06,
+        0.008747294545173645,
+        0.00016763899475336075
+      ],
+      "fixed_room_attention_gate_max": [
+        0.00010694026423152536,
+        0.23567768931388855,
+        0.4499724209308624
+      ]
+    }
+  }
+}

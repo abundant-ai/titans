@@ -1,0 +1,42 @@
+device NVIDIA H100 80GB HBM3
+============================= test session starts ==============================
+platform linux -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /workspace
+collecting ... collected 22 items
+
+checks/gpu_inference.py::test_generic_cuda_inference_and_restore[llama-titans-mac] PASSED
+checks/gpu_inference.py::test_generic_cuda_inference_and_restore[llama-titans-residual] PASSED
+checks/gpu_inference.py::test_generic_cuda_inference_and_restore[llama-linear-mac] PASSED
+checks/gpu_inference.py::test_generic_cuda_inference_and_restore[llama-linear-residual] PASSED
+checks/gpu_inference.py::test_generic_cuda_inference_and_restore[qwen2-titans-mac] PASSED
+checks/gpu_inference.py::test_generic_cuda_inference_and_restore[qwen2-titans-residual] PASSED
+checks/gpu_inference.py::test_generic_cuda_inference_and_restore[qwen2-linear-mac] PASSED
+checks/gpu_inference.py::test_generic_cuda_inference_and_restore[qwen2-linear-residual] PASSED
+checks/gpu_inference.py::test_liger_norm_preserves_output_and_input PASSED
+checks/gpu_inference.py::test_liger_rotary_matches_llama PASSED
+checks/gpu_inference.py::test_cuda_compiled_memory_matches_eager[legacy] PASSED
+checks/gpu_inference.py::test_cuda_compiled_memory_matches_eager[paper] PASSED
+checks/gpu_inference.py::test_qwen_memory_jit_matches_eager[legacy-fp32] PASSED
+checks/gpu_inference.py::test_qwen_memory_jit_matches_eager[legacy-bf16] PASSED
+checks/gpu_inference.py::test_qwen_memory_jit_matches_eager[paper-fp32] PASSED
+checks/gpu_inference.py::test_qwen_memory_jit_matches_eager[paper-bf16] PASSED
+checks/gpu_inference.py::test_cuda_anchored_compiled_memory_matches_eager[legacy] PASSED
+checks/gpu_inference.py::test_cuda_anchored_compiled_memory_matches_eager[paper] PASSED
+checks/gpu_inference.py::test_cuda_rotary_is_exact_and_offset_independent[llama] rotary table error: host float32 1.886e+00, float64 path 2.976e-08
+PASSED
+checks/gpu_inference.py::test_cuda_rotary_is_exact_and_offset_independent[qwen2] rotary table error: host float32 1.886e+00, float64 path 2.976e-08
+PASSED
+checks/gpu_inference.py::test_cuda_segment_reads_continue_their_own_history[llama] PASSED
+checks/gpu_inference.py::test_cuda_segment_reads_continue_their_own_history[qwen2] PASSED
+
+=============================== warnings summary ===============================
+checks/gpu_inference.py::test_cuda_compiled_memory_matches_eager[legacy]
+  /usr/local/lib/python3.12/site-packages/torch/_inductor/compile_fx.py:312: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 22 passed, 1 warning in 30.06s ========================
+
+=====PAPER-FIXES-RESULT=====
+{"returncode": 0, "summary": "======================== 22 passed, 1 warning in 30.06s ========================", "rotary": ["checks/gpu_inference.py::test_cuda_rotary_is_exact_and_offset_independent[llama] rotary table error: host float32 1.886e+00, float64 path 2.976e-08", "checks/gpu_inference.py::test_cuda_rotary_is_exact_and_offset_independent[qwen2] rotary table error: host float32 1.886e+00, float64 path 2.976e-08"], "passed": true, "stderr_tail": "", "job": "gpu-regression", "name": "paper-fixes-g1-regression-20261130", "device": "NVIDIA H100 80GB HBM3", "job_seconds": 38.146388814000005}
+=====PAPER-FIXES-RESULT=====

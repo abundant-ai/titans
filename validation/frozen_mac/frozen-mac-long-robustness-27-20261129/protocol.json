@@ -1,0 +1,32 @@
+{
+  "source": "frozen-mac-long-resumed-27-20261129",
+  "checkpoint": "Fixed global update 600, after verified numerical resumption from safe update 417; no intermediate checkpoint selection.",
+  "splits": [
+    "short development 60",
+    "pre-existing facts-first distant development 30",
+    "official 2K interleaved development 60",
+    "predeclared 8x expansion 20",
+    "predeclared 32x expansion 5"
+  ],
+  "modes": [
+    "ordinary",
+    "committed_ordinary",
+    "matrices_only",
+    "empty",
+    "after_requested_fact for interleaved/scaled only",
+    "ordinary_temporary",
+    "matrices_only_temporary"
+  ],
+  "question_variants": "Canonical/trailing/leading/now for short and far; canonical/trailing for interleaved and scaled.",
+  "trace": "Passive snapshots plus actual room-token K/V and pre-answer Q. Measure value fit around its write chunk and at question time; never modify a model input or kernel return.",
+  "controls": [
+    "All original Qwen and phi tensors unchanged",
+    "All 60 canonical short strings reproduce the saved final checkpoint",
+    "Prepared/public tokenization explicitly distinguished where they differ"
+  ],
+  "reserved_evaluation": false,
+  "gpus": 1,
+  "resume_evidence": "Exact failed-update examples and loss; normalized gradient direction relative L2 2.37e-8 before applying update 418.",
+  "question_memory_policy": "Existing modes use read_only. New *_temporary modes use the public API default temporary question writes, with the same 24-token generation limit. No source stream or shared parameter may change.",
+  "public_tokenization_modes": "For non-round-tripping prepared fragments, also report public_ordinary, public_matrices_only and their *_temporary counterparts using the actual public text ingestion tokens."
+}

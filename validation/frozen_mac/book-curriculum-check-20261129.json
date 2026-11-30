@@ -1,0 +1,21 @@
+{
+  "updates_checked": 1200,
+  "family_updates": {
+    "distant": 605,
+    "interleaved": 595
+  },
+  "gaps_observed": [
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "maximum_source_tokens": 2167,
+  "overlap_with_excluded_groups": 0,
+  "input_sha256": {
+    "validation/frozen_mac/person-training/train-qa1-person-groups.pt": "d07170575aad5e538e8f14623336ad7060399ce9c4fabebe99bf06d99532a7fd",
+    "validation/frozen_mac/far-person-training/train-qa1-far-person-groups.pt": "9b82729555a6234cbf76a523b4dd0dd9d22c2b364d112d31aeef19c39d75d11a",
+    "validation/frozen_mac/interleaved-person-training/train-qa1-interleaved-person-groups.pt": "f8fbfdcb6c076fe3fc19e92324b696b338e1284f9c13c431a24ba99cdb1529a6"
+  },
+  "sampler_sha256": "2d902cafcc7e0ec266268a5f21ecbd64458a9a6ea2baa0b422052717e30f539e"
+}

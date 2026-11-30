@@ -1,0 +1,7 @@
+{
+  "comparison": "Exact-address checkpoint launch vs long-curriculum launch",
+  "production_file_count": 23,
+  "changed_production_files": [],
+  "qwen_training_policy": "full before/after tensor hashes checked by every completed candidate; current training result pending",
+  "current_run": "frozen-mac-long-curriculum-27-20261129"
+}

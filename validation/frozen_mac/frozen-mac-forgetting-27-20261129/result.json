@@ -1,0 +1,83 @@
+{
+  "source": "frozen-mac-book-curriculum-27-20261129",
+  "reference": "frozen-mac-book-robustness-27-20261129",
+  "source_adapter_sha256": "d24ec8cc0974857a35e83ef48617179754afcd0775e11089932e08ed70cb5e9f",
+  "development_only": true,
+  "training": false,
+  "scores": {
+    "scaled8": {
+      "original": {
+        "after_requested_fact": {
+          "correct": 5,
+          "n": 20
+        },
+        "matrices_only": {
+          "correct": 2,
+          "n": 20
+        }
+      },
+      "forget_odds_0.01": {
+        "after_requested_fact": {
+          "correct": 16,
+          "n": 20
+        },
+        "matrices_only": {
+          "correct": 16,
+          "n": 20
+        }
+      },
+      "no_forgetting": {
+        "after_requested_fact": {
+          "correct": 16,
+          "n": 20
+        },
+        "matrices_only": {
+          "correct": 16,
+          "n": 20
+        }
+      }
+    },
+    "scaled32": {
+      "original": {
+        "after_requested_fact": {
+          "correct": 0,
+          "n": 5
+        },
+        "matrices_only": {
+          "correct": 0,
+          "n": 5
+        }
+      },
+      "forget_odds_0.01": {
+        "after_requested_fact": {
+          "correct": 4,
+          "n": 5
+        },
+        "matrices_only": {
+          "correct": 3,
+          "n": 5
+        }
+      },
+      "no_forgetting": {
+        "after_requested_fact": {
+          "correct": 4,
+          "n": 5
+        },
+        "matrices_only": {
+          "correct": 3,
+          "n": 5
+        }
+      }
+    }
+  },
+  "conditions": {
+    "original": "unchanged",
+    "forget_odds_0.01": "alpha bias -= log(100)",
+    "no_forgetting": "diagnostic only: kernel alpha=0"
+  },
+  "baseline_answers_reproduced": 50,
+  "decoder_sha256": "3d7471509fd774a655f15380125471758da7328025c4a2fae4767a6d5351cd49",
+  "phi_sha256_before": "e261fef03d18d47bcbcb71c34cc2f391d9be573bef6c95cfcaa217b1ba199212",
+  "phi_sha256_after": "e261fef03d18d47bcbcb71c34cc2f391d9be573bef6c95cfcaa217b1ba199212",
+  "parameters_restored": true
+}

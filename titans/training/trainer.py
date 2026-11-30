@@ -330,9 +330,8 @@ def fit_model(
     train_backbone = not (config.freeze_backbone if config.freeze_backbone is not None
                           else model.backbone_kind != "scratch")
     model.backbone.requires_grad_(train_backbone)
-    model.memories.requires_grad_(True)
-    model.connections.requires_grad_(True)
-    model.persistent.requires_grad_(True)
+    for parameter in model.shared_parameters():
+        parameter.requires_grad_(True)
     model.train()
     run = _TrainingRun(model, config, loss)
     device = model.backbone.model.embed_tokens.weight.device

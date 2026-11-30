@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/checks/frozen_mac/sandbox_worker.py", line 97, in <module>
+    main()
+  File "/workspace/checks/frozen_mac/sandbox_worker.py", line 87, in main
+    run_continuation(args.name, args.source, args.steps, args.learning_rate,
+  File "/workspace/checks/frozen_mac/continuation.py", line 220, in run_continuation
+    norm = clip_gradients(parameters, 1.)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/titans/training/precision.py", line 31, in clip_gradients
+    raise FloatingPointError("Nonfinite gradient; no optimizer step was applied")
+FloatingPointError: Nonfinite gradient; no optimizer step was applied

@@ -1,0 +1,96 @@
+"""Launch one isolated H100 under the existing generic sandbox host."""
+
+import argparse
+import hashlib
+import json
+import os
+from datetime import datetime, timezone
+
+import modal
+
+from checks.modal_frozen_mac import ROOT, TASK, image
+
+
+def main() -> None:
+    """Create one bounded sandbox, record its handle, stream logs and retrieve results.
+
+    The existing testing environment's generic __harbor__ app is used only as a
+    sandbox parent; no functions or deployment settings are changed. The sandbox
+    executes the selected initialization or continuation experiment and exits
+    when that fixed workload finishes. Continuation adds the verified paired
+    training data to the image; initialization retains the original data mount.
+    A saved sandbox ID allows observation after a local-client interruption.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--name', required=True)
+    parser.add_argument('--job', choices=('initialization', 'continuation'), default='initialization')
+    parser.add_argument('--source')
+    parser.add_argument('--steps', type=int, default=1400)
+    parser.add_argument('--learning-rate', type=float, default=1e-4)
+    parser.add_argument('--seed', type=int, default=29112026)
+    parser.add_argument('--paired-questions', action='store_true')
+    args = parser.parse_args()
+    # The SDK resolves image-builder dependencies from process context even when
+    # the parent App and Volume were looked up with an explicit environment.
+    os.environ['MODAL_ENVIRONMENT'] = 'testing'
+    destination = ROOT/'validation/frozen_mac'/args.name
+    destination.mkdir(parents=True, exist_ok=True)
+    if (destination/'handle.json').exists():
+        raise FileExistsError('A handle already exists; inspect that sandbox instead of relaunching')
+    paths = sorted((ROOT/'titans').rglob('*.py'))+sorted((ROOT/'checks/frozen_mac').glob('*.py'))
+    paths += [ROOT/'checks/run_frozen_mac_sandbox.py', ROOT/'checks/modal_frozen_mac.py']
+    paths += sorted((TASK/'common/titans_task').glob('*.py'))
+    paths += [TASK/'experiment/babilong/prepared'/name for name in
+              ('train-qa1-expanded.pt', 'development-qa1-expanded.pt')]
+    command = ['python', '-u', '-m', 'checks.frozen_mac.sandbox_worker', '--name', args.name,
+               '--job', args.job]
+    selected_image = image
+    if args.job == 'continuation':
+        if not args.source:
+            raise ValueError('Continuation requires its explicit source condition')
+        pairs = ROOT/'validation/frozen_mac/person-training/train-qa1-person-groups.pt'
+        paths.append(pairs)
+        selected_image = image.add_local_file(pairs, '/data/train-qa1-person-groups.pt')
+        command += ['--source', args.source, '--steps', str(args.steps),
+                    '--learning-rate', str(args.learning_rate), '--seed', str(args.seed)]
+        if args.paired_questions:
+            command.append('--paired-questions')
+    timeout = 10800 if args.job == 'continuation' else 7200
+    provenance = {'recorded_before_launch': datetime.now(timezone.utc).isoformat(),
+                  'input_sha256': {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths},
+                  'command': command}
+    (destination/'provenance.json').write_text(json.dumps(provenance, indent=2)+'\n')
+    app = modal.App.lookup('__harbor__', environment_name='testing', create_if_missing=False)
+    volume = modal.Volume.from_name('titans-babilong-runs', environment_name='testing')
+    with modal.enable_output():
+        sandbox = modal.Sandbox.create(*command, app=app, image=selected_image,
+                                      name=args.name, tags={'project': 'titans-frozen-mac'},
+                                      gpu='H100!', cpu=8, memory=65536, timeout=timeout,
+                                      volumes={'/runs': volume}, workdir='/workspace')
+    handle = {'sandbox_id': sandbox.object_id, 'parent_app_id': app.app_id,
+              'parent_app': '__harbor__', 'environment': 'testing', 'name': args.name,
+              'gpu_count': 1, 'timeout_seconds': timeout, 'job': args.job,
+              'source': args.source, 'paired_questions': args.paired_questions}
+    (destination/'handle.json').write_text(json.dumps(handle, indent=2)+'\n')
+    print(json.dumps(handle), flush=True)
+    with (destination/'stdout.txt').open('w') as log:
+        for line in sandbox.stdout:
+            log.write(line)
+            log.flush()
+            print(line, end='', flush=True)
+    errors = sandbox.stderr.read()
+    (destination/'stderr.txt').write_text(errors)
+    if errors:
+        print(errors, flush=True)
+    sandbox.wait(raise_on_termination=False)
+    status = sandbox.poll()
+    (destination/'exit.json').write_text(json.dumps({'exit_code': status})+'\n')
+    if status != 0:
+        raise RuntimeError(f'Sandbox exited with status {status}; saved logs and handle identify this run')
+    payload = b''.join(volume.read_file(f'{args.name}/result.json'))
+    (destination/'result.json').write_bytes(payload)
+    print('saved completed result', flush=True)
+
+
+if __name__ == '__main__':
+    main()

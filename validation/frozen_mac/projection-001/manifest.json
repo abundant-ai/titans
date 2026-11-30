@@ -1,0 +1,295 @@
+{
+  "schema_version": 2,
+  "claim_id": "FROZEN_MAC_PROJECTION_001",
+  "repository": {
+    "commit": "e277e2be434f4b940fa1f742b799ca829f609329",
+    "dirty": true
+  },
+  "command": [
+    "/Users/eric/Desktop/titans/.venv/bin/python",
+    "-m",
+    "checks.frozen_mac.projection_bias",
+    "--traces",
+    "validation/frozen_mac/frozen-mac-interface-20261129/fresh-four-layer-traces.pt",
+    "--source-report",
+    "validation/frozen_mac/frozen-mac-interface-20261129/result.json",
+    "--output",
+    "validation/frozen_mac/projection-001/result.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.13.18"
+      },
+      {
+        "name": "python",
+        "version": "3.13.18"
+      },
+      {
+        "name": "torch",
+        "version": "2.9.1"
+      }
+    ],
+    "hardware": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "mathematics": {
+    "assertion_tested": "Fresh CPU projection reproduces recorded GPU key cosines within 2e-6 and query/key-only bias removal leaves value projections bitwise unchanged. Key-cosine changes are reported for these fixed inputs.",
+    "coefficient_domain": "IEEE FP32 projections with FP64 cosine reduction",
+    "conventions": "Original Qwen attention outputs; freshly seeded phi; original causal convolution and SiLU; only Q/K bias rows zeroed.",
+    "inputs": [
+      "Twelve development documents at layers 7,14,21,27 from a frozen-Qwen diagnostic"
+    ],
+    "bounds": {
+      "cases": 48,
+      "layers": [
+        7,
+        14,
+        21,
+        27
+      ],
+      "memory_width": 128,
+      "hidden_width": 1536,
+      "replay_absolute_tolerance": 2e-06
+    },
+    "non_claims": [
+      "No QA improvement established",
+      "No trained-parameter intervention",
+      "No universal key-collapse statement"
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "torch.manual_seed(28112026+layer)",
+    "seed": 28112026
+  },
+  "run": {
+    "started_at": "2026-11-29T00:27:36.059751+00:00",
+    "runtime_seconds": 2.329178,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 120.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "titans/__init__.py",
+    "titans/core/__init__.py",
+    "titans/core/protocols.py",
+    "titans/core/types.py",
+    "titans/data/__init__.py",
+    "titans/data/chat.py",
+    "titans/data/posttraining.py",
+    "titans/methods/__init__.py",
+    "titans/methods/titans.py",
+    "titans/optim/__init__.py",
+    "titans/optim/gpu_ops.py",
+    "titans/optim/kernels.py",
+    "titans/runtime/__init__.py",
+    "titans/runtime/backbones.py",
+    "titans/runtime/connections.py",
+    "titans/runtime/model.py",
+    "titans/runtime/state.py",
+    "titans/training/__init__.py",
+    "titans/training/learning.py",
+    "titans/training/posttraining.py",
+    "titans/training/precision.py",
+    "titans/training/pretraining.py",
+    "titans/training/trainer.py",
+    "checks/frozen_mac/projection_bias.py",
+    "checks/frozen_mac/diagnosis.py",
+    "checks/frozen_mac/episodes.py",
+    "validation/frozen_mac/frozen-mac-interface-20261129/fresh-four-layer-traces.pt",
+    "validation/frozen_mac/frozen-mac-interface-20261129/result.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "titans/__init__.py",
+      "sha256": "68b1a43d7ed2135f1a1ab593e60981ba1a70960b733ef2800a8b520b03ac1113",
+      "sha256_after": "68b1a43d7ed2135f1a1ab593e60981ba1a70960b733ef2800a8b520b03ac1113"
+    },
+    {
+      "path": "titans/core/__init__.py",
+      "sha256": "391591b728cb77d64e1f7e2ff204e68292bbf803b13d0b56978d139d8b5ac7a0",
+      "sha256_after": "391591b728cb77d64e1f7e2ff204e68292bbf803b13d0b56978d139d8b5ac7a0"
+    },
+    {
+      "path": "titans/core/protocols.py",
+      "sha256": "b7f2dad978b41857ccb3422744f392b35d6811e721b43f07f527ebaa7fbb4a84",
+      "sha256_after": "b7f2dad978b41857ccb3422744f392b35d6811e721b43f07f527ebaa7fbb4a84"
+    },
+    {
+      "path": "titans/core/types.py",
+      "sha256": "1e51272cebfd780ee958feda5808d4b371261bb04118a648c32fcc3037181e6c",
+      "sha256_after": "1e51272cebfd780ee958feda5808d4b371261bb04118a648c32fcc3037181e6c"
+    },
+    {
+      "path": "titans/data/__init__.py",
+      "sha256": "e191cd9de47e6ece9e6d0fa251f1b460f52c0039b0d569deced393cf645c7ac6",
+      "sha256_after": "e191cd9de47e6ece9e6d0fa251f1b460f52c0039b0d569deced393cf645c7ac6"
+    },
+    {
+      "path": "titans/data/chat.py",
+      "sha256": "21e05d50e59dbb0dab3e8285f268c218efc422bd4677b50c2b0bd03cc5083ada",
+      "sha256_after": "21e05d50e59dbb0dab3e8285f268c218efc422bd4677b50c2b0bd03cc5083ada"
+    },
+    {
+      "path": "titans/data/posttraining.py",
+      "sha256": "7f432930ff01ddc9d2a4724389b457f962d4120c925d776d9cf7125a7e863e49",
+      "sha256_after": "7f432930ff01ddc9d2a4724389b457f962d4120c925d776d9cf7125a7e863e49"
+    },
+    {
+      "path": "titans/methods/__init__.py",
+      "sha256": "46b4cb3ecf334dabf23a141324c37811a05f0655e3b0ea99b2fc7c8c35cd7145",
+      "sha256_after": "46b4cb3ecf334dabf23a141324c37811a05f0655e3b0ea99b2fc7c8c35cd7145"
+    },
+    {
+      "path": "titans/methods/titans.py",
+      "sha256": "685c3337a36cee07a03498ea3dc94ae7d2827c7eb2d045c1dc610daf6fdd27f4",
+      "sha256_after": "685c3337a36cee07a03498ea3dc94ae7d2827c7eb2d045c1dc610daf6fdd27f4"
+    },
+    {
+      "path": "titans/optim/__init__.py",
+      "sha256": "97809859c569007d5f4c89f584935f7f383ad27adbcba3c962876547df61caa0",
+      "sha256_after": "97809859c569007d5f4c89f584935f7f383ad27adbcba3c962876547df61caa0"
+    },
+    {
+      "path": "titans/optim/gpu_ops.py",
+      "sha256": "e60491943d775df71be0bbcce8e513093f03197ca60ea733ed66c3a7cb5317f7",
+      "sha256_after": "e60491943d775df71be0bbcce8e513093f03197ca60ea733ed66c3a7cb5317f7"
+    },
+    {
+      "path": "titans/optim/kernels.py",
+      "sha256": "3081de45c7c600f4525083cee67854a41557b018038275536e54d71cf423c32a",
+      "sha256_after": "3081de45c7c600f4525083cee67854a41557b018038275536e54d71cf423c32a"
+    },
+    {
+      "path": "titans/runtime/__init__.py",
+      "sha256": "64f71545f1f74236176a709924410fecd79db1aeafb390907b656d5770e15b13",
+      "sha256_after": "64f71545f1f74236176a709924410fecd79db1aeafb390907b656d5770e15b13"
+    },
+    {
+      "path": "titans/runtime/backbones.py",
+      "sha256": "bc024c7be8e65c2308a81d5f78d5a41a6283cd50f6947e2f3f053eac498a356c",
+      "sha256_after": "bc024c7be8e65c2308a81d5f78d5a41a6283cd50f6947e2f3f053eac498a356c"
+    },
+    {
+      "path": "titans/runtime/connections.py",
+      "sha256": "92fb13cf65e6c1827257cdb0c0def35da3ec13b6555083571dfca3bbf521e20b",
+      "sha256_after": "92fb13cf65e6c1827257cdb0c0def35da3ec13b6555083571dfca3bbf521e20b"
+    },
+    {
+      "path": "titans/runtime/model.py",
+      "sha256": "acbe53b85c86a9aa1efe183e040c85e6fd7d3d7293ae905bfd4234038dccbf77",
+      "sha256_after": "acbe53b85c86a9aa1efe183e040c85e6fd7d3d7293ae905bfd4234038dccbf77"
+    },
+    {
+      "path": "titans/runtime/state.py",
+      "sha256": "f74d35c8e2de8041f81cfb476e58b4fac044a505d038d2c6aa0c3dc947e986d4",
+      "sha256_after": "f74d35c8e2de8041f81cfb476e58b4fac044a505d038d2c6aa0c3dc947e986d4"
+    },
+    {
+      "path": "titans/training/__init__.py",
+      "sha256": "3a35133a4081cdf9292e72e40e35dcc9bb139b26d1ac5555eb7d65644392f72e",
+      "sha256_after": "3a35133a4081cdf9292e72e40e35dcc9bb139b26d1ac5555eb7d65644392f72e"
+    },
+    {
+      "path": "titans/training/learning.py",
+      "sha256": "4bf00bf5a1e334a1af865ad1c74c9a7f3cb992efb42449208ef37d5bbd14540f",
+      "sha256_after": "4bf00bf5a1e334a1af865ad1c74c9a7f3cb992efb42449208ef37d5bbd14540f"
+    },
+    {
+      "path": "titans/training/posttraining.py",
+      "sha256": "d6e0a5d0349343f3b1604511129da1c72a060c430d79d37733deed44f6ed49f2",
+      "sha256_after": "d6e0a5d0349343f3b1604511129da1c72a060c430d79d37733deed44f6ed49f2"
+    },
+    {
+      "path": "titans/training/precision.py",
+      "sha256": "ee584a66e04c617033e6a4f8248561d217a9b260641c09c61c3c95d66f84081b",
+      "sha256_after": "ee584a66e04c617033e6a4f8248561d217a9b260641c09c61c3c95d66f84081b"
+    },
+    {
+      "path": "titans/training/pretraining.py",
+      "sha256": "3ae04e202b7357668ea6095d98a335d2aaf781ce5ab0118eecc4863c525783fd",
+      "sha256_after": "3ae04e202b7357668ea6095d98a335d2aaf781ce5ab0118eecc4863c525783fd"
+    },
+    {
+      "path": "titans/training/trainer.py",
+      "sha256": "bdddcbf880b1d30efb8e3af1d1846347d555cd803bd22f4e7a0018c86b6c51d9",
+      "sha256_after": "bdddcbf880b1d30efb8e3af1d1846347d555cd803bd22f4e7a0018c86b6c51d9"
+    },
+    {
+      "path": "checks/frozen_mac/projection_bias.py",
+      "sha256": "e200a0f72450edda1967c00de77577b2b96b25581b57d6ec5cc88b8419aade1d",
+      "sha256_after": "e200a0f72450edda1967c00de77577b2b96b25581b57d6ec5cc88b8419aade1d"
+    },
+    {
+      "path": "checks/frozen_mac/diagnosis.py",
+      "sha256": "21fd5b3f54a9285fad298f78a8131fe49202dab100104eef6e10ff3659d156d8",
+      "sha256_after": "21fd5b3f54a9285fad298f78a8131fe49202dab100104eef6e10ff3659d156d8"
+    },
+    {
+      "path": "checks/frozen_mac/episodes.py",
+      "sha256": "5c3bd1f0439cdb4f758b2298aa54e18f75b587ba017dbea164092250e7678d82",
+      "sha256_after": "5c3bd1f0439cdb4f758b2298aa54e18f75b587ba017dbea164092250e7678d82"
+    },
+    {
+      "path": "validation/frozen_mac/frozen-mac-interface-20261129/fresh-four-layer-traces.pt",
+      "sha256": "a56d9e54282851b9c335ca27e0f9bdbbafbfc85beb462963471ea5e47dc983dc",
+      "sha256_after": "a56d9e54282851b9c335ca27e0f9bdbbafbfc85beb462963471ea5e47dc983dc"
+    },
+    {
+      "path": "validation/frozen_mac/frozen-mac-interface-20261129/result.json",
+      "sha256": "d6cd475efb31e80e5a17d3fe127b88fd09021309791f40b5a5e57e22f53d5e58",
+      "sha256_after": "d6cd475efb31e80e5a17d3fe127b88fd09021309791f40b5a5e57e22f53d5e58"
+    }
+  ],
+  "output_directory": "validation/frozen_mac/projection-001",
+  "declared_results": [
+    "validation/frozen_mac/projection-001/result.json"
+  ],
+  "outputs": [
+    {
+      "path": "validation/frozen_mac/projection-001/stdout.txt",
+      "sha256": "3a30b1df6db7911d5b48e6830e0a86100689ee544f3166f5451de0f515b21cf9",
+      "kind": "log"
+    },
+    {
+      "path": "validation/frozen_mac/projection-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "validation/frozen_mac/projection-001/result.json",
+      "sha256": "720cdbc0595b69ff444b5687bae061e1399c4861620c508fa2a8d75f2ab968b5",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

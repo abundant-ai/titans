@@ -45,13 +45,15 @@ class MemoryModule(nn.Module, ABC):
 
     @abstractmethod
     def initial_state(self, batch_size: int = 1) -> MemoryState:
-        """Create independent state from the learned initialization.
+        """Create independent state from the starting memory.
 
         Args:
             batch_size: Number of independent streams in the numerical memory core.
 
         Returns:
-            State whose initial values may depend differentiably on shared parameters.
+            Fresh state. A module may also define inner_parameters() to name
+            registered starting values that only the inner rule shapes; the runtime
+            keeps those out of every outer optimizer.
         """
         ...
 
@@ -317,8 +319,9 @@ class DataGenerator(Protocol):
             seed: Explicit generation seed; no implicit global RNG contract.
 
         Returns:
-            A possibly lazy, single-pass iterable. TrainingConfig.episode_memory
-            chooses whether episode boundaries reset state or carry it forward.
+            A possibly lazy, single-pass iterable. Standard QA carries document
+            memory across episodes. Legacy language-model training still uses
+            TrainingConfig.episode_memory to select reset or carry.
         """
         ...
 

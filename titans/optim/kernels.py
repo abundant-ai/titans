@@ -34,6 +34,33 @@ def compiled_chunk_update(
     return chunk_update(weights, momentum, keys, values, alpha, eta, theta, paper=paper)
 
 
+# A separate code object keeps the default kernel's specializations untouched.
+@torch.compile(fullgraph=True, dynamic=False, options={"unroll_reductions_threshold": 1})
+def compiled_anchored_chunk_update(
+    weights: tuple[Tensor, ...], momentum: tuple[Tensor, ...], keys: Tensor, values: Tensor,
+    alpha: Tensor, eta: Tensor, theta: Tensor, *, anchor: tuple[Tensor, ...],
+    paper: bool = False,
+) -> tuple[tuple[Tensor, ...], tuple[Tensor, ...]]:
+    """Compile the write chunk whose forgetting decays toward fixed anchor matrices.
+
+    Args:
+        weights: Fast-weight matrices at the start of the chunk.
+        momentum: Matching initial momentum matrices.
+        keys: Projected keys [batch, chunk, memory_dimension].
+        values: Target values matching the keys.
+        alpha: Forget gates [batch, chunk].
+        eta: Momentum gates [batch, chunk].
+        theta: Inner learning rates [batch, chunk].
+        anchor: Starting matrices [1 or batch, output, input] that forgetting returns to.
+        paper: Select the residual GELU/LayerNorm network.
+
+    Returns:
+        Updated weights and momentum with the eager anchored kernel's exact semantics.
+    """
+    return chunk_update(weights, momentum, keys, values, alpha, eta, theta,
+                        paper=paper, anchor=anchor)
+
+
 @torch.compile(fullgraph=True, dynamic=True)
 def compiled_read(weights: tuple[Tensor, ...], queries: Tensor, *, paper: bool = False) -> Tensor:
     """Compile deep-memory retrieval, supporting varying query-block lengths.

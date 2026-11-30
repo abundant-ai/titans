@@ -1,0 +1,38 @@
+{
+  "adapter.pt": {
+    "bytes": 13167932,
+    "sha256": "a4f33c5f8eca9a579766ad281eb27c7223026cbe96296ec02a3cd05b4109713b"
+  },
+  "optimizer.pt": {
+    "bytes": 26292619,
+    "sha256": "4dbb85d264af0fae60ed8ae39f272bdd9d69837d9576f7b4bca95121f1b29e40"
+  },
+  "latest-training.pt": {
+    "bytes": 39460424,
+    "sha256": "d5455dab8d22653e18cf92c9e06477317ca548a003b05cebd5b03126225253d9"
+  },
+  "final.jsonl": {
+    "bytes": 8006,
+    "sha256": "1a56f3fb32edcc6c5c8a0f02ac64e78865e06893d7cdf5a9f88acad2a53350a8"
+  },
+  "empty.jsonl": {
+    "bytes": 8046,
+    "sha256": "5a921fa730e3f86476fad1f662455edba8d028268fb56f682a61e26b57d664f6"
+  },
+  "associations.jsonl": {
+    "bytes": 10202,
+    "sha256": "c850b4367f0b5b1b65f148c66ed050e819c8370f5dd664899708d0f132de2c00"
+  },
+  "associations-2048.jsonl": {
+    "bytes": 10418,
+    "sha256": "d260c70f60fea03d0eef35e8eaae6f75337f5d1d3d047d81c173782ed74b8435"
+  },
+  "loss-downscaling-events.json": {
+    "bytes": 640,
+    "sha256": "0ef0d105cc724e05f7a60f9a516f6fdd967fdc58103575115373c4fa098c32e3"
+  },
+  "progress.json": {
+    "bytes": 2307,
+    "sha256": "56c7c117e61e8709eee08d8d0392f099a1c07fca4d3b41b3ac8343065fff0b73"
+  }
+}

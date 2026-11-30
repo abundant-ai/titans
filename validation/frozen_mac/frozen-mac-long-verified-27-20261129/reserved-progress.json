@@ -1,0 +1,132 @@
+{
+  "0k": {
+    "ordinary": {
+      "correct": 12,
+      "n": 18
+    },
+    "ordinary_temporary": {
+      "correct": 18,
+      "n": 18
+    },
+    "matrices_only": {
+      "correct": 18,
+      "n": 18
+    },
+    "matrices_only_temporary": {
+      "correct": 18,
+      "n": 18
+    },
+    "empty": {
+      "correct": 0,
+      "n": 18
+    },
+    "source_writes_disabled": {
+      "correct": 8,
+      "n": 18
+    }
+  },
+  "2k": {
+    "ordinary": {
+      "correct": 16,
+      "n": 18
+    },
+    "ordinary_temporary": {
+      "correct": 16,
+      "n": 18
+    },
+    "matrices_only": {
+      "correct": 16,
+      "n": 18
+    },
+    "matrices_only_temporary": {
+      "correct": 17,
+      "n": 18
+    },
+    "empty": {
+      "correct": 0,
+      "n": 18
+    },
+    "source_writes_disabled": {
+      "correct": 2,
+      "n": 18
+    }
+  },
+  "4k": {
+    "ordinary": {
+      "correct": 12,
+      "n": 18
+    },
+    "ordinary_temporary": {
+      "correct": 12,
+      "n": 18
+    },
+    "matrices_only": {
+      "correct": 14,
+      "n": 18
+    },
+    "matrices_only_temporary": {
+      "correct": 14,
+      "n": 18
+    },
+    "empty": {
+      "correct": 0,
+      "n": 18
+    },
+    "source_writes_disabled": {
+      "correct": 1,
+      "n": 18
+    }
+  },
+  "16k": {
+    "ordinary": {
+      "correct": 7,
+      "n": 10
+    },
+    "ordinary_temporary": {
+      "correct": 7,
+      "n": 10
+    },
+    "matrices_only": {
+      "correct": 9,
+      "n": 10
+    },
+    "matrices_only_temporary": {
+      "correct": 9,
+      "n": 10
+    },
+    "empty": {
+      "correct": 0,
+      "n": 10
+    },
+    "source_writes_disabled": {
+      "correct": 0,
+      "n": 10
+    }
+  },
+  "64k": {
+    "ordinary": {
+      "correct": 3,
+      "n": 5
+    },
+    "ordinary_temporary": {
+      "correct": 3,
+      "n": 5
+    },
+    "matrices_only": {
+      "correct": 3,
+      "n": 5
+    },
+    "matrices_only_temporary": {
+      "correct": 3,
+      "n": 5
+    },
+    "empty": {
+      "correct": 0,
+      "n": 5
+    },
+    "source_writes_disabled": {
+      "correct": 1,
+      "n": 5
+    }
+  }
+}

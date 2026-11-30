@@ -136,3 +136,20 @@ def test_overwrite_one_association() -> None:
     torch.testing.assert_close(mlp(weights, key), first)
     weights, _ = chunk_update(weights, momentum, key, second, zero, zero, rate)
     torch.testing.assert_close(mlp(weights, key), second)
+
+
+def test_initial_forgetting_matches_requested_token_half_life() -> None:
+    """With zero update and momentum, 16 tokens must halve a nonzero fast matrix."""
+    config = TitansConfig(memory_dim=4, memory_hidden_dim=8, initial_forget_half_life=16)
+    memory = NeuralMemory(8, config).double()
+    keys = torch.randn(1, 16, 4, dtype=torch.float64)
+    alpha = memory.gates(torch.zeros(1, 16, 8, dtype=torch.float64))[..., 0].sigmoid()
+    zeros = torch.zeros_like(alpha)
+    weights = memory.initial_state().weights
+    final, _ = chunk_update(weights, tuple(torch.zeros_like(w) for w in weights), keys, keys,
+                            alpha, zeros, zeros, paper=True)
+    for actual, initial in zip(final, weights, strict=True):
+        torch.testing.assert_close(actual, initial * .5, rtol=2e-7, atol=1e-9)
+    for invalid in (0, -2, 3.5, True):
+        with pytest.raises(ValueError, match="positive integer"):
+            TitansConfig(initial_forget_half_life=invalid)
